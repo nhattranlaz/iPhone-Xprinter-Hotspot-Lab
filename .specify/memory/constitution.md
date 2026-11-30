@@ -34,3 +34,6 @@ Do not use a fixed, cached across sessions, invented, or inferred BSSID for iPho
 
 ## Owner source-first rule — REFERENCE-REUSE-11
 Prefer official documents, working app samples and existing licensed implementations over speculative protocol redesign. Owner real-device evidence of SSID omission accepted within its scope. Explicit source-defined zero-BSSID omission experiment permitted only after separate approval with synthetic data, not treated as actual verified AP identity or default/live behavior. Preserve source license/provenance, privacy, new transport and existing tests. No legacy Lab connection code or new diagnostic app; mandatory approval controls remain.
+
+## Reference integration checkpoint — REFERENCE-INTEGRATE-12
+Keep MIT attribution/license and exact reference behavior scoped to test-only V2 omission experiment. Never treat zero BSSID as verified actual identity or test PASS as physical join. Preserve strict default and prior test evidence; no app build, live traffic, new app or permission research without separate approval. Mandatory next task controls.

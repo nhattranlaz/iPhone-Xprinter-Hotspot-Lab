@@ -1,0 +1,6 @@
+PASS R01 V2 only
+PASS R02 exact host
+PASS R03 zero BSSID header CRC
+PASS R04 SSID length zero
+PASS R05 password length
+FAIL R06 full short vector

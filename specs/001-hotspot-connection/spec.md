@@ -43,3 +43,6 @@ Apple documents random MAC addresses for Personal Hotspot interfaces on startup.
 
 ## REFERENCE-REUSE-11
 Owner reports older TestFlight XP-Q200 joined with SSID omitted in correct command structure; exact BSSID/version/topology not independently captured. Source-first selection: pinned abobija/esp-smartconfig-dart MIT provides existing empty-SSID-capable API and zero-BSSID default, community V2 join with real SSID and zero BSSID (ACK missing); not both-omitted same-host proof. 19 public repos screened. Do not invent protocol, use selected reference under explicit experimental gate and strict defaults, no wholesale logging/transport reuse. See esptouch-reference-reuse-11.md. Live provisioning still HOLD.
+
+## REFERENCE-INTEGRATE-12
+Pinned MIT source-derived V2 omission experiment only, empty SSID and default zero BSSID CRC, synthetic ASCII data. 33 new assertions PASS with complete existing Preflight/Discovery/TouchDriver/AutoConnectFlow code; 81 prior assertions rerun PASS. No actual receiver proof, production target or strict default changed. Test-only files excluded from app. See esptouch-reference-integrate-12.md; next existing-app source integration only after approval.

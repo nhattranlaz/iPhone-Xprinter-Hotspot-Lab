@@ -1,0 +1,34 @@
+PASS R01 V2 only
+PASS R02 exact host
+PASS R03 zero BSSID header CRC
+PASS R04 SSID length zero
+PASS R05 password length
+PASS R06 full short vector
+PASS R07 full aligned vector
+PASS R08 port mark
+PASS R09 invalid host
+PASS R10 bad port
+PASS R11 strict V2 still rejects
+PASS R12 strict V1 still rejects
+PASS R13 default policy unchanged
+PASS R14 stale host blocked
+PASS R15 busy Discovery blocked
+PASS R16 gate blocked
+PASS R17 starts fake channel
+PASS R18 fake sends sync
+PASS R19 no premature handoff
+PASS R20 timeout closes before handoff
+PASS R21 handoff once
+PASS R22 restart simulation
+PASS R23 drift cancels
+PASS R24 restart simulation
+PASS R25 revoked gate cancels
+PASS R26 actual Preflight host
+PASS R27 actual Preflight rejects unknown signing
+PASS R28 actual Discovery rejects open transport
+PASS R29 actual Discovery rejects stale interface
+PASS R30 starts through actual Preflight context
+PASS R31 actual Discovery starts after close
+PASS R32 no print or verified IP
+PASS R33 open port only candidate
+TOTAL 33/33
