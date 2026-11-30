@@ -34,9 +34,9 @@ enum TouchEncoder {
   for x in b {r ^= x;for _ in 0..<8 {r=(r>>1) ^ (r&1==1 ? 0x8c : 0)}}
   return r
  }
- static func make(_ version:TouchVersion,_ input:TouchInput,host:TouchHost,portMark:Int=0,padding:()->UInt8={UInt8.random(in:0...127)}) throws -> TouchPlan {
+ static func make(_ version:TouchVersion,_ input:TouchInput,host:TouchHost,portMark:Int=0,omitSSID:Bool=false,padding:()->UInt8={UInt8.random(in:0...127)}) throws -> TouchPlan {
   let s=Array(input.ssid.utf8),p=Array(input.password.utf8),mac=input.bssid
-  guard (1...32).contains(s.count),(8...63).contains(p.count),!s.contains(0),!p.contains(0) else{throw TouchError.credentials}
+  guard (omitSSID ? (version == .v2 && s.isEmpty) : (1...32).contains(s.count)),(8...63).contains(p.count),!s.contains(0),!p.contains(0) else{throw TouchError.credentials}
   guard validMAC(mac) else{throw TouchError.bssid}
   guard host.destination != nil else{throw TouchError.context}
   guard (0...3).contains(portMark),version != .v1 || portMark==0 else{throw TouchError.port}

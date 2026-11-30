@@ -34,3 +34,6 @@ Owner portal screenshot confirms Multicast Networking Assigned for the existing 
 
 ## IMPLEMENT-08
 Owner cancels separate diagnostic app. Preserve historical LAB3 and TestFlight build 4 evidence and Multicast Assigned. New IPv4 ESP-Touch V1 and V2 clear-mode encoder, driver, native-gated broadcast adapter and source-level Preflight/Discovery bridge delivered; 64/64 isolated assertions PASS, full app wiring and actual Apple SDK/device NOT_RUN. Unknown BSSID blocks encoding; no live traffic. See esptouch-implement-08.md. Prior 105/105,26/26,36/36 unchanged. Fold entitlement into signing gate, not repeated research.
+
+## AUTO-CONNECT-09
+V2 official API permits omitted SSID with real BSSID; V1 still depends on SSID; do not assume both absent. Secretary-facing discovery-first UI, no technical credential fields before verified identity/version. New pure policy and gated flow source, 43 new checks PASS and 38 original encoder checks rerun PASS. Actual own AP BSSID/version and runtime provisioning HOLD; existing print frozen. No additional Apple entitlement request. See esptouch-auto-connect-09.md.

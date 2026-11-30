@@ -25,3 +25,6 @@ XP-Q200 only uses ESP-Touch per Owner. Scope V1/V2 official source, exact suppor
 
 ## Owner simplification — IMPLEMENT-08 (2026-11-30)
 Use historical LAB3, TestFlight build 4 and confirmed Multicast Assigned without duplicating research or separate diagnostic app. Prior evidence remains scoped, not proof of new runtime. Direct existing app implementation only; include actual profile/signature entitlement checks in signing gate. No old connection source reuse, print changes, real credentials/packets, build, Actions, Codex, WWT2 or fees absent explicit authorization. Keep approval controls and checkpoint.
+
+## Owner UX correction — AUTO-CONNECT-09
+Do not require secretary to know SSID, BSSID, IP, subnet or ESP-Touch version. Discovery first, password-only goal if supported. V2 omitted SSID with real BSSID proven in official sender documentation; both omitted not proven. No fabricated identity or generic device name, new entitlement request or new diagnostic app. Preserve explicit print confirmation and approval controls. Report incomplete provisioning honestly.

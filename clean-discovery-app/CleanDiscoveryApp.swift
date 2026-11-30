@@ -84,7 +84,7 @@ import UIKit
         NavigationStack {
             Form {
                 Section("1. Mạng máy in") {
-                    Text("Bật Điểm truy cập cá nhân trong Cài đặt. Máy in phải tham gia mạng này trước; app chưa cấp Wi-Fi.")
+                    Text("Bật Điểm truy cập cá nhân và Tối đa hóa khả năng tương thích. App tìm máy in đã tham gia mạng trước; không cần nhập tên Wi-Fi, BSSID hoặc mật khẩu để dò.")
                     Picker("Mạng cần dò",selection:$selected) {
                         Text("Tự chọn nếu duy nhất").tag(nil as Record?)
                         ForEach(eligible,id:\.self) { r in Text("\(r.ip) · \(r.mask)").tag(Optional(r)) }
@@ -98,11 +98,14 @@ import UIKit
                     Button("Cài đặt quyền Mạng cục bộ") { if let url=URL(string:UIApplication.openSettingsURLString) { openURL(url) } }
                 }
                 Section("2. Tìm máy in") {
-                    Button("Tìm máy in / Dò lại") { model.search(selection:selected) }.disabled(scanning || model.trial != nil || scenePhase != .active)
+                    Button("Kết nối máy in — tìm trước") { model.search(selection:selected) }.disabled(scanning || model.trial != nil || scenePhase != .active)
                     Button("Hủy tìm kiếm",role:.cancel) { model.cancel() }.disabled(!scanning || model.trial != nil)
                     TextField("IP máy in (thủ công)",text:$manualIP).keyboardType(.numbersAndPunctuation).autocorrectionDisabled().disabled(scanning || model.trial != nil)
                     Button("Kiểm tra IP này") { model.search(selection:selected,manualIP:manualIP) }.disabled(scanning || model.trial != nil || manualIP.isEmpty || scenePhase != .active)
                     Text(statusText).font(.subheadline)
+                    if model.machine.state == .noCandidate && connectionDecision == .versionUnknown {
+                        Text("Chưa tìm thấy máy in. Cấp Wi-Fi tự động chưa khả dụng: cần xác minh phiên bản ESP-Touch và điểm phát Wi-Fi. Chưa cần nhập mật khẩu.").font(.footnote).foregroundStyle(.secondary)
+                    }
                     if model.machine.total>0 { ProgressView(value:Double(model.machine.examined),total:Double(model.machine.total)); Text("\(model.machine.examined)/\(model.machine.total) IP") }
                     if let host=model.machine.profile?.host { Text("IP đã lưu (chỉ gợi ý): \(format(host))") }
                 }
@@ -139,6 +142,19 @@ import UIKit
             Button("Xác nhận") { if scenePhase == .active { model.confirmPaper() } }
             Button("Chưa in",role:.cancel) {}
         } message: { Text("Xác nhận nếu đúng máy in đã thực sự in tờ giấy thử.") }
+    }
+    private var connectionDecision: AutoConnectDecision {
+        // Actual hosted identity and firmware version are not yet verified on this device.
+        // Never expose a password input or start UDP provisioning on guessed evidence.
+        let scan:AutoConnectScan
+        switch model.machine.state {
+        case .idle,.cancelled: scan = .notStarted
+        case .searching,.checkingPermission,.resolving: scan = .running
+        case .candidates,.ready: scan = .candidate
+        case .noCandidate: scan = .none
+        default: scan = .uncertain
+        }
+        return autoConnectDecision(scan:scan,version:nil,identity:nil,host:nil)
     }
     private var statusText:String {
         switch model.machine.state {

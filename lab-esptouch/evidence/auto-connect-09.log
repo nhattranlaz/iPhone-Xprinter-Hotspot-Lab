@@ -1,0 +1,27 @@
+PASS legacy default rejects empty SSID
+PASS explicit V2 omission
+PASS V2 empty SSID synchronization
+PASS V2 empty SSID no SSID block
+PASS V2 explicit response port
+PASS V1 empty SSID rejected
+PASS omit mode does not accept nonempty SSID
+PASS no fabricated BSSID
+PASS zero BSSID blocked
+PASS discovery first
+PASS wait for scan
+PASS existing candidate no credentials
+PASS incomplete search not empty
+PASS no candidate unknown version
+PASS V2 needs actual BSSID
+PASS V2 only password
+PASS V1 needs verified SSID
+PASS stale identity blocked
+PASS V1 known identity password only
+PASS no generic iPhone name used
+PASS plan bound to host
+PASS candidate never provisioned
+PASS unknown identity no encoding
+PASS missing version no encoding
+PASS unverified empty BSSID rejected
+PASS V2 no SSID full reference vector
+TOTAL 26/26

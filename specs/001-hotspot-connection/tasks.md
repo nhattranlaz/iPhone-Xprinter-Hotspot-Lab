@@ -43,4 +43,7 @@ Every next task proposal includes task ID, baseline, scope/gates/limits and acti
 - [ ] XPRINTER-ESPTOUCH-DIAGNOSTIC-SOURCE-08: cancelled by Owner; no separate diagnostic app.
 
 - [ ] XPRINTER-ESPTOUCH-IMPLEMENT-08 (PARTIAL: protocol core + transport candidate + handoff source delivered, 64/64 isolated assertions PASS; full app wiring and Apple SDK/device NOT_RUN). See esptouch-implement-08.md. Prior 105/105,26/26,36/36 unchanged. No real packets.
-- [ ] XPRINTER-ESPTOUCH-APP-INTEGRATE-09 (NEXT PROPOSAL): direct existing app integration, real BSSID/host context, explicit consent and signing/permission gates, scheduler and lifecycle, Discovery handoff, complete source closure and regression, no separate diagnostic app. No build, Actions, TestFlight, real packets, Codex, WWT2, print changes or fees. One later separately approved release/device gate.
+- [ ] XPRINTER-ESPTOUCH-APP-INTEGRATE-09: superseded by Owner AUTO-CONNECT-09; no separate diagnostic app.
+
+- [ ] XPRINTER-ESPTOUCH-AUTO-CONNECT-09 (PARTIAL): V2 nullable SSID verified from official SDK with required BSSID; pure encoder/flow and discovery-first UI source, 43 new PASS and 38 original encoder PASS rerun. Actual BSSID/version, native wiring and device join HOLD. See esptouch-auto-connect-09.md. No real packets or rights request.
+- [ ] XPRINTER-ESPTOUCH-AP-IDENTITY-10 (NEXT PROPOSAL): resolve exact supported version and own hosted AP BSSID or documented receiver mode without it using new evidence only, no technical fields for secretary, no new rights or diagnostic app. If no evidence HOLD live provisioning; no build, packets, Actions, Codex, WWT2, print changes or fees. Preserve test evidence.

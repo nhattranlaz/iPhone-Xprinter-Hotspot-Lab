@@ -1,0 +1,18 @@
+PASS mismatched host never opens
+PASS permission gate before open
+PASS busy discovery blocks open
+PASS verified plan starts
+PASS no duplicate session
+PASS send simulation only
+PASS ACK hands off after close
+PASS handoff once
+PASS timeout run starts
+PASS timeout hands off for scan
+PASS route change run starts
+PASS route change cancels no handoff
+PASS discovery race run starts
+PASS busy discovery cancels
+PASS close failure run starts
+PASS close failure blocks handoff
+PASS failed close locks subsequent start
+TOTAL 17/17
