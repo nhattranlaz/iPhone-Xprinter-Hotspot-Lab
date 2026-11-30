@@ -24,6 +24,13 @@ import Foundation
     }
     // Provisioning shares the same owner and may never run beside TCP probes/printing.
     var provisioningIdle: Bool { foregrounded && !busy && trial == nil && running.isEmpty && stopping.isEmpty && !reconnect && machine.active.isEmpty }
+    // Explicit first-join lab option does not require a responding TCP peer.
+    // A denied permission, active probe, incomplete ordinary search, candidate,
+    // or outstanding close still blocks it. Route validation is independent.
+    var firstJoinEligible: Bool {
+        provisioningIdle && manualTarget == nil && machine.candidates.isEmpty &&
+        [.idle, .cancelled, .noCandidate, .permissionUnknown, .routeUnverified].contains(machine.state)
+    }
     var provisioningContext: Context? {
         guard provisioningIdle, machine.state == .noCandidate, manualTarget == nil,
               let c = consent, current() == c else { return nil }

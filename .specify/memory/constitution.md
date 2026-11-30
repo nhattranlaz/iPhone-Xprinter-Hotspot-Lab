@@ -43,3 +43,6 @@ Preserve strict defaults and explicit locked V2 omission experiment in existing 
 
 ## RELEASE-PREFLIGHT-14
 Do not dispatch legacy workflow or reuse fixed old artifact. Require exact approved SHA/current project, verified unused build, verified profile and actual signed multicast, free artifact allowance, IPA digest. Keep manual package draft inactive until approval. No fabricated permission grant; any first-join policy change requires explicit Owner approval and OS enforcement, strict default preserved. No build, Actions or upload absent authorization.
+
+## RELEASE-CLOSURE-15
+Owner approves lab-only OS-enforced first join without pretending permission is granted. Runtime package markers are selection, not proof of signature; independent actual IPA signing/profile/multicast and provenance checks required before distribution. Native flags only in separately approved release. Prefer same-job verified upload without retained artifacts or cache; no automatic retries, new app, extra rights, WWT2 or fees. Verify fresh build inventory and explicit approval before running. Strict default remains locked.

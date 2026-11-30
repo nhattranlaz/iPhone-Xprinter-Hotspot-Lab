@@ -1,7 +1,8 @@
 # DRAFT ONLY. This file is deliberately outside .github/workflows.
 # Do not install or dispatch before separate Owner release approval.
-# The current app remains locked; actual permission and runtime gates still need closure.
-name: Xprinter Discovery Package Preflight
+# Explicit future one-run TestFlight release draft; no artifact storage.
+# No job can start without Owner approval inputs. Runtime iOS/receiver NOT_RUN.
+name: Xprinter Discovery TestFlight Release
 on:
   workflow_dispatch:
     inputs:
@@ -18,7 +19,17 @@ on:
         required: true
         type: string
       confirm_free:
-        description: Owner verified runner and artifact storage are free
+        description: Owner confirms public standard runner and no paid services
+        required: true
+        type: boolean
+        default: false
+      approve_experiment:
+        description: Owner explicitly authorizes experimental V2 transmission build
+        required: true
+        type: boolean
+        default: false
+      approve_upload:
+        description: Owner explicitly authorizes one TestFlight upload after all gates
         required: true
         type: boolean
         default: false
@@ -29,7 +40,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   package:
-    if: github.event.repository.private == false && inputs.confirm_free == true && inputs.approved_sha == github.sha
+    if: github.event_name == 'workflow_dispatch' && github.event.repository.private == false && inputs.confirm_free == true && inputs.approve_experiment == true && inputs.approve_upload == true && inputs.approved_sha == github.sha
     runs-on: macos-26
     timeout-minutes: 30
     env:
@@ -50,7 +61,7 @@ jobs:
           test "$GITHUB_REF_NAME" = clean-connection
           printf '%s' "$SEEN_BUILDS" > "$RUNNER_TEMP/seen-builds.json"
           PYTHONPATH=release-preflight python3 -c 'import json, os; from verify_release import candidate_check; candidate_check(os.environ["BUILD_NUMBER"],json.load(open(os.environ["RUNNER_TEMP"]+"/seen-builds.json")))'
-          (cd release-preflight && python3 -m unittest -v test_verify_release.py)
+          (cd release-preflight && python3 -m unittest -v test_verify_release.py test_experiment_metadata.py)
           echo "BUILD_NUMBER=$BUILD_NUMBER" >> "$GITHUB_ENV"
           # No claim of live ASC inventory: input must come from a fresh authorized complete list.
       - name: Verify required secrets
@@ -92,7 +103,20 @@ jobs:
           png(out/'Icon-60@2x.png',120);png(out/'Icon-60@3x.png',180);png(out/'Icon-1024.png',1024)
           PY
       - name: Generate exact current project
-        run: xcodegen generate --spec clean-discovery-project.yml
+        env:
+          APPROVED_SHA: ${{ inputs.approved_sha }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, plistlib
+          from pathlib import Path
+          p = Path('clean-discovery-app/Info.plist')
+          info = plistlib.loads(p.read_bytes())
+          info['XPLReleaseMode'] = 'owner-lab-v2'
+          info['XPLApprovedSource'] = os.environ['APPROVED_SHA']
+          p.write_bytes(plistlib.dumps(info))
+          PY
+          xcodegen generate --spec clean-discovery-project.yml
       - name: Install and verify signing assets
         env:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
@@ -148,6 +172,8 @@ jobs:
             DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
             PRODUCT_BUNDLE_IDENTIFIER="$IOS_BUNDLE_ID" \
             CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+            SWIFT_ACTIVE_COMPILATION_CONDITIONS='$(inherited) XPL_APPROVED_EXPERIMENT' \
+            GCC_PREPROCESSOR_DEFINITIONS='$(inherited) XPL_ENABLE_HOST_PREFLIGHT=1 XPL_ENABLE_ESPTOUCH_SEND=1' \
             CODE_SIGN_STYLE=Manual \
             CODE_SIGN_ENTITLEMENTS="$GITHUB_WORKSPACE/release-preflight/Multicast.entitlements" \
             CODE_SIGN_IDENTITY="Apple Distribution" \
@@ -183,7 +209,7 @@ jobs:
           (cd "$RUNNER_TEMP" && codesign -d --extract-certificates "$APP")
           test -s "$RUNNER_TEMP/codesign0"
           mkdir -p verified-output
-          python3 release-preflight/verify_release.py --profile "$RUNNER_TEMP/embedded-profile.plist" --team "$APPLE_TEAM_ID" --build "$BUILD_NUMBER" --seen-builds "$RUNNER_TEMP/seen-builds.json" --entitlements "$RUNNER_TEMP/app-entitlements.plist" --info "$APP/Info.plist" --cert "$RUNNER_TEMP/codesign0" --ipa "$IPA" --source-sha "$APPROVED_SHA" > verified-output/manifest.json
+          python3 release-preflight/verify_release.py --profile "$RUNNER_TEMP/embedded-profile.plist" --team "$APPLE_TEAM_ID" --build "$BUILD_NUMBER" --seen-builds "$RUNNER_TEMP/seen-builds.json" --entitlements "$RUNNER_TEMP/app-entitlements.plist" --info "$APP/Info.plist" --cert "$RUNNER_TEMP/codesign0" --ipa "$IPA" --source-sha "$APPROVED_SHA" --lab-experiment > verified-output/manifest.json
           cp "$IPA" verified-output/XprinterDiscoveryLab-verified.ipa
           test -s "$APP/Assets.car"
           xcrun --sdk iphoneos assetutil --info "$APP/Assets.car" > "$RUNNER_TEMP/assets-info.json"
@@ -195,10 +221,33 @@ jobs:
           echo "COMPILED APPICON RENDITIONS PASS"
           echo "CLEAN IPA PREFLIGHT PASS"
 
-      - name: Retain exact verified package (only after quota approval)
-        uses: actions/upload-artifact@v4
-        with:
-          name: xprinter-discovery-verified-ipa-${{ inputs.build_number }}
-          path: verified-output/
-          if-no-files-found: error
-          retention-days: 1
+      - name: Verify same-job IPA and upload once (no artifact)
+        if: success() && inputs.approve_upload == true
+        env:
+          KEY: ${{ secrets.APP_STORE_CONNECT_API_KEY_P8 }}
+          KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          APPROVED_SHA: ${{ inputs.approved_sha }}
+        run: |
+          set -euo pipefail
+          test -n "$KEY" && test -n "$ISSUER_ID"
+          [[ "$KEY_ID" =~ ^[A-Z0-9]+$ ]]
+          IPA=verified-output/XprinterDiscoveryLab-verified.ipa
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          p = Path('verified-output/XprinterDiscoveryLab-verified.ipa')
+          m = json.loads(Path('verified-output/manifest.json').read_text())
+          with p.open('rb') as f:
+              digest = hashlib.file_digest(f, 'sha256').hexdigest()
+          if not (m['source'] == os.environ['APPROVED_SHA'] and m['build'] == os.environ['BUILD_NUMBER'] and m['experiment_mode'] == 'owner-lab-v2' and m['profile_and_signed_entitlements'] == 'PASS' and digest == m['ipa_sha256']):
+              raise SystemExit('BLOCKED: package provenance mismatch')
+          print('PASS exact package SHA-256 and approved source/build')
+          PY
+          umask 077
+          mkdir -p "$HOME/.appstoreconnect/private_keys"
+          KEY_FILE="$HOME/.appstoreconnect/private_keys/AuthKey_$KEY_ID.p8"
+          test ! -e "$KEY_FILE"
+          trap 'rm -f "$KEY_FILE"' EXIT
+          printf '%s' "$KEY" > "$KEY_FILE"
+          xcrun altool --upload-app -f "$IPA" -t ios --apiKey "$KEY_ID" --apiIssuer "$ISSUER_ID"

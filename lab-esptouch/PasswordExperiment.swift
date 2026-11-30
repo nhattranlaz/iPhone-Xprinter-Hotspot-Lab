@@ -34,7 +34,29 @@ enum PasswordExperiment {
 // Compile-time source release lock, independent from the C native flags.
 // Change only under a separately approved release. No user setting can change it.
 enum ExperimentRelease {
+    #if XPL_APPROVED_EXPERIMENT && os(iOS) && !targetEnvironment(simulator)
+    static let enabled = true
+    #else
     static let enabled = false
+    #endif
+    // A signed bundle marker selects the approved packaging path, NOT a runtime
+    // entitlement verifier. The exported IPA must independently pass codesign/profile
+    // checks before distribution. The OS enforces its actual entitlement and privacy.
+    static func validPackage(bundle: String?, version: String?, build: String?, mode: String?, source: String?) -> Bool {
+        guard bundle == "com.nhattranlaz.xprinterhotspotlab", version == "2.0", mode == "owner-lab-v2",
+              let build, let number = Int(build), (1...9999).contains(number), String(number) == build,
+              let source, source.utf8.count == 40,
+              source.utf8.allSatisfy({ (48...57).contains($0) || (97...102).contains($0) }) else { return false }
+        return true
+    }
+    static var packageSelected: Bool {
+        guard enabled else { return false }
+        let b = Bundle.main
+        return validPackage(bundle: b.bundleIdentifier, version: b.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String,
+                            build: b.object(forInfoDictionaryKey: "CFBundleVersion") as? String,
+                            mode: b.object(forInfoDictionaryKey: "XPLReleaseMode") as? String,
+                            source: b.object(forInfoDictionaryKey: "XPLApprovedSource") as? String)
+    }
 }
 struct ExperimentGate {
     var released: Bool
@@ -43,7 +65,15 @@ struct ExperimentGate {
     var hostConfirmed: Bool
     var signed: PreflightEvidence
     var permission: PreflightEvidence
-    var allowed: Bool { released && foreground && consent && hostConfirmed && signed == .verified && permission == .verified }
+    // Strict default preserved. The lab-only path never relabels UNKNOWN as VERIFIED.
+    var osControlledFirstJoin = false
+    var approvedPackagePath = false
+    var allowed: Bool {
+        let selectedLab = osControlledFirstJoin && approvedPackagePath
+        return released && foreground && consent && hostConfirmed &&
+            (signed == .verified || (selectedLab && signed == .unknown)) &&
+            (permission == .verified || (selectedLab && permission == .unknown))
+    }
 }
 // App owns this on the main actor; tests inject a memory channel. No credential persistence.
 final class PasswordExperimentSession {

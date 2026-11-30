@@ -1,0 +1,28 @@
+PASS default compile lock
+PASS exact package metadata
+PASS wrong bundle blocked
+PASS wrong build blocked
+PASS wrong mode blocked
+PASS bad source blocked
+PASS strict unknown permission blocked
+PASS strict unknown signing blocked
+PASS scoped OS controlled attempt
+PASS evidence stays unknown
+PASS missing package selection blocks
+PASS missing explicit policy blocks
+PASS known bad signing blocks
+PASS known permission denial blocks
+PASS release lock blocks
+PASS background blocks
+PASS no consent blocks
+PASS unconfirmed host blocks
+PASS busy Discovery prevents attempt
+PASS first join no peer proof fake channel
+PASS OS denial stops without handoff
+PASS explicit fresh attempt
+PASS first fake send
+PASS revocation stops
+PASS explicit restart
+PASS timeout closes before Discovery
+PASS no second handoff
+TOTAL 27/27

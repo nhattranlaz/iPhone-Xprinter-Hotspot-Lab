@@ -52,3 +52,6 @@ Existing app source links explicit locked V2 password-only experiment, MIT-deriv
 
 ## RELEASE-PREFLIGHT-14
 Native UDP error/close classification and bounded pre-send V2 port selection, 26 new offline checks PASS and 35 rerun. Inactive manual package draft targets correct existing app; profile/signature/ASC evidence validator prepared. Actual ASC build and artifact quota unknown, real app signing and permission gate unknown; zero-client bootstrap requires explicit scoped OS-enforced permission policy. Native send locked. See esptouch-release-preflight-14.md.
+
+## RELEASE-CLOSURE-15
+Owner-approved scoped first-join OS policy does not require a responding TCP peer, preserves UNKNOWN and blocks DENIED; native inventory and exclusive route/closure checks, strict default locked. 32 new isolated checks PASS, 60 prior rerun PASS. Correct-target inactive same-job package/verify/upload draft eliminates artifact retention; exact ASC build inventory and actual profile/signature/Apple SDK/device still unverified. See esptouch-release-closure-15.md. No actual release.

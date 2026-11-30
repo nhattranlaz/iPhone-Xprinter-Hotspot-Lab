@@ -14,12 +14,15 @@ import UIKit
     private var experimentTask: Task<Void,Never>?
     private var foregrounded = false
     @Published private(set) var experimentBusy = false
-    // These remain UNKNOWN until separately authorized signing and permission evidence
-    // is wired to the exact released app. Never substitute Assigned or user toggles.
+    // Runtime cannot independently attest distribution signing or the Local Network
+    // grant. The approved packaging path must verify the exact IPA before release.
+    // UNKNOWN remains UNKNOWN; only this explicit lab mode permits an OS-gated attempt.
     private let experimentSigning: PreflightEvidence = .unknown
-    private let experimentPermission: PreflightEvidence = .unknown
-    var experimentAvailable: Bool { ExperimentRelease.enabled && experimentSigning == .verified && experimentPermission == .verified }
-    var experimentCanStart: Bool { experimentAvailable && foregrounded && !experimentBusy && trial == nil && discovery?.driver.provisioningContext != nil }
+    private var experimentPermission: PreflightEvidence {
+        discovery?.driver.state == .permissionRequired ? .denied : .unknown
+    }
+    var experimentAvailable: Bool { ExperimentRelease.enabled && ExperimentRelease.packageSelected }
+    var experimentCanStart: Bool { experimentAvailable && foregrounded && !experimentBusy && trial == nil && discovery?.driver.firstJoinEligible == true && experimentPermission != .denied }
     @Published private(set) var machine = Machine(profile:nil)
     @Published private(set) var records: [Record] = []
     @Published private(set) var readyIP: String?
@@ -44,28 +47,25 @@ import UIKit
     private func experimentGate() -> ExperimentGate {
         // A start tap explicitly confirms owned Hotspot and consents to this one setup.
         ExperimentGate(released: ExperimentRelease.enabled, foreground: foregrounded,
-                       consent: true, hostConfirmed: true, signed: experimentSigning, permission: experimentPermission)
+                       consent: true, hostConfirmed: true, signed: experimentSigning, permission: experimentPermission,
+                       osControlledFirstJoin: true, approvedPackagePath: ExperimentRelease.packageSelected)
     }
     private func routeForExperiment(_ selection: Record?, gate: ExperimentGate) -> (TouchHost, Row)? {
-        guard gate.allowed, let d = discovery, let context = try? resolve(d.records(), selection: selection).get(),
-              case .available(let inventory) = nativeSnapshot() else { return nil }
-        let approval = Approval(foreground: gate.foreground, consent: gate.consent, hostConfirmed: gate.hostConfirmed, permission: gate.permission, signed: gate.signed)
-        let rows = Set(inventory.filter { Int($0.index) == context.index && $0.ip == context.source && $0.destination == context.broadcast && $0.mask == ~(context.network ^ context.broadcast) })
-        guard rows.count == 1, let row = rows.first, let host = touchHost(row, approval: approval, inventory: inventory) else { return nil }
-        return (host, row)
+        // Before the first station joins, NWPath may not expose a usable TCP route.
+        // The native inventory still must identify one eligible local broadcast row.
+        guard case .available(let inventory) = nativeSnapshot() else { return nil }
+        return firstJoinHost(gate: gate, inventory: inventory, selection: selection)
     }
     func startExperiment(password: String, selection: Record?) {
-        guard experimentCanStart, let d = discovery, let prior = d.driver.provisioningContext else {
-            message = "Cấp Wi-Fi thử nghiệm đang khóa hoặc chưa hoàn tất lượt dò. Không gửi dữ liệu."; return
+        guard experimentCanStart, let d = discovery else {
+            message = "Cấp Wi-Fi thử nghiệm đang khóa, mạng bị từ chối hoặc đang bận. Không gửi dữ liệu."; return
         }
         let gate = experimentGate()
         guard let (host, row) = routeForExperiment(selection, gate: gate),
-              Int(host.index) == prior.index, host.ip == prior.source, host.destination == prior.broadcast,
               (try? PasswordExperiment.prepare(password: password, host: host)) != nil else {
             message = "Mật khẩu phải có 8–63 ký tự ASCII hoặc đường truyền chưa xác minh."; return
         }
-        let approval = Approval(foreground: gate.foreground, consent: gate.consent, hostConfirmed: gate.hostConfirmed, permission: gate.permission, signed: gate.signed)
-        guard nativePreflight(approval: approval, selected: row, mode: .broadcast) == .boundOnly else {
+        guard nativeFirstJoinPreflight(gate: gate, selected: row) == .boundOnly else {
             message = "Chưa xác minh được UDP. Không gửi cấu hình."; return
         }
         d.driver.cancel() // remove prior Discovery consent/reconnect before UDP opens
@@ -77,7 +77,7 @@ import UIKit
             message = "Không mở được phiên thử nghiệm. Không tự thử lại."; refresh(); return
         }
         experimentBusy = true
-        message = "Đang thử cấp Wi-Fi V2. Chưa xác nhận máy in kết nối."
+        message = "Đang thử cấp Wi-Fi V2 theo quyền iOS. Chưa xác nhận máy in kết nối."
         experimentTask = Task { @MainActor [weak self] in
             while !Task.isCancelled {
                 guard let self else { return }
@@ -103,7 +103,7 @@ import UIKit
         case .waiting, .sent: return true
         case .readyForDiscovery: message = "Đã đóng UDP. Đang dò IP; chưa xác nhận máy in."
         case .stopped: message = "Đã dừng thử nghiệm. Cần dò lại."
-        case .transportFailed: message = "Lỗi truyền hoặc đóng UDP. Nếu chưa đóng được, thoát hẳn app trước khi thử lại."
+        case .transportFailed: message = "iOS hoặc đường truyền từ chối UDP, hoặc lỗi đóng socket. Kiểm tra quyền Mạng cục bộ; nếu chưa đóng được, thoát hẳn app. Không tự gửi lại."
         }
         experimentTask = nil; refresh(); return false
     }
@@ -199,11 +199,11 @@ import UIKit
                     if let host=model.machine.profile?.host { Text("IP đã lưu (chỉ gợi ý): \(format(host))") }
                 }
                 Section("3. Cấp Wi-Fi thử nghiệm") {
-                    Text("ESP-Touch V2 · Không nhập SSID hoặc BSSID. Bật Hotspot của chính iPhone, đưa máy in của bạn vào chế độ chờ rồi nhấn nút. Chỉ dùng khi đã dò toàn mạng mà không thấy máy.")
+                    Text("ESP-Touch V2 thử nghiệm · Chỉ nhập mật khẩu. Bật Hotspot của chính iPhone, đưa máy in của bạn vào chế độ chờ. Nếu iOS hỏi quyền Mạng cục bộ, cho phép rồi nhấn lại. Có thể thử kết nối lần đầu ngay cả khi chưa có thiết bị nào trong mạng.")
                     SecureField("Mật khẩu Hotspot", text: $experimentPassword)
                         .textInputAutocapitalization(.never).autocorrectionDisabled()
                         .disabled(!model.experimentCanStart || scenePhase != .active)
-                    Button("Cấp Wi-Fi cho máy in của tôi") {
+                    Button("Thử cấp Wi-Fi cho máy in của tôi") {
                         let password = experimentPassword
                         experimentPassword = ""
                         model.startExperiment(password: password, selection: selected)
@@ -239,7 +239,8 @@ import UIKit
                 experimentPassword = ""; model.cancelExperiment()
                 if phase == .background { model.foreground(false); pendingPrint=nil; paperDialog=false }
             }
-            // .inactive may be the local network permission prompt; do not cancel it.
+            // Discovery may keep waiting during a permission prompt; ESP-Touch is
+            // intentionally cancelled on inactive, and requires a fresh explicit tap.
         }
         .onDisappear { experimentPassword = ""; model.cancelExperiment() }
         .onReceive(timer) { _ in if scenePhase == .active { model.refresh(); if let selected,!eligible.contains(selected) { self.selected=nil } } }
