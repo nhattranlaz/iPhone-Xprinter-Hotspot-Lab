@@ -25,3 +25,6 @@ New independent native inventory and bind-only candidate, disabled by default, S
 
 ## ENTITLEMENT-GATE-06
 Exact existing App ID verified in source; actual Apple managed capability, distribution, provisioning profile and signed entitlement UNKNOWN. Historical successful upload not entitlement proof. Separate diagnostic target and no-datagram permission bootstrap designed, not built or executed. Real transmission HOLD. See esptouch-entitlement-gate-06.md and entitlement-evidence-06.json. Previous 105/105 + 26/26 + 36/36 unchanged.
+
+## APPLE-CAPABILITY-07
+Owner approved verification; BLOCKED awaiting new current Apple capability/distribution evidence for exact Xprinter App ID. No positive approval, current profile or signed entitlement proof. Do not infer denial. Real transmission HOLD. Resume only with new evidence; no repeated unchanged checks. See esptouch-apple-capability-07.md. All prior code and isolated test evidence unchanged.
