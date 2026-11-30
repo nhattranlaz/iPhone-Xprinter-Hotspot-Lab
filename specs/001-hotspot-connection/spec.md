@@ -19,3 +19,6 @@ Owner confirms XP-Q200 only uses ESP-Touch; this supersedes the AirKiss hypothes
 
 ## HOST-TRANSPORT-04
 Independent lab-esptouch/ dry-run Swift/C plan, optional disabled native bind-only source. No real packet API or integration. 26/26 isolated checks; 105/105 historical evidence preserved. Native inventory and entitlement verification still OPEN, no RF or join claim. See esptouch-host-transport-04.md.
+
+## HOST-PREFLIGHT-05
+New independent native inventory and bind-only candidate, disabled by default, Swift externally verified evidence gate. 36/36 isolated checks PASS, previous 105/105 and 26/26 unchanged. Apple SDK, actual permission, signed multicast entitlement, actual AP interface and RF remain unverified. No native traffic. See esptouch-host-preflight-05.md. Discovery release PAUSED.

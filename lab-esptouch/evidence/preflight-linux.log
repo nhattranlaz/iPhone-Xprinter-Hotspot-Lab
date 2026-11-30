@@ -1,0 +1,37 @@
+PASS P01 local candidate
+PASS P02 deduplicate
+PASS P03 unknown not candidate
+PASS P04 no auto choice with competitor
+PASS P05 explicit local selection
+PASS P06 multiple local ambiguous
+PASS P07 stale selection
+PASS P08 invalid mask
+PASS P09 /28 broadcast
+PASS P10 background
+PASS P11 no consent
+PASS P12 host unknown
+PASS P13 entitlement unknown
+PASS P14 entitlement absent
+PASS P15 permission unknown
+PASS P16 permission denied
+PASS P17 synthetic bind outcome not RF
+PASS P18 multicast selected
+PASS P19 native failure
+PASS P20 incomplete stage rejected
+PASS P21 context drift no bind
+PASS P22 snapshot unavailable
+PASS P23 ambiguous no bind
+PASS P24 native inventory disabled
+PASS P25 native bind disabled
+PASS P26 signed evidence exact bundle
+PASS P27 profile only insufficient
+PASS P28 mismatch blocked
+PASS P29 unchecked input unknown
+PASS P30 explicit missing entitlement
+PASS P31 malformed competing interface
+PASS P32 raw conversion
+PASS P33 disabled native wrapper
+PASS P34 native wrapper blocked before inventory
+PASS P35 snapshot set reorder accepted
+PASS P36 wildcard profile rejected
+TOTAL 36/36
