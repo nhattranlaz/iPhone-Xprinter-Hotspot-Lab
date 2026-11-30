@@ -73,3 +73,5 @@ Every next task proposal includes task ID, baseline, scope/gates/limits and acti
 - [ ] TESTFLIGHT-16 UX: one confirmation only, prefilled fixed build 5 and pinned preceding source SHA; all release checks retained. No dispatch; Owner to confirm build unused/no pending/no added fees and run once.
 
 - [ ] TESTFLIGHT-16 actual attempt FAILED (run 46451030749): missing multicast in supplied provisioning profile; archive/upload skipped. One-run approval consumed. Next proposal XPRINTER-MULTICAST-PROFILE-FIX-17: verify existing App Store distribution capability/profile and replace only profile secret with verified regenerated profile. No retry/build until separate authorization.
+
+- [ ] XPRINTER-MULTICAST-PROFILE-FIX-17: PARTIAL, actual Apple distribution capability and regenerated profile pending Owner portal; local read-only/explicit secret update helper prepared, not executed. No build/retry. Resume same task on new evidence.

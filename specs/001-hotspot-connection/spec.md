@@ -67,3 +67,6 @@ Manual workflow prefilled fixed build 5 and pinned approved source f1607f1af3509
 
 ## TESTFLIGHT-16 actual run
 Run 46451030749 halted before archive because supplied distribution provisioning profile did not contain true multicast entitlement. Certificate identity and project generation passed. No IPA or upload. Keep entitlement checks; correct existing profile under separate approval. No automatic retry.
+
+## MULTICAST-PROFILE-FIX-17
+Actual profile validation failure reconfirmed. Existing capability Assigned historically; App Store distribution unknown. Regenerate existing distribution profile and verify true multicast and same certificate before changing only profile secret. Local helper prepared; no real profile or secret update verified. No retry/build.
