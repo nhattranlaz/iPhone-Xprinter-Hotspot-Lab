@@ -61,3 +61,6 @@ Owner conditional one-run approval received. Public standard runner eligibility 
 
 ## TESTFLIGHT-16 resume
 Owner reported current 2.0 build 4. Candidate 5 conditional on confirmed complete inventory and no concurrent/pending delivery. Manual-only workflow installed, existing runtime source unchanged; actual dispatch/signing/upload pending. No automatic triggers, artifact storage or retry. See esptouch-testflight-16.md.
+
+## TESTFLIGHT-16 one-confirmation UX
+Manual workflow prefilled fixed build 5 and pinned approved source f1607f1af35095388842724b325b1c5b4c1845c4; one combined confirmation, public branch and first-attempt gates. Known current highest 4 is Owner report, not independently verified ASC data. No automatic dispatch or retry. Signing and IPA verification unchanged.

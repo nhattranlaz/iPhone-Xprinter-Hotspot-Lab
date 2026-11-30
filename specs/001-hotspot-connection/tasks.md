@@ -69,3 +69,5 @@ Every next task proposal includes task ID, baseline, scope/gates/limits and acti
 - [ ] XPRINTER-ESPTOUCH-TESTFLIGHT-16 (OWNER APPROVED; BLOCKED BEFORE DISPATCH): public standard macos-26 eligibility verified; no new run, no build/upload. Current ASC 2.0 build inventory/pending deliveries not available, candidate 5 unverified, connector lacks new workflow dispatch. Inactive draft unchanged. Resume same task only with new evidence and exact checkpoint; see esptouch-testflight-16.md. One-run allowance unused; no retries.
 
 - [ ] TESTFLIGHT-16 resumed: Owner reports version 2.0 build 4. Candidate 5; manual-only release workflow installed, prefilled candidate and known build list, explicit inventory/pending confirmation gate. One-run approval unused. Manual dispatch required; no actual build/signing/upload. Stop if inventory or other gate fails.
+
+- [ ] TESTFLIGHT-16 UX: one confirmation only, prefilled fixed build 5 and pinned preceding source SHA; all release checks retained. No dispatch; Owner to confirm build unused/no pending/no added fees and run once.

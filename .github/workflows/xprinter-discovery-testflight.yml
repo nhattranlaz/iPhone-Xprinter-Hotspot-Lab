@@ -1,42 +1,12 @@
-# Owner approved TESTFLIGHT-16; manual dispatch only, never push-triggered.
-# Build 5 candidate based on Owner's reported current 2.0 build 4.
-# Complete ASC inventory and pending-delivery check required before pressing Run workflow.
-# No retained artifacts or automatic retry; actual signing checks run before upload.
+# TESTFLIGHT-16: Owner requested one confirmation and all release fields prefilled.
+# Source pinned to the verified preceding commit; this commit changes workflow/docs only.
+# Build 5 is conditional on Owner verifying current highest build 4 and no pending delivery.
 name: Xprinter Discovery TestFlight Release
 on:
   workflow_dispatch:
     inputs:
-      approved_sha:
-        description: Exact Owner-approved source commit
-        required: true
-        type: string
-      build_number:
-        description: Candidate build (verify unused before run)
-        required: true
-        type: string
-        default: '5'
-      seen_builds:
-        description: Fresh complete ASC iOS 2.0 build inventory (JSON strings; add any others)
-        required: true
-        type: string
-        default: '["4"]'
-      confirm_inventory:
-        description: Confirm complete build inventory, no pending or concurrent delivery, candidate unused
-        required: true
-        type: boolean
-        default: false
-      confirm_free:
-        description: Owner confirms public standard runner and no paid services
-        required: true
-        type: boolean
-        default: false
-      approve_experiment:
-        description: Owner explicitly authorizes experimental V2 transmission build
-        required: true
-        type: boolean
-        default: false
-      approve_upload:
-        description: Owner explicitly authorizes one TestFlight upload after all gates
+      confirm_release:
+        description: "Xác nhận build 5 chưa dùng, không có upload đang chờ, không thêm phí; cho phép build và upload một lần"
         required: true
         type: boolean
         default: false
@@ -47,21 +17,20 @@ concurrency:
   cancel-in-progress: false
 jobs:
   package:
-    if: github.event_name == 'workflow_dispatch' && github.event.repository.private == false && inputs.confirm_free == true && inputs.confirm_inventory == true && inputs.approve_experiment == true && inputs.approve_upload == true && inputs.approved_sha == github.sha
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/clean-connection' && github.event.repository.private == false && github.run_attempt == 1 && inputs.confirm_release == true
     runs-on: macos-26
     timeout-minutes: 30
     env:
       IOS_BUNDLE_ID: com.nhattranlaz.xprinterhotspotlab
+      APPROVED_SHA: 'f1607f1af35095388842724b325b1c5b4c1845c4'
+      BUILD_NUMBER: '5'
+      SEEN_BUILDS: '["4"]'
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.approved_sha }}
+          ref: ${{ env.APPROVED_SHA }}
           persist-credentials: false
-      - name: Verify approved source and supplied build inventory
-        env:
-          APPROVED_SHA: ${{ inputs.approved_sha }}
-          BUILD_NUMBER: ${{ inputs.build_number }}
-          SEEN_BUILDS: ${{ inputs.seen_builds }}
+      - name: Verify pinned source and Owner-confirmed highest build
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
@@ -70,7 +39,7 @@ jobs:
           PYTHONPATH=release-preflight python3 -c 'import json, os; from verify_release import candidate_check; candidate_check(os.environ["BUILD_NUMBER"],json.load(open(os.environ["RUNNER_TEMP"]+"/seen-builds.json")))'
           (cd release-preflight && python3 -m unittest -v test_verify_release.py test_experiment_metadata.py)
           echo "BUILD_NUMBER=$BUILD_NUMBER" >> "$GITHUB_ENV"
-          # No claim of live ASC inventory: input must come from a fresh authorized complete list.
+          # Known highest build 4, not a live ASC inventory. Owner confirms build 5 unused and no pending delivery.
       - name: Verify required secrets
         env:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
@@ -110,8 +79,6 @@ jobs:
           png(out/'Icon-60@2x.png',120);png(out/'Icon-60@3x.png',180);png(out/'Icon-1024.png',1024)
           PY
       - name: Generate exact current project
-        env:
-          APPROVED_SHA: ${{ inputs.approved_sha }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -198,7 +165,6 @@ jobs:
       - name: Inspect exported IPA exactly as Apple receives it
         env:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-          APPROVED_SHA: ${{ inputs.approved_sha }}
         run: |
           IPA=$(find "$RUNNER_TEMP/export" -name '*.ipa' -print -quit)
           test -s "$IPA"
@@ -229,12 +195,11 @@ jobs:
           echo "CLEAN IPA PREFLIGHT PASS"
 
       - name: Verify same-job IPA and upload once (no artifact)
-        if: success() && inputs.approve_upload == true
+        if: success() && inputs.confirm_release == true
         env:
           KEY: ${{ secrets.APP_STORE_CONNECT_API_KEY_P8 }}
           KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
           ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
-          APPROVED_SHA: ${{ inputs.approved_sha }}
         run: |
           set -euo pipefail
           test -n "$KEY" && test -n "$ISSUER_ID"
