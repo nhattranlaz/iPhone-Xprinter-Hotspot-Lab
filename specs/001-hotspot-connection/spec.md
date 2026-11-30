@@ -55,3 +55,6 @@ Native UDP error/close classification and bounded pre-send V2 port selection, 26
 
 ## RELEASE-CLOSURE-15
 Owner-approved scoped first-join OS policy does not require a responding TCP peer, preserves UNKNOWN and blocks DENIED; native inventory and exclusive route/closure checks, strict default locked. 32 new isolated checks PASS, 60 prior rerun PASS. Correct-target inactive same-job package/verify/upload draft eliminates artifact retention; exact ASC build inventory and actual profile/signature/Apple SDK/device still unverified. See esptouch-release-closure-15.md. No actual release.
+
+## TESTFLIGHT-16 checkpoint
+Owner conditional one-run approval received. Public standard runner eligibility confirmed; exact current draft remains inactive. Live ASC build inventory and pending deliveries unavailable, build 5 unverified, no new workflow dispatch action. STOP before activation or build; retain all prior evidence. See esptouch-testflight-16.md. Resume same task with new evidence, no new research cycle.
