@@ -28,3 +28,6 @@ Use historical LAB3, TestFlight build 4 and confirmed Multicast Assigned without
 
 ## Owner UX correction — AUTO-CONNECT-09
 Do not require secretary to know SSID, BSSID, IP, subnet or ESP-Touch version. Discovery first, password-only goal if supported. V2 omitted SSID with real BSSID proven in official sender documentation; both omitted not proven. No fabricated identity or generic device name, new entitlement request or new diagnostic app. Preserve explicit print confirmation and approval controls. Report incomplete provisioning honestly.
+
+## AP identity guard — AP-IDENTITY-10
+Do not use a fixed, cached across sessions, invented, or inferred BSSID for iPhone Personal Hotspot. Apple documents interface MAC randomization. Do not confuse receiver station association policy with ESP-Touch sender requirements. Existing owned-network observation for Lab may be proposed, not a required second device in production. Keep no technical input fields for secretary, discovery-first and explicit approval controls. Pause if new device/vendor evidence unavailable instead of repeating research.

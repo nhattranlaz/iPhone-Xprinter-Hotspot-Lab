@@ -37,3 +37,6 @@ Owner cancels separate diagnostic app. Preserve historical LAB3 and TestFlight b
 
 ## AUTO-CONNECT-09
 V2 official API permits omitted SSID with real BSSID; V1 still depends on SSID; do not assume both absent. Secretary-facing discovery-first UI, no technical credential fields before verified identity/version. New pure policy and gated flow source, 43 new checks PASS and 38 original encoder checks rerun PASS. Actual own AP BSSID/version and runtime provisioning HOLD; existing print frozen. No additional Apple entitlement request. See esptouch-auto-connect-09.md.
+
+## AP-IDENTITY-10
+Apple documents random MAC addresses for Personal Hotspot interfaces on startup. No public own-host BSSID API verified, no stable cache or derived MAC. Official receiver bssid_set is station association policy, not sender omission proof; V2 header uses BSSID CRC8 and official sender requires BSSID. Both-omitted firmware mode UNKNOWN. Keep discovery-first; initial password-only provisioning BLOCKED pending new exact-device evidence. See esptouch-ap-identity-10.md. No runtime changes, no new tests.
