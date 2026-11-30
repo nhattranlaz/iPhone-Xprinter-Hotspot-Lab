@@ -1,0 +1,58 @@
+PASS N01
+PASS N02
+PASS N03
+PASS N04
+PASS N05
+PASS N06
+PASS N07
+PASS N08
+PASS N09
+PASS N10
+PASS N11
+PASS N12
+PASS N13
+PASS N14
+PASS N15
+PASS N16
+PASS D01
+PASS D02
+PASS D03
+PASS D04
+PASS D05
+PASS D06
+PASS D07
+PASS D08
+PASS D09
+PASS D10
+PASS D11
+PASS D12
+PASS D13
+PASS D14
+PASS D15
+PASS D16
+PASS D17
+PASS D18
+PASS D19
+PASS D20
+PASS D21
+PASS D22
+PASS D23
+PASS D24
+PASS D25
+PASS D26
+TOTAL 42/42
+PASS X01 cached outside scope
+PASS X02 saved first only
+PASS X03 scan after cached probe
+PASS X04 drain barrier
+PASS X05 resume after close
+PASS X06 unknown permission
+PASS X07 stale candidate
+PASS X08 late open not candidate
+PASS X09 file save/load
+PASS X10 file remove
+PASS X11 stale identity callback
+PASS X12 stale paper confirmation
+PASS X13 unknown competing interface
+PASS X14 actor coalesces concurrent starts
+EXTRA 14/14

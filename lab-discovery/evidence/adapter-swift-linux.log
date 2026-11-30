@@ -1,0 +1,28 @@
+PASS A01 no consent no traffic
+PASS A02 single permission gate
+PASS A03 bound request no payload
+PASS A04 fanout after closed proof
+PASS A05 duplicate close ignored
+PASS A06 no identity from TCP
+PASS A07 explicit confirmation
+PASS A08 wait for cancellations
+PASS A09 closed barrier released
+PASS A10 lease expiry
+PASS A11 debounce
+PASS A12 cached endpoint prioritized
+PASS A13 permission denied
+PASS A14 background no probe
+PASS A15 path change cancels
+PASS A16 no new until closed
+PASS A17 changed scope requires consent
+PASS A18 explicit new scope
+PASS A19 deadline cancels
+PASS A20 unknown not denied
+PASS A21 print busy
+PASS A22 route mismatch
+PASS A23 recheck before confirm
+PASS A24 no print API
+PASS A25 silent first host advances one gate
+PASS A26 denied stops automatic retry
+PASS A27 snapshot drift cancels immediately
+TOTAL 27/27

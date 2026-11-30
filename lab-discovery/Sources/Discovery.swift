@@ -59,7 +59,7 @@ struct ProfileStore: Sendable {
     }
 }
 enum State: Equatable, Sendable { case idle, resolving, deferred, checkingPermission, searching, candidates, ready, permissionRequired, permissionUnknown, routeUnverified, noCandidate, incomplete, cancelled }
-enum ProbeResult: Sendable { case open, refused, timeout, denied }
+enum ProbeResult: Sendable { case open, refused, timeout, denied, routeUnverified }
 struct Request: Equatable, Sendable {
     let epoch: UInt64; let ip: UInt32; let source: UInt32; let index: Int; let deadline: Int
     let port = 9100; let payload = Data()
@@ -79,14 +79,15 @@ struct Machine: Sendable {
     private var cutoff = 0, lease: (host:UInt32, issued:Int, expiry:Int)?
     private var observed: [UInt32:Int] = [:]
     private var cachedFirst = false
+    private var permissionSweep = false
     private var draining: [Request] = []
     init(profile: Profile?) { self.profile = profile }
-    mutating func start(_ c: Context, now: Int, authorized: Bool) {
+    mutating func start(_ c: Context, now: Int, authorized: Bool, permissionSweep: Bool = false) {
         guard !printBusy else { if active.isEmpty { state = .deferred }; return }
         guard draining.isEmpty, now >= retryAfter else { return }
         if !active.isEmpty { if ctx != c { networkChanged(now:now) }; return }
         epoch &+= 1; ctx=c; lease=nil; candidates=[]; examined=0; requests=[]; cancellations=[]
-        queue=c.peers; total=queue.count; observed=[:]; cachedFirst=false
+        queue=c.peers; total=queue.count; observed=[:]; cachedFirst=false; self.permissionSweep=permissionSweep
         if let saved=profile?.host, let i=queue.firstIndex(of:saved) { queue.remove(at:i); queue.insert(saved,at:0); cachedFirst=true }
         cutoff=now+(authorized ? 15000 : 30000); state=authorized ? .searching : .checkingPermission
         pump(now)
@@ -96,7 +97,7 @@ struct Machine: Sendable {
         if now >= cutoff { end(state == .checkingPermission ? .permissionUnknown : .incomplete); return }
         let limit = state == .checkingPermission || cachedFirst ? 1 : 16
         while active.count < limit, !queue.isEmpty {
-            let ip=queue.removeFirst(), endTime=min(cutoff,now+(state == .checkingPermission ? 30000 : (ip == profile?.host && examined == 0 ? 1500 : 750)))
+            let ip=queue.removeFirst(), endTime=min(cutoff,now+(state == .checkingPermission ? (permissionSweep ? (examined == 0 ? 5000 : 750) : 30000) : (ip == profile?.host && examined == 0 ? 1500 : 750)))
             active.insert(ip); deadlines[ip]=endTime
             requests.append(Request(epoch:epoch,ip:ip,source:c.source,index:c.index,deadline:endTime))
         }
@@ -107,11 +108,13 @@ struct Machine: Sendable {
         guard now < cutoff else { end(state == .checkingPermission ? .permissionUnknown : .incomplete); return }
         active.remove(ip); deadlines.removeValue(forKey:ip); examined += 1; cachedFirst=false
         if result == .denied { end(.permissionRequired); return }
+        if result == .routeUnverified { end(.routeUnverified); return }
         if result == .open || result == .refused {
             guard route else { end(.routeUnverified); return }
         }
         let effective: ProbeResult = now >= deadline ? .timeout : result
         if state == .checkingPermission {
+            if effective == .timeout && permissionSweep && !queue.isEmpty { pump(now); return }
             guard effective == .open || effective == .refused else { end(.permissionUnknown); return }
             state = .searching; cutoff=now+15000
         }

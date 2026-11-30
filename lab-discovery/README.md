@@ -7,3 +7,6 @@ swiftc -swift-version 6 Sources/Discovery.swift Tests/main.swift -o /tmp/xprinte
 /tmp/xprinter-discovery-test
 ```
 Expected 42/42 numbered design checks plus 14/14 extras, 56 total. See evidence/swift-linux.log. Platform and physical gates remain OPEN.
+
+## ADAPTER-06
+New AdapterDriver and AppleDiscovery (iOS conditional source) with C functional-type shim in Platform/. Connect the header through the new target's bridging header, link the C source, and supply an app-private ProfileStore URL at later integration. Use foreground lifecycle and explicit search consent; no print or provisioning code here. Linux: `swiftc -swift-version 6 Sources/Discovery.swift Sources/AdapterDriver.swift Sources/AppleDiscovery.swift AdapterTests/main.swift -o /tmp/xpl-adapter && /tmp/xpl-adapter`. Results 27/27 plus original 56/56. Apple target parse only, SDK compile and device NOT_RUN. See Spec Kit report.
