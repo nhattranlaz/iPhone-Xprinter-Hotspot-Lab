@@ -7,3 +7,6 @@ Owner approval 2026-11-30: independent Lab first, no WWT2 change until separate 
 5. No ACK means unknown join; independently verify. Open 9100 alone not printer identity; require verified model-specific response or explicit user confirmation/test print.
 6. Save checkpoint, failure register, evidence and next task; verify HEAD. No repeated failed approach without changed evidence. Owner approves each proposed task. Physical print PASS requires physical evidence.
 7. Source/license provenance, tests, signed build and real hardware acceptance gates before WWT2 integration; separate permission for release.
+
+## Owner amendment — 2026-11-30
+Connection and discovery must be newly designed from current official vendor and platform sources, not old connection code or legacy app analysis. Freeze working print engine. Independent discovery may proceed before provisioning; firmware capability gates protocol selection. Distinguish vendor docs, proposed design, actual SDK inspection and real device evidence. Do not label newly authored skills as vendor-official.
