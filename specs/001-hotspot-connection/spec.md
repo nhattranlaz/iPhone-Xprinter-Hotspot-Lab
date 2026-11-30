@@ -22,3 +22,6 @@ Independent lab-esptouch/ dry-run Swift/C plan, optional disabled native bind-on
 
 ## HOST-PREFLIGHT-05
 New independent native inventory and bind-only candidate, disabled by default, Swift externally verified evidence gate. 36/36 isolated checks PASS, previous 105/105 and 26/26 unchanged. Apple SDK, actual permission, signed multicast entitlement, actual AP interface and RF remain unverified. No native traffic. See esptouch-host-preflight-05.md. Discovery release PAUSED.
+
+## ENTITLEMENT-GATE-06
+Exact existing App ID verified in source; actual Apple managed capability, distribution, provisioning profile and signed entitlement UNKNOWN. Historical successful upload not entitlement proof. Separate diagnostic target and no-datagram permission bootstrap designed, not built or executed. Real transmission HOLD. See esptouch-entitlement-gate-06.md and entitlement-evidence-06.json. Previous 105/105 + 26/26 + 36/36 unchanged.

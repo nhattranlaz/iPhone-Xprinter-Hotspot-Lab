@@ -1,0 +1,47 @@
+{
+  "baseline": "9fcc8f2ea23b939bcb1a9f3251cdd1901b6c60e2",
+  "bundleID": "com.nhattranlaz.xprinterhotspotlab",
+  "date": "2026-11-30",
+  "accountApproval": "UNKNOWN",
+  "distributionApproval": "UNKNOWN",
+  "profileMulticast": "UNKNOWN",
+  "signatureMulticast": "UNKNOWN",
+  "localNetworkPermission": "UNKNOWN",
+  "appleSDK": "NOT_RUN",
+  "actualBind": "NOT_RUN",
+  "zeroClientRF": "NOT_RUN",
+  "printerJoin": "NOT_RUN",
+  "repo": {
+    "entitlementFiles": 0,
+    "mobileprovisionFiles": 0,
+    "codeSignEntitlementsSetting": false,
+    "workflowFilesUnchanged": 7
+  },
+  "historical": {
+    "preflightRun": 36583412030,
+    "job": 109457250684,
+    "buildNumber": 4,
+    "uploadRun": 36583778833,
+    "artifactID": 11041091316,
+    "artifactListCount": 0,
+    "artifactDirectRead": "connector endpoint not supported",
+    "logMulticastMentionCount": 0,
+    "logLength": 377985,
+    "proof": "historical archive/upload only, no current entitlement proof"
+  },
+  "currentGate": "HOLD_REAL_TRANSMISSION",
+  "evidenceRequired": [
+    "exact existing App ID managed capability approved for intended distribution",
+    "authorized unexpired profile with multicast true",
+    "actual signed diagnostic app with multicast true; matching application-identifier and valid signature",
+    "local network permission observed in foreground and current route checked"
+  ],
+  "notStored": [
+    "profile bytes",
+    "certificate/private key",
+    "Team ID",
+    "UDID",
+    "password",
+    "personal network addresses"
+  ]
+}
