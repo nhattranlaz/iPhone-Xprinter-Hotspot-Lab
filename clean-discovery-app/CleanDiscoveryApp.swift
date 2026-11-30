@@ -69,7 +69,9 @@ import UIKit
             message = "Chưa xác minh được UDP. Không gửi cấu hình."; return
         }
         d.driver.cancel() // remove prior Discovery consent/reconnect before UDP opens
-        guard experiment.start(password: password, host: routeForExperiment(selection, gate: gate)?.0,
+        guard let (currentHost, currentRow) = routeForExperiment(selection, gate: gate),
+              currentHost == host, currentRow == row,
+              experiment.start(password: password, host: host,
                                gate: gate, discoveryIdle: d.driver.provisioningIdle, now: AppleDiscovery.now()) else {
             experimentBusy = experiment.blocksDiscovery
             message = "Không mở được phiên thử nghiệm. Không tự thử lại."; refresh(); return
