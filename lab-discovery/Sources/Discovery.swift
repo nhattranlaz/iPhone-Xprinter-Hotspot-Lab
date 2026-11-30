@@ -1,0 +1,157 @@
+import Foundation
+
+enum Kind: String, Codable, Sendable { case local, excluded, unknown }
+enum Failure: Error, Equatable, Sendable { case invalidMask, scopeTooLarge, unsupportedSubnet, noLocalContext, unsupportedScope, ambiguous, routeUnverified }
+struct Record: Hashable, Sendable {
+    let index: Int; let ip: String; let mask: String; let kind: Kind; let bound: Bool
+}
+func parse(_ s: String) -> UInt32? {
+    let p = s.split(separator: ".", omittingEmptySubsequences: false)
+    guard p.count == 4 else { return nil }
+    var v: UInt32 = 0
+    for a in p {
+        guard !a.isEmpty, a.count <= 3, a.utf8.allSatisfy({ (48...57).contains($0) }), (a.count == 1 || a.first != "0"), let b = UInt8(a) else { return nil }
+        v = (v << 8) | UInt32(b)
+    }
+    return v
+}
+func format(_ v: UInt32) -> String { [24,16,8,0].map { String((v >> $0) & 255) }.joined(separator: ".") }
+func privateIP(_ v: UInt32) -> Bool { v >> 24 == 10 || v >> 20 == 0xac1 || v >> 16 == 0xc0a8 }
+struct Context: Equatable, Sendable {
+    let index: Int; let source: UInt32; let network: UInt32; let broadcast: UInt32; let peers: [UInt32]
+    fileprivate init(index: Int, source: UInt32, network: UInt32, broadcast: UInt32, peers: [UInt32]) { self.index=index; self.source=source; self.network=network; self.broadcast=broadcast; self.peers=peers }
+    func allows(_ ip: String) -> Bool { parse(ip).map { peers.contains($0) } ?? false }
+}
+func resolve(_ records: [Record], selection: Record? = nil) -> Result<Context, Failure> {
+    let local = Array(Set(records.filter { $0.kind == .local }))
+    if selection == nil && records.contains(where: { $0.kind == .unknown }) { return .failure(.routeUnverified) }
+    guard !local.isEmpty else { return .failure(records.contains { $0.kind == .unknown } ? .routeUnverified : .noLocalContext) }
+    let r: Record
+    if let selected = selection { guard local.contains(selected) else { return .failure(.routeUnverified) }; r = selected }
+    else { guard local.count == 1 else { return .failure(.ambiguous) }; r = local[0] }
+    guard r.bound, r.index > 0 else { return .failure(.routeUnverified) }
+    guard let a = parse(r.ip), privateIP(a) else { return .failure(.unsupportedScope) }
+    guard let mask = parse(r.mask) else { return .failure(.invalidMask) }
+    let inv = ~mask
+    guard inv == UInt32.max || (inv & (inv &+ 1)) == 0 else { return .failure(.invalidMask) }
+    let prefix = mask.nonzeroBitCount
+    guard prefix >= 24 else { return .failure(.scopeTooLarge) }
+    guard prefix <= 30 else { return .failure(.unsupportedSubnet) }
+    let network = a & mask, broadcast = network | inv
+    guard a > network, a < broadcast else { return .failure(.unsupportedSubnet) }
+    let own = Set(records.compactMap { parse($0.ip) })
+    let peers = ((network+1)..<broadcast).filter { !own.contains($0) }
+    return .success(Context(index:r.index,source:a,network:network,broadcast:broadcast,peers:peers))
+}
+struct Profile: Codable, Equatable, Sendable {
+    var schema = 1; let host: UInt32; let stableID: String?
+    func encode() -> Data? { try? JSONEncoder().encode(self) }
+    static func decode(_ data: Data) -> Profile? {
+        guard data.count <= 4096, let p = try? JSONDecoder().decode(Profile.self,from:data), p.schema == 1, privateIP(p.host), p.stableID.map({ !$0.isEmpty && $0.utf8.count <= 128 }) ?? true else { return nil }; return p
+    }
+}
+struct ProfileStore: Sendable {
+    let url: URL
+    func load() -> Profile? { guard let data = try? Data(contentsOf:url) else { return nil }; return Profile.decode(data) }
+    func save(_ profile: Profile?) throws {
+        if let profile { guard let data=profile.encode(), Profile.decode(data) == profile else { throw CocoaError(.fileWriteInapplicableStringEncoding) }; try data.write(to:url,options:.atomic) }
+        else if FileManager.default.fileExists(atPath:url.path) { try FileManager.default.removeItem(at:url) }
+    }
+}
+enum State: Equatable, Sendable { case idle, resolving, deferred, checkingPermission, searching, candidates, ready, permissionRequired, permissionUnknown, routeUnverified, noCandidate, incomplete, cancelled }
+enum ProbeResult: Sendable { case open, refused, timeout, denied }
+struct Request: Equatable, Sendable {
+    let epoch: UInt64; let ip: UInt32; let source: UInt32; let index: Int; let deadline: Int
+    let port = 9100; let payload = Data()
+}
+struct Machine: Sendable {
+    private(set) var profile: Profile?
+    private(set) var state: State = .idle
+    private(set) var epoch: UInt64 = 0
+    private(set) var active: Set<UInt32> = []
+    private(set) var requests: [Request] = []
+    private(set) var cancellations: [Request] = []
+    private(set) var candidates: [UInt32] = []
+    private(set) var examined = 0, total = 0, terminalCount = 0
+    private(set) var retryAfter = 0
+    var printBusy = false
+    private var ctx: Context?, queue: [UInt32] = [], deadlines: [UInt32:Int] = [:]
+    private var cutoff = 0, lease: (host:UInt32, issued:Int, expiry:Int)?
+    private var observed: [UInt32:Int] = [:]
+    private var cachedFirst = false
+    private var draining: [Request] = []
+    init(profile: Profile?) { self.profile = profile }
+    mutating func start(_ c: Context, now: Int, authorized: Bool) {
+        guard !printBusy else { if active.isEmpty { state = .deferred }; return }
+        guard draining.isEmpty, now >= retryAfter else { return }
+        if !active.isEmpty { if ctx != c { networkChanged(now:now) }; return }
+        epoch &+= 1; ctx=c; lease=nil; candidates=[]; examined=0; requests=[]; cancellations=[]
+        queue=c.peers; total=queue.count; observed=[:]; cachedFirst=false
+        if let saved=profile?.host, let i=queue.firstIndex(of:saved) { queue.remove(at:i); queue.insert(saved,at:0); cachedFirst=true }
+        cutoff=now+(authorized ? 15000 : 30000); state=authorized ? .searching : .checkingPermission
+        pump(now)
+    }
+    private mutating func pump(_ now: Int) {
+        guard let c=ctx, state == .searching || state == .checkingPermission else { return }
+        if now >= cutoff { end(state == .checkingPermission ? .permissionUnknown : .incomplete); return }
+        let limit = state == .checkingPermission || cachedFirst ? 1 : 16
+        while active.count < limit, !queue.isEmpty {
+            let ip=queue.removeFirst(), endTime=min(cutoff,now+(state == .checkingPermission ? 30000 : (ip == profile?.host && examined == 0 ? 1500 : 750)))
+            active.insert(ip); deadlines[ip]=endTime
+            requests.append(Request(epoch:epoch,ip:ip,source:c.source,index:c.index,deadline:endTime))
+        }
+        if active.isEmpty && queue.isEmpty { end(state == .checkingPermission ? .permissionUnknown : (candidates.isEmpty ? .noCandidate : .candidates)) }
+    }
+    mutating func complete(epoch e: UInt64, ip: UInt32, result: ProbeResult, route: Bool, now: Int) {
+        guard e == epoch, active.contains(ip), let deadline=deadlines[ip] else { return }
+        guard now < cutoff else { end(state == .checkingPermission ? .permissionUnknown : .incomplete); return }
+        active.remove(ip); deadlines.removeValue(forKey:ip); examined += 1; cachedFirst=false
+        if result == .denied { end(.permissionRequired); return }
+        if result == .open || result == .refused {
+            guard route else { end(.routeUnverified); return }
+        }
+        let effective: ProbeResult = now >= deadline ? .timeout : result
+        if state == .checkingPermission {
+            guard effective == .open || effective == .refused else { end(.permissionUnknown); return }
+            state = .searching; cutoff=now+15000
+        }
+        if effective == .open { candidates.append(ip); candidates.sort(); observed[ip]=now }
+        pump(now)
+    }
+    mutating func tick(_ now: Int) {
+        if (state == .searching || state == .checkingPermission) && now >= cutoff { end(state == .checkingPermission ? .permissionUnknown : .incomplete) }
+        // Transport must close each request by its deadline and report completion; tick enforces the global budget.
+    }
+    private mutating func end(_ next: State) {
+        for request in requests where request.epoch == epoch && active.contains(request.ip) { cancellations.append(request); draining.append(request) }
+        active=[]; queue=[]; deadlines=[:]; state=next; terminalCount += 1
+        if next != .ready { lease=nil }
+        if next != .candidates && next != .ready { candidates=[] }
+    }
+    mutating func closed(_ request: Request) { draining.removeAll { $0 == request } }
+    mutating func cancel() { if state != .cancelled { end(.cancelled); epoch &+= 1 } }
+    mutating func background() { cancel(); ctx=nil; retryAfter=0 }
+    mutating func networkChanged(now: Int) { end(.resolving); epoch &+= 1; ctx=nil; retryAfter=now+500 }
+    mutating func permissionRevoked() { end(.permissionRequired); epoch &+= 1; ctx=nil }
+    mutating func verify(epoch e: UInt64, _ ip: UInt32, stableID: String, now: Int) -> Bool {
+        guard e == epoch, fresh(ip,now:now), let expected=profile?.stableID else { return false }
+        guard !stableID.isEmpty, stableID == expected else { if profile?.host == ip { profile=nil }; lease=nil; return false }
+        profile=Profile(host:ip,stableID:expected); lease=(ip,now,now+30000); end(.ready); return true
+    }
+    mutating func confirm(epoch e: UInt64, _ ip: UInt32, paper: Bool, now: Int) -> Bool {
+        guard e == epoch, paper, fresh(ip,now:now) else { return false }
+        profile=Profile(host:ip,stableID:nil); lease=(ip,now,now+30000); end(.ready); return true
+    }
+    private func fresh(_ ip: UInt32, now: Int) -> Bool {
+        guard state == .searching || state == .candidates, let t=observed[ip], candidates.contains(ip) else { return false }; return now >= t && now-t < 30000
+    }
+    func handoff(now: Int) -> UInt32? { guard state == .ready, !printBusy, let l=lease, now >= l.issued, now < l.expiry, draining.isEmpty else { return nil }; return l.host }
+    static func bonjourEnabled(documentedService: String?) -> Bool { documentedService.map { !$0.isEmpty } ?? false }
+}
+// Serialize state transitions. Platform adapter owns actual socket lifecycle, reports close before next generation.
+actor DiscoveryCoordinator {
+    private var machine: Machine
+    init(profile: Profile? = nil) { machine=Machine(profile:profile) }
+    func snapshot() -> Machine { machine }
+    func apply(_ update: @Sendable (inout Machine) -> Void) { update(&machine) }
+}

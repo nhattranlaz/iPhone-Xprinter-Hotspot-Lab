@@ -1,0 +1,9 @@
+# Independent printer discovery logic — IMPLEMENT-05
+This is a Foundation-only Swift 6 core, not an iOS app or a network scanner executable. It implements pure local IPv4 scope resolution, actor-serialized discovery policy, probe/cancel request contracts, verification lease, atomic local profile storage and event-driven reconnect transitions. No old connection source reused. No network traffic, application payload or print sent by this module. The eventual trusted adapter must supply actual interface records, route evidence, consent, monotonic time, socket lifecycle (complete only after close; closed acknowledgment for cancellation), and manufacturer proof or explicit physical paper confirmation. No automatic Bonjour browse or undocumented printer commands.
+Run isolated tests (not app build):
+```sh
+cd lab-discovery
+swiftc -swift-version 6 Sources/Discovery.swift Tests/main.swift -o /tmp/xprinter-discovery-test
+/tmp/xprinter-discovery-test
+```
+Expected 42/42 numbered design checks plus 14/14 extras, 56 total. See evidence/swift-linux.log. Platform and physical gates remain OPEN.
