@@ -9,3 +9,6 @@ Historical proposals and evidence preserved in Git history and docs/research; RE
 - [ ] OFFICIAL-DISCOVERY-DEVICE-08: separately authorized single TestFlight/device gate, physical discovery/reconnect and actual print, identity safety and route binding.
 - [ ] OFFICIAL-PROVISIONING-09: HOLD until official exact firmware protocol; evaluate SDK access only when new evidence, no old implementation.
 - [ ] OFFICIAL-MODULE-10: proven modules, separate WWT2 approval.
+
+## Active branch reset — 2026-11-30
+Owner requests clean-connection branch. Base 291c47815b9f95b5d5458457af447aa7eb58c9ba; main is archival, unchanged. Continue OFFICIAL-DISCOVERY-ADAPTER-06 only on clean-connection after Owner approval; no old connection code reuse, preserve lab-discovery source/test/log and existing print path. New implementation independent. No deletion of legacy files authorized in branch creation, no default branch change. No app build, Actions, Codex, WWT2 or fees.

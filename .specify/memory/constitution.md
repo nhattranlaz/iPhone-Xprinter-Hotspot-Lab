@@ -10,3 +10,6 @@ Owner approval 2026-11-30: independent Lab first, no WWT2 change until separate 
 
 ## Owner amendment — 2026-11-30
 Connection and discovery must be newly designed from current official vendor and platform sources, not old connection code or legacy app analysis. Freeze working print engine. Independent discovery may proceed before provisioning; firmware capability gates protocol selection. Distinguish vendor docs, proposed design, actual SDK inspection and real device evidence. Do not label newly authored skills as vendor-official.
+
+## Owner branch decision — 2026-11-30
+Owner explicitly authorizes a new branch in Xprinter Hotspot Lab only. clean-connection is the sole active development branch; main remains archival and unchanged. This supersedes the earlier main-only rule for Lab, not for WWT2. Retain the verified new lab-discovery core and its 56/56 historical fixture evidence. Old connection/provisioning/discovery code must not be reused or integrated; files remain in Git tree as historical content until separately approved removal. Preserve working print engine byte-for-byte. Do not build, run Actions, deploy, use Codex, change default branch or incur fees without approval.
