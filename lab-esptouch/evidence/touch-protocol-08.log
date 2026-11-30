@@ -1,0 +1,39 @@
+PASS crc Dallas known vector
+PASS v1 guide
+PASS v1 count
+PASS v1 length marker
+PASS v1 reference first triple
+PASS v2 count
+PASS v2 synchronization
+PASS v2 port
+PASS dynamic broadcast
+PASS bad subnet
+PASS unknown BSSID blocked
+PASS zero BSSID blocked
+PASS multicast BSSID blocked
+PASS SSID UTF8 byte limit
+PASS short WPA2 blocked
+PASS port mark bounds
+PASS v1 ACK candidate
+PASS v1 wrong length
+PASS v1 wrong marker
+PASS v1 source mismatch
+PASS v2 ACK candidate
+PASS v2 too short
+PASS outside subnet
+PASS host not printer
+PASS guide first
+PASS not before interval
+PASS guide second
+PASS datum phase
+PASS after transmit wait
+PASS timeout discovery not failure
+PASS terminal once
+PASS route change stops
+PASS permission revoked stops
+PASS early ACK rejected
+PASS v2 ACK schedules discovery
+PASS ACK not print
+PASS V1 full independent vector
+PASS V2 full independent vector
+TOTAL 38/38

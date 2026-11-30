@@ -1,0 +1,10 @@
+PASS Preflight context
+PASS signed evidence unknown
+PASS permission unknown
+PASS stale row
+PASS Discovery context exact
+PASS socket still open
+PASS no consent
+PASS changed subnet
+PASS unbound route
+TOTAL 9/9

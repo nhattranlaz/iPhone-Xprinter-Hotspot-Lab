@@ -1,0 +1,17 @@
+PASS blocked before open
+PASS single start
+PASS v1 guide payload
+PASS rate limit
+PASS permission loss closes
+PASS restart
+PASS v2 first payload
+PASS valid v2 reply then close
+PASS restart after ACK
+PASS timeout closes before discovery
+PASS new session for send failure
+PASS send failure closes
+PASS new session for close failure
+PASS close failure blocks handoff
+PASS close retry explicit
+PASS open failure
+TOTAL 16/16

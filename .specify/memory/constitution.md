@@ -22,3 +22,6 @@ For every next task, provide clear proposal (task ID, repo/branch, baseline, sco
 
 ## ESP-Touch-only Owner correction — 2026-11-30
 XP-Q200 only uses ESP-Touch per Owner. Scope V1/V2 official source, exact supported version/chipset not independently verified. Exclude AirKiss, BLE, SoftAP, Wireless Link and old connection code. Historical research is archival. P0 same-phone Hotspot provisioning; prove public host transport/entitlement and supported protocol before actual credentials. Preserve 105/105 and print. Every next task has explicit proposal and Đồng ý/Không đồng ý controls; no build or release without separate authorization.
+
+## Owner simplification — IMPLEMENT-08 (2026-11-30)
+Use historical LAB3, TestFlight build 4 and confirmed Multicast Assigned without duplicating research or separate diagnostic app. Prior evidence remains scoped, not proof of new runtime. Direct existing app implementation only; include actual profile/signature entitlement checks in signing gate. No old connection source reuse, print changes, real credentials/packets, build, Actions, Codex, WWT2 or fees absent explicit authorization. Keep approval controls and checkpoint.

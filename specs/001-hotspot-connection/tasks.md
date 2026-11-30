@@ -40,4 +40,7 @@ Every next task proposal includes task ID, baseline, scope/gates/limits and acti
 
 - [ ] XPRINTER-ESPTOUCH-APPLE-CAPABILITY-07 (PARTIAL — account assignment PASS from Owner screenshot; distribution/profile/signature OPEN): Multicast Networking Assigned on exact existing Xprinter App ID. No duplicate request. See esptouch-apple-capability-07.md and apple-capability-evidence-07.json. Real transmission HOLD. Read-only evidence review when available; no repeated research. No build or account writes.
 
-- [ ] XPRINTER-ESPTOUCH-DIAGNOSTIC-SOURCE-08 (NEXT PROPOSAL, Owner approval): source-only isolated diagnostic target, explicit source allowlist, safe permission bootstrap and bind-only UI, default native disabled, no packet send or credentials. Validate pure logic and source closure, record distribution evidence if available; actual signing/profile and RF gates remain HOLD. No build, Actions, TestFlight, WWT2, print changes, Codex, account writes or fees. Preserve previous test evidence.
+- [ ] XPRINTER-ESPTOUCH-DIAGNOSTIC-SOURCE-08: cancelled by Owner; no separate diagnostic app.
+
+- [ ] XPRINTER-ESPTOUCH-IMPLEMENT-08 (PARTIAL: protocol core + transport candidate + handoff source delivered, 64/64 isolated assertions PASS; full app wiring and Apple SDK/device NOT_RUN). See esptouch-implement-08.md. Prior 105/105,26/26,36/36 unchanged. No real packets.
+- [ ] XPRINTER-ESPTOUCH-APP-INTEGRATE-09 (NEXT PROPOSAL): direct existing app integration, real BSSID/host context, explicit consent and signing/permission gates, scheduler and lifecycle, Discovery handoff, complete source closure and regression, no separate diagnostic app. No build, Actions, TestFlight, real packets, Codex, WWT2, print changes or fees. One later separately approved release/device gate.

@@ -31,3 +31,6 @@ Owner approved verification; BLOCKED awaiting new current Apple capability/distr
 
 ## APPLE-CAPABILITY-07 RESUME — new evidence
 Owner portal screenshot confirms Multicast Networking Assigned for the existing Xprinter Hotspot Lab App ID. This supersedes prior unknown account-assignment status, not distribution/profile/signature verification. No duplicate request; source-only diagnostic preparation may proceed with separate approval. Live transmission and signing/release gates HOLD pending evidence. See apple-capability-evidence-07.json.
+
+## IMPLEMENT-08
+Owner cancels separate diagnostic app. Preserve historical LAB3 and TestFlight build 4 evidence and Multicast Assigned. New IPv4 ESP-Touch V1 and V2 clear-mode encoder, driver, native-gated broadcast adapter and source-level Preflight/Discovery bridge delivered; 64/64 isolated assertions PASS, full app wiring and actual Apple SDK/device NOT_RUN. Unknown BSSID blocks encoding; no live traffic. See esptouch-implement-08.md. Prior 105/105,26/26,36/36 unchanged. Fold entitlement into signing gate, not repeated research.
