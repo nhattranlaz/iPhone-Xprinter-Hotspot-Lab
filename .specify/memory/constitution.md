@@ -13,3 +13,6 @@ Connection and discovery must be newly designed from current official vendor and
 
 ## Owner branch decision — 2026-11-30
 Owner explicitly authorizes a new branch in Xprinter Hotspot Lab only. clean-connection is the sole active development branch; main remains archival and unchanged. This supersedes the earlier main-only rule for Lab, not for WWT2. Retain the verified new lab-discovery core and its 56/56 historical fixture evidence. Old connection/provisioning/discovery code must not be reused or integrated; files remain in Git tree as historical content until separately approved removal. Preserve working print engine byte-for-byte. Do not build, run Actions, deploy, use Codex, change default branch or incur fees without approval.
+
+## Owner priority amendment — 2026-11-30
+Prioritize P0 provisioning: one iPhone hosts WiFi and joins an unconfigured XP-Q200. Discovery release is paused until separately authorized. No old connection/app analysis. Select only a documented exact hardware/firmware transport; no guessed credentials/protocol, firmware flashing or test transmission without approval. Preserve working print and exact existing discovery source/test evidence.

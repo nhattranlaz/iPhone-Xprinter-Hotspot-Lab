@@ -7,3 +7,6 @@ New implementation from official current documentation/SDK only, no reuse of old
 
 ## OFFICIAL-DISCOVERY-DESIGN-04 — approved design task
 See [discovery-design.md](discovery-design.md) and [discovery-test-vectors.json](discovery-test-vectors.json). New independent module, one authorized local context, bounded TCP unicast 9100, no data transmission or print during discovery, verified route required. Open port is candidate only. Stable device ID if officially supported, otherwise explicit session-scoped physical confirmation. Cache hint not permanent identity; no automatic reprint. Proposed limits and first-version IPv4 scope in design. Provisioning and native device proof remain HOLD. No runtime changes.
+
+## Owner priority override — OFFICIAL-PROVISIONING-01 (2026-11-30)
+P0 is joining the unconfigured XP-Q200 to the same iPhone's Personal Hotspot. Discovery after joining is secondary; release gate paused. Exact installed hardware/firmware and documented credential transfer transport required before implementation; see provisioning-research-01.md. Do not infer failure to join from no ACK, or identity from port 9100. User can enable Hotspot and, if necessary, Maximize Compatibility manually. No legacy connection code, no old app analysis, no assumed ESP protocol. Preserve working print and 105 fixture evidence.

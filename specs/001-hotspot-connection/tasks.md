@@ -6,9 +6,9 @@ Historical proposals and evidence preserved in Git history and docs/research; RE
 - [x] OFFICIAL-DISCOVERY-IMPLEMENT-05: independent Foundation-only Swift logic + actor and local profile store, 42/42 design-indexed and 14/14 extra isolated checks PASS Swift 6.2.1 Linux; three exact source/test/log Git blobs verified. Platform adapters, app integration and real device NOT_RUN. See discovery-implementation-05.md. No app build or runtime changes.
 - [x] OFFICIAL-DISCOVERY-ADAPTER-06: new isolated Apple adapter source and driver, permission sweep/route/closure/profile policy. Exact final Swift Linux 56/56 original + 27/27 adapter PASS; iOS target syntax parse only, SDK typecheck and device NOT_RUN. See discovery-adapter-06.md. No app/print/workflow changes.
 - [x] OFFICIAL-DISCOVERY-INTEGRATE-07: new independent iOS target source, discovery UI/local permission, single manual IP check, explicit test-print and paper confirmation gate, saved hint/reconnect; 56/56 + 27/27 + 22/22 = 105/105 isolated checks PASS, iOS syntax parse only, SDK/project generation/build/device NOT_RUN. See discovery-integrate-07.md. No WWT2, legacy code or workflow changes.
-- [ ] OFFICIAL-DISCOVERY-RELEASE-GATE-08 (NEXT PROPOSAL, Owner approval): exact new target closure and Apple SDK/XcodeGen/bridge/icon/signing/free quota/unused build-number evidence, safe manual workflow plan. No app build, upload, Actions, Codex, WWT2 or fees unless separately approved. If unsupported or evidence absent HOLD; do not repeat unchanged blockers. Provisioning HOLD.
+- [ ] OFFICIAL-DISCOVERY-RELEASE-GATE-08 (PAUSED by Owner): exact new target closure and Apple SDK/XcodeGen/bridge/icon/signing/free quota/unused build-number evidence, safe manual workflow plan. No app build, upload, Actions, Codex, WWT2 or fees unless separately approved. If unsupported or evidence absent HOLD; do not repeat unchanged blockers. Provisioning HOLD.
 - [ ] OFFICIAL-DISCOVERY-DEVICE-09: separately authorized one release/device test on iPhone and XP-Q200, no auto print; verify route, permission, discovery, reconnect and paper.
-- [ ] OFFICIAL-PROVISIONING-10: HOLD until official exact firmware protocol; evaluate SDK access only when new evidence, no old implementation.
+- [ ] OFFICIAL-PROVISIONING-10: superseded by P0 workstream below, not executed.
 - [ ] OFFICIAL-MODULE-11: proven modules, separate WWT2 approval.
 
 ## Active branch reset — 2026-11-30
@@ -19,3 +19,8 @@ Default branch clean-connection independently verified; main remains archival. T
 
 ## INTEGRATE-07 checkpoint
 Owner approved exact baseline 543c8eb4244322736c818d35d2913a7ad5f013ed on clean-connection. New source outside all seven existing workflow path filters. Existing print code frozen. Real device and SDK gates not passed; no TestFlight claim.
+
+## P0 provisioning priority reset — 2026-11-30
+- [x] XPRINTER-OFFICIAL-PROVISIONING-01: official source/SDK/transport research and acceptance plan, no exact Q200 firmware protocol proof; see provisioning-research-01.md. 105/105 previous PASS preserved, not rerun. No runtime changes.
+- [ ] XPRINTER-OFFICIAL-PROVISIONING-CAPABILITY-02 (NEXT, Owner approval plus actual evidence): identify hardware/firmware from redacted self-test/label, official SDK/manual or manufacturer reply if available. Evaluate BLE, SoftAP or documented SmartConfig only on evidence; select supported method and design contract. If absent HOLD; no speculative packet code or repeated unchanged research. No build, Actions, WWT2, Codex or fees.
+- [ ] Provisioning implementation and real-device release only after capability gate and separate Owner approval. Discovery release remains PAUSED.
