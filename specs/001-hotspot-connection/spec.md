@@ -4,3 +4,6 @@ Acceptance: dynamic IPv4/mask/broadcast without constants; handle multiple inter
 
 ## Owner scope override — OFFICIAL-RESEARCH-03
 New implementation from official current documentation/SDK only, no reuse of old connection/discovery code, no legacy app analysis. Freeze print engine. See ../../docs/research/2026-11-30-official-research-03.md. Discovery and provisioning separate: discovery first on prejoined printer, provisioning gated by exact firmware. BLE and SoftAP are candidates, not proven device capability. User enables hotspot manually; Wi-Fi Aware is alternate topology only. No new runtime code or release in research phase.
+
+## OFFICIAL-DISCOVERY-DESIGN-04 — approved design task
+See [discovery-design.md](discovery-design.md) and [discovery-test-vectors.json](discovery-test-vectors.json). New independent module, one authorized local context, bounded TCP unicast 9100, no data transmission or print during discovery, verified route required. Open port is candidate only. Stable device ID if officially supported, otherwise explicit session-scoped physical confirmation. Cache hint not permanent identity; no automatic reprint. Proposed limits and first-version IPv4 scope in design. Provisioning and native device proof remain HOLD. No runtime changes.

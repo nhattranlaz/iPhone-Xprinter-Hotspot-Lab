@@ -1,0 +1,343 @@
+{
+  "version": 1,
+  "baseline": "a6cf72d9d0a599b6b137da71c0bf65c1ddbe13c6",
+  "scope": "synthetic expectation fixtures; no real network or app execution",
+  "arithmeticVerification": {
+    "method": "independent integer division and explicit enumeration in isolated JS",
+    "results": [
+      {
+        "id": "N01",
+        "pass": true
+      },
+      {
+        "id": "N02",
+        "pass": true
+      },
+      {
+        "id": "N03",
+        "pass": true
+      },
+      {
+        "id": "N04",
+        "pass": true
+      },
+      {
+        "id": "N05",
+        "pass": true
+      },
+      {
+        "id": "N06",
+        "pass": true
+      },
+      {
+        "id": "N07",
+        "pass": true
+      }
+    ]
+  },
+  "numeric": [
+    {
+      "id": "N01",
+      "ip": "172.20.10.1",
+      "prefix": 28,
+      "expected": {
+        "network": "172.20.10.0",
+        "broadcast": "172.20.10.15",
+        "count": 13,
+        "first": "172.20.10.2",
+        "last": "172.20.10.14"
+      },
+      "status": "EXPECTED_ONLY"
+    },
+    {
+      "id": "N02",
+      "ip": "192.168.43.1",
+      "prefix": 24,
+      "expected": {
+        "network": "192.168.43.0",
+        "broadcast": "192.168.43.255",
+        "count": 253,
+        "first": "192.168.43.2",
+        "last": "192.168.43.254"
+      },
+      "status": "EXPECTED_ONLY"
+    },
+    {
+      "id": "N03",
+      "ip": "10.4.5.34",
+      "prefix": 27,
+      "expected": {
+        "network": "10.4.5.32",
+        "broadcast": "10.4.5.63",
+        "count": 29,
+        "first": "10.4.5.33",
+        "last": "10.4.5.62"
+      },
+      "status": "EXPECTED_ONLY"
+    },
+    {
+      "id": "N04",
+      "ip": "172.20.10.18",
+      "prefix": 28,
+      "expected": {
+        "network": "172.20.10.16",
+        "broadcast": "172.20.10.31",
+        "count": 13,
+        "first": "172.20.10.17",
+        "last": "172.20.10.30"
+      },
+      "status": "EXPECTED_ONLY"
+    },
+    {
+      "id": "N05",
+      "ip": "192.168.7.6",
+      "prefix": 30,
+      "expected": {
+        "network": "192.168.7.4",
+        "broadcast": "192.168.7.7",
+        "count": 1,
+        "first": "192.168.7.5",
+        "last": "192.168.7.5"
+      },
+      "status": "EXPECTED_ONLY"
+    },
+    {
+      "id": "N06",
+      "ip": "10.5.1.254",
+      "prefix": 24,
+      "expected": {
+        "network": "10.5.1.0",
+        "broadcast": "10.5.1.255",
+        "count": 253,
+        "first": "10.5.1.1",
+        "last": "10.5.1.253"
+      },
+      "status": "EXPECTED_ONLY"
+    },
+    {
+      "id": "N07",
+      "ip": "192.168.1.1",
+      "prefix": 29,
+      "expected": {
+        "network": "192.168.1.0",
+        "broadcast": "192.168.1.7",
+        "count": 5,
+        "first": "192.168.1.2",
+        "last": "192.168.1.6"
+      },
+      "status": "EXPECTED_ONLY"
+    }
+  ],
+  "behavior": [
+    {
+      "id": "N08",
+      "input": "noncontiguous netmask 255.0.255.0",
+      "expected": "INVALID_MASK; no probes",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "N09",
+      "input": "IPv4 /23 (509 peers) or /16",
+      "expected": "SCOPE_TOO_LARGE; no automatic partial scan; manual local endpoint optional",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "N10",
+      "input": "/31, /32, address network/broadcast",
+      "expected": "UNSUPPORTED_SUBNET; no sweep",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "N11",
+      "input": "loopback, cellular, tunnel, point-to-point only",
+      "expected": "NO_LOCAL_CONTEXT; no probes",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "N12",
+      "input": "IPv6-only or link-local 169.254/16 or non-RFC1918",
+      "expected": "UNSUPPORTED_SCOPE in first version; no IPv4 sweep",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "N13",
+      "input": "duplicate records same index/address/mask",
+      "expected": "deduplicate; one context",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "N14",
+      "input": "two distinct eligible interfaces, overlapping prefixes",
+      "expected": "AMBIGUOUS; no probes before explicit context selection and route proof",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "N15",
+      "input": "unknown functional type or ioctl error",
+      "expected": "no automatic selection; require verified public route evidence or stop",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "N16",
+      "input": "local interface not exposed by Network framework",
+      "expected": "ROUTE_UNVERIFIED; no unbound sweep",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "D01",
+      "input": "user presses search foreground, one authorized context, no saved IP",
+      "expected": "enumerate eligible peers; no application bytes",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "D02",
+      "input": "first permission prompt pending",
+      "expected": "single probe in permission gate; pause fanout, no false denial",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "D03",
+      "input": "connection waiting with localNetworkDenied",
+      "expected": "PERMISSION_REQUIRED; cancel fanout; settings guidance",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "D04",
+      "input": "permission restored on foreground",
+      "expected": "fresh context and one authorized search; no stale results",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "D05",
+      "input": "one open TCP 9100 with matching bound path, no model identity",
+      "expected": "CANDIDATE_UNVERIFIED; requires physical confirmation, no automatic print",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "D06",
+      "input": "multiple open TCP 9100, no model identity",
+      "expected": "show candidates; no auto-select",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "D07",
+      "input": "open port on nonprinter / wrong serial",
+      "expected": "no READY, no print",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "D08",
+      "input": "matching documented stable printer identifier at changed IP",
+      "expected": "READY after fresh proof, persist endpoint; no print",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "D09",
+      "input": "cached IP same but different device",
+      "expected": "invalidate old endpoint; no auto print",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "D10",
+      "input": "cached IP outside current scope",
+      "expected": "do not connect to it; rediscover within selected scope",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "D11",
+      "input": "TCP connect ready, path source/index mismatches selected context",
+      "expected": "discard result; ROUTE_UNVERIFIED, no retries unbound",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "D12",
+      "input": "all refused or timed out within budget",
+      "expected": "NO_CANDIDATE if fully traversed; SEARCH_INCOMPLETE if budget expired",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "D13",
+      "input": "user cancels with in-flight callbacks",
+      "expected": "cancel all; exactly one terminal event; discard late results",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "D14",
+      "input": "network changes while searching",
+      "expected": "invalidate epoch, cancel, debounce and re-resolve foreground",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "D15",
+      "input": "app backgrounded mid-scan",
+      "expected": "cancel and persist no provisional candidate",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "D16",
+      "input": "double tap / simultaneous reconnect",
+      "expected": "one actor-owned generation; coalesce or supersede, max 16 live probes",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "D17",
+      "input": "expired cached confirmation or new session/reboot without stable ID",
+      "expected": "confirmation required; no READY merely from IP",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "D18",
+      "input": "manual IP malformed, multicast, self, out-of-subnet",
+      "expected": "reject before connection",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "D19",
+      "input": "explicit user confirmation for candidate after existing manual test print",
+      "expected": "session-scoped READY_USER_CONFIRMED; save hint, not durable identity",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "D20",
+      "input": "foreground and hotspot off or printer powered down",
+      "expected": "NOT_CONFIRMED; no automatic polling loop or bill retry",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "D21",
+      "input": "no documented Bonjour service",
+      "expected": "skip browse; no wildcard browse or new multicast entitlement",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "D22",
+      "input": "app reconnect callback during bill transmission",
+      "expected": "discovery never retries/interrupts print; defer until print idle",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "D23",
+      "input": "permission revoked after ready",
+      "expected": "invalidate lease, no new handoff",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "D24",
+      "input": "total deadline reached with queued hosts",
+      "expected": "cancel active; report examined/total, incomplete not no printer",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "D25",
+      "input": "route change after verification before handoff",
+      "expected": "reject stale lease; fresh validation, no automatic printing",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "D26",
+      "input": "storage corrupt/unknown profile schema",
+      "expected": "discard hint safely; no credentials, start unconfigured",
+      "status": "NOT_RUN"
+    }
+  ]
+}
