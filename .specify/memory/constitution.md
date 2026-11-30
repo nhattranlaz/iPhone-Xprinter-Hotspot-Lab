@@ -31,3 +31,6 @@ Do not require secretary to know SSID, BSSID, IP, subnet or ESP-Touch version. D
 
 ## AP identity guard — AP-IDENTITY-10
 Do not use a fixed, cached across sessions, invented, or inferred BSSID for iPhone Personal Hotspot. Apple documents interface MAC randomization. Do not confuse receiver station association policy with ESP-Touch sender requirements. Existing owned-network observation for Lab may be proposed, not a required second device in production. Keep no technical input fields for secretary, discovery-first and explicit approval controls. Pause if new device/vendor evidence unavailable instead of repeating research.
+
+## Owner source-first rule — REFERENCE-REUSE-11
+Prefer official documents, working app samples and existing licensed implementations over speculative protocol redesign. Owner real-device evidence of SSID omission accepted within its scope. Explicit source-defined zero-BSSID omission experiment permitted only after separate approval with synthetic data, not treated as actual verified AP identity or default/live behavior. Preserve source license/provenance, privacy, new transport and existing tests. No legacy Lab connection code or new diagnostic app; mandatory approval controls remain.

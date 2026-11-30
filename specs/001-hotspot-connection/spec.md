@@ -40,3 +40,6 @@ V2 official API permits omitted SSID with real BSSID; V1 still depends on SSID; 
 
 ## AP-IDENTITY-10
 Apple documents random MAC addresses for Personal Hotspot interfaces on startup. No public own-host BSSID API verified, no stable cache or derived MAC. Official receiver bssid_set is station association policy, not sender omission proof; V2 header uses BSSID CRC8 and official sender requires BSSID. Both-omitted firmware mode UNKNOWN. Keep discovery-first; initial password-only provisioning BLOCKED pending new exact-device evidence. See esptouch-ap-identity-10.md. No runtime changes, no new tests.
+
+## REFERENCE-REUSE-11
+Owner reports older TestFlight XP-Q200 joined with SSID omitted in correct command structure; exact BSSID/version/topology not independently captured. Source-first selection: pinned abobija/esp-smartconfig-dart MIT provides existing empty-SSID-capable API and zero-BSSID default, community V2 join with real SSID and zero BSSID (ACK missing); not both-omitted same-host proof. 19 public repos screened. Do not invent protocol, use selected reference under explicit experimental gate and strict defaults, no wholesale logging/transport reuse. See esptouch-reference-reuse-11.md. Live provisioning still HOLD.
