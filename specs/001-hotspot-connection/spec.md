@@ -64,3 +64,6 @@ Owner reported current 2.0 build 4. Candidate 5 conditional on confirmed complet
 
 ## TESTFLIGHT-16 one-confirmation UX
 Manual workflow prefilled fixed build 5 and pinned approved source f1607f1af35095388842724b325b1c5b4c1845c4; one combined confirmation, public branch and first-attempt gates. Known current highest 4 is Owner report, not independently verified ASC data. No automatic dispatch or retry. Signing and IPA verification unchanged.
+
+## TESTFLIGHT-16 actual run
+Run 46451030749 halted before archive because supplied distribution provisioning profile did not contain true multicast entitlement. Certificate identity and project generation passed. No IPA or upload. Keep entitlement checks; correct existing profile under separate approval. No automatic retry.

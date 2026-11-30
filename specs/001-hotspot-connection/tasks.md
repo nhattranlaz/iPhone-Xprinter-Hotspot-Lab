@@ -71,3 +71,5 @@ Every next task proposal includes task ID, baseline, scope/gates/limits and acti
 - [ ] TESTFLIGHT-16 resumed: Owner reports version 2.0 build 4. Candidate 5; manual-only release workflow installed, prefilled candidate and known build list, explicit inventory/pending confirmation gate. One-run approval unused. Manual dispatch required; no actual build/signing/upload. Stop if inventory or other gate fails.
 
 - [ ] TESTFLIGHT-16 UX: one confirmation only, prefilled fixed build 5 and pinned preceding source SHA; all release checks retained. No dispatch; Owner to confirm build unused/no pending/no added fees and run once.
+
+- [ ] TESTFLIGHT-16 actual attempt FAILED (run 46451030749): missing multicast in supplied provisioning profile; archive/upload skipped. One-run approval consumed. Next proposal XPRINTER-MULTICAST-PROFILE-FIX-17: verify existing App Store distribution capability/profile and replace only profile secret with verified regenerated profile. No retry/build until separate authorization.
