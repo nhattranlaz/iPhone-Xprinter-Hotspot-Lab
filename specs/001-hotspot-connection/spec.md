@@ -58,3 +58,6 @@ Owner-approved scoped first-join OS policy does not require a responding TCP pee
 
 ## TESTFLIGHT-16 checkpoint
 Owner conditional one-run approval received. Public standard runner eligibility confirmed; exact current draft remains inactive. Live ASC build inventory and pending deliveries unavailable, build 5 unverified, no new workflow dispatch action. STOP before activation or build; retain all prior evidence. See esptouch-testflight-16.md. Resume same task with new evidence, no new research cycle.
+
+## TESTFLIGHT-16 resume
+Owner reported current 2.0 build 4. Candidate 5 conditional on confirmed complete inventory and no concurrent/pending delivery. Manual-only workflow installed, existing runtime source unchanged; actual dispatch/signing/upload pending. No automatic triggers, artifact storage or retry. See esptouch-testflight-16.md.
