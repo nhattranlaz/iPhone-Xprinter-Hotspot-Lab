@@ -16,3 +16,6 @@ Owner explicitly authorizes a new branch in Xprinter Hotspot Lab only. clean-con
 
 ## Owner priority amendment — 2026-11-30
 Prioritize P0 provisioning: one iPhone hosts WiFi and joins an unconfigured XP-Q200. Discovery release is paused until separately authorized. No old connection/app analysis. Select only a documented exact hardware/firmware transport; no guessed credentials/protocol, firmware flashing or test transmission without approval. Preserve working print and exact existing discovery source/test evidence.
+
+## Mandatory task approval — Owner rule 2026-11-30
+For every next task, provide clear proposal (task ID, repo/branch, baseline, scope, acceptance/evidence, prohibitions) and two actionable chat controls Đồng ý / Không đồng ý. Do not execute before explicit Owner approval. Save the next proposal and checkpoint in Spec Kit. Status inquiries do not authorize execution. No release without separate approval. Applies to all future Lab tasks; preserve existing WWT2 owner rules independently.

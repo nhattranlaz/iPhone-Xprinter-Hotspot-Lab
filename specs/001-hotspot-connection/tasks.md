@@ -22,5 +22,9 @@ Owner approved exact baseline 543c8eb4244322736c818d35d2913a7ad5f013ed on clean-
 
 ## P0 provisioning priority reset — 2026-11-30
 - [x] XPRINTER-OFFICIAL-PROVISIONING-01: official source/SDK/transport research and acceptance plan, no exact Q200 firmware protocol proof; see provisioning-research-01.md. 105/105 previous PASS preserved, not rerun. No runtime changes.
-- [ ] XPRINTER-OFFICIAL-PROVISIONING-CAPABILITY-02 (NEXT, Owner approval plus actual evidence): identify hardware/firmware from redacted self-test/label, official SDK/manual or manufacturer reply if available. Evaluate BLE, SoftAP or documented SmartConfig only on evidence; select supported method and design contract. If absent HOLD; no speculative packet code or repeated unchanged research. No build, Actions, WWT2, Codex or fees.
+- [x] XPRINTER-OFFICIAL-PROVISIONING-CAPABILITY-02: Self-test 2.4G/wait mode, QR twice decoded to Espressif WeChat-oriented page; official AirKiss documentation corroborates lead, exact firmware mode and own-hotspot radio/entitlement still HOLD. See provisioning-capability-02.md and provisioning-selftest-evidence.json. No code or transmission, prior 105/105 unchanged.
+- [ ] XPRINTER-OFFICIAL-SMARTCONFIG-HOST-03 (NEXT PROPOSAL, Owner approval): official-only AirKiss/V1/dual/V2 compatibility and licensing; design AP-host transport feasibility test with no credentials, zero associated clients, route/interface, entitlement and independent join verification. No real transmission or runtime code; if exact evidence absent HOLD encoder. No build, Actions, Codex, WWT2, print changes or fees.
 - [ ] Provisioning implementation and real-device release only after capability gate and separate Owner approval. Discovery release remains PAUSED.
+
+## Mandatory approval rule
+Every next task proposal includes task ID, baseline, scope/gates/limits and actionable Đồng ý / Không đồng ý controls. Await Owner approval before execution. Persist next proposal and checkpoint; release remains PAUSED. No code changes in CAPABILITY-02.
