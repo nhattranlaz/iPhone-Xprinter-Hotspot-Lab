@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-30",
+  "source": "Owner-supplied Apple Developer portal screenshot, same App ID configuration page as preceding screenshots",
+  "imageSHA256": "2308bf5c8a339f63981c64fae1c234bce91faa1f63e8af63f7c3e6518f67c62f",
+  "dimensions": [
+    1920,
+    1040
+  ],
+  "bundleID": "com.nhattranlaz.xprinterhotspotlab",
+  "capability": "Multicast Networking",
+  "visibleStatus": "Assigned",
+  "accountAssignment": "CONFIRMED_BY_OWNER_SCREENSHOT",
+  "developmentDistribution": "UNKNOWN",
+  "testFlightDistribution": "UNKNOWN",
+  "profileEntitlement": "UNKNOWN",
+  "signedAppEntitlement": "UNKNOWN",
+  "liveTransmission": "HOLD",
+  "note": "App ID identity established by preceding screenshot; current scrolled view shows Assigned on same configuration page. No screenshot bytes, account name, Team ID, portal resource identifier or credentials committed. No direct authenticated portal or profile inspection. Assignment does not prove distribution or actual signed entitlement."
+}

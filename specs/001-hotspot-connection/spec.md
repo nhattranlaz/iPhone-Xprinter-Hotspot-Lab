@@ -28,3 +28,6 @@ Exact existing App ID verified in source; actual Apple managed capability, distr
 
 ## APPLE-CAPABILITY-07
 Owner approved verification; BLOCKED awaiting new current Apple capability/distribution evidence for exact Xprinter App ID. No positive approval, current profile or signed entitlement proof. Do not infer denial. Real transmission HOLD. Resume only with new evidence; no repeated unchanged checks. See esptouch-apple-capability-07.md. All prior code and isolated test evidence unchanged.
+
+## APPLE-CAPABILITY-07 RESUME — new evidence
+Owner portal screenshot confirms Multicast Networking Assigned for the existing Xprinter Hotspot Lab App ID. This supersedes prior unknown account-assignment status, not distribution/profile/signature verification. No duplicate request; source-only diagnostic preparation may proceed with separate approval. Live transmission and signing/release gates HOLD pending evidence. See apple-capability-evidence-07.json.
