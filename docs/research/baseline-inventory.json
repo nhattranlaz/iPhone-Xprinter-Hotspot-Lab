@@ -1,0 +1,601 @@
+{
+  "baseline": "5199954b104370f725c4e71222343e57c9823405",
+  "inventory": [
+    {
+      "path": ".github/workflows/android-lab.yml",
+      "sha": "1ca3e5b866410ea44e4b728ef9b1ba88af6cc62b",
+      "size": 715
+    },
+    {
+      "path": ".github/workflows/ios-build.yml",
+      "sha": "2702509c937c50d39cc90e1665ad87019208f93c",
+      "size": 540
+    },
+    {
+      "path": ".github/workflows/ios-clean-build.yml",
+      "sha": "f14f4ecbce24d7e7879ba47353cea158cf0d19e4",
+      "size": 580
+    },
+    {
+      "path": ".github/workflows/ios-clean-preflight.yml",
+      "sha": "2b189d562e09c2c090f01950127e86e84835813c",
+      "size": 8181
+    },
+    {
+      "path": ".github/workflows/testflight-clean.yml",
+      "sha": "e98fb7a02a2c6838c3df24f3bf282b38217dc711",
+      "size": 8624
+    },
+    {
+      "path": ".github/workflows/testflight.yml",
+      "sha": "e0f7640e9b7b54dcf27bd9577d911bfed8972fac",
+      "size": 7172
+    },
+    {
+      "path": ".github/workflows/upload-verified-clean-ipa.yml",
+      "sha": "d079c8cfc7bb1e7954ef096d93bd9d6a6e44eec1",
+      "size": 1434
+    },
+    {
+      "path": "ExportOptions.plist",
+      "sha": "5db554572a99a3fb0ed608161c67b2903e57a85a",
+      "size": 589
+    },
+    {
+      "path": "LAB3_CHECKPOINT.md",
+      "sha": "9c0868ec686a8c6df1899576f369538605c7b793",
+      "size": 2265
+    },
+    {
+      "path": "README.md",
+      "sha": "7a44d9efbb53f6b7f2e6d185bbbd8a8218c9aba1",
+      "size": 513
+    },
+    {
+      "path": "XprinterHotspotLab/Assets.xcassets/AppIcon.appiconset/Contents.json",
+      "sha": "f43c56c2882fed08b8cc1a62897212de66fbab1e",
+      "size": 285
+    },
+    {
+      "path": "XprinterHotspotLab/Assets.xcassets/Contents.json",
+      "sha": "6df34f3acbf64afeb04834b767fadb7a3655f00b",
+      "size": 39
+    },
+    {
+      "path": "XprinterHotspotLab/ContentView.swift",
+      "sha": "9d8cb41f109b26fa48c33ff6eeab2ec19168205a",
+      "size": 4452
+    },
+    {
+      "path": "XprinterHotspotLab/HotspotCredentialModel.swift",
+      "sha": "5541c75ac717864a17df5ea24f4b1d8d6130ae7c",
+      "size": 1651
+    },
+    {
+      "path": "XprinterHotspotLab/HotspotDiagnostic.swift",
+      "sha": "e944a28013743f3a0eb78b0b370b2694a9a7394d",
+      "size": 6293
+    },
+    {
+      "path": "XprinterHotspotLab/PrinterClient.swift",
+      "sha": "e4d5ce9c5b0c541379e422fe4a80a8f49f682de3",
+      "size": 3081
+    },
+    {
+      "path": "XprinterHotspotLab/PrinterSetupService.swift",
+      "sha": "b221dbbbb781fbd1d770f60ff6ea9a40c852692c",
+      "size": 2222
+    },
+    {
+      "path": "XprinterHotspotLab/ProvisioningClient.swift",
+      "sha": "73870bc38a31d0993761733a1c13d49c2d28497e",
+      "size": 139
+    },
+    {
+      "path": "XprinterHotspotLab/ProvisioningClient2.swift",
+      "sha": "d5dc2f08d6018cf636dcf48a9255d64bbf06b63b",
+      "size": 3311
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/CocoaAsyncSocket/GCD/GCDAsyncUdpSocket.h",
+      "sha": "7438e22c26b402f469bc723f35f9df98a5d7c10c",
+      "size": 47576
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/CocoaAsyncSocket/GCD/GCDAsyncUdpSocket.m",
+      "sha": "6fce269f6da5ff234b08898ac1b488f530241dfb",
+      "size": 138018
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/Common/ESPUtils/ESPAES.h",
+      "sha": "82e47ff9da26892f4141b39908a0379927caee33",
+      "size": 318
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/Common/ESPUtils/ESPAES.m",
+      "sha": "9a3f718de96db3d098e453c252a5edc98241fce7",
+      "size": 2307
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/Common/ESPUtils/ESPTools.h",
+      "sha": "4a7c388d473a4fcd901a024ea7a0d316b79a3de9",
+      "size": 407
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/Common/ESPUtils/ESPTools.m",
+      "sha": "0a682d01b4c3d15dd5854b809a5eac838ee88043",
+      "size": 4867
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/Common/ESPUtils/ESPVersionMacro.h",
+      "sha": "cdb62239f619fd41cb96a09e160588e5037e73f9",
+      "size": 993
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/Common/ESPUtils/ESP_ByteUtil.h",
+      "sha": "9315d8effad39de3b7535e7a7c688e60a4734617",
+      "size": 2929
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/Common/ESPUtils/ESP_ByteUtil.m",
+      "sha": "dfe3307ca23630121e98f27609040a1c0049fbc0",
+      "size": 4033
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/Common/ESPUtils/ESP_CRC8.h",
+      "sha": "98aea244ad96d612a1e927375001e591d734a857",
+      "size": 1326
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/Common/ESPUtils/ESP_CRC8.m",
+      "sha": "924ba4e648fd561a3f35e3cd8fe7a2112a07879c",
+      "size": 1504
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/Common/ESPUtils/ESP_NetUtil.h",
+      "sha": "bf6870874360930fbad025aa16316efda6569563",
+      "size": 1616
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/Common/ESPUtils/ESP_NetUtil.m",
+      "sha": "b2e8d60d543f85e46f060275b9f7fc2291f7d066",
+      "size": 4957
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/Common/ESPUtils/ESP_WifiUtil.h",
+      "sha": "becdeab4d6d81bde2836c41b365e9c0c05579457",
+      "size": 796
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/Common/ESPUtils/ESP_WifiUtil.m",
+      "sha": "d7dc0d931e08e1be4d3fd28507ebf56ba6730a01",
+      "size": 3423
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/ESPTouch/esptouch/ESPTouchDelegate.h",
+      "sha": "e04eccc81b1111bc41d94a3b1ef3ab9dfba12293",
+      "size": 463
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/ESPTouch/esptouch/ESPTouchResult.h",
+      "sha": "198a66320171a597fa9f60c6e67fae2d09ca0443",
+      "size": 927
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/ESPTouch/esptouch/ESPTouchTask.h",
+      "sha": "e57bb79905fcede8f1df912ca8293267be223293",
+      "size": 3910
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/ESPTouch/protocol/ESPDataCode.h",
+      "sha": "f8c9c02cb7cee626518b16fc279fd86ef1934c4e",
+      "size": 832
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/ESPTouch/protocol/ESPDataCode.m",
+      "sha": "21e2f234143c4c4bc83b52f2d9243495dff652fc",
+      "size": 1513
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/ESPTouch/protocol/ESPDatumCode.h",
+      "sha": "6762119ea276bc8814bd5840cebe827e348d0565",
+      "size": 797
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/ESPTouch/protocol/ESPDatumCode.m",
+      "sha": "ec812bda7bc4cdf1642b5e84136fd79d94d219f6",
+      "size": 5972
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/ESPTouch/protocol/ESPGuideCode.h",
+      "sha": "6c3f28d5ef8220e4859c703df8c70802b9d12d4d",
+      "size": 224
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/ESPTouch/protocol/ESPGuideCode.m",
+      "sha": "fb1c8bbf9ac5aa7779d8cfd8ab20bd38ccc3e4c3",
+      "size": 617
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/ESPTouch/protocol/ESPTouchGenerator.h",
+      "sha": "ca4306c89693cac0e7d1706f64ae3dede093f922",
+      "size": 1091
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/ESPTouch/protocol/ESPTouchGenerator.m",
+      "sha": "20e8319f626855cfce8ff594447b1800f6f78a52",
+      "size": 1781
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/ESPTouch/task/ESPTouchResult.m",
+      "sha": "d1f6c52bd16ecf2ede05db431207ba1ccc4d2721",
+      "size": 1094
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/ESPTouch/task/ESPTouchTask.m",
+      "sha": "d4f54b2a4b999746f66b55e49ff8bddb9f6394c4",
+      "size": 18097
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/ESPTouch/task/ESPTouchTaskParameter.h",
+      "sha": "76278bcde830459ddf4142540e4e9773989f44e2",
+      "size": 4324
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/ESPTouch/task/ESPTouchTaskParameter.m",
+      "sha": "2408d856d96aafa8b3d2b8b4b8a8ed8c7a05a6cf",
+      "size": 6215
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/ESPTouch/udp/ESPUDPSocketClient.h",
+      "sha": "597d9b29b9c4c55faf629c0cb528546f1e90d64f",
+      "size": 1341
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/ESPTouch/udp/ESPUDPSocketClient.m",
+      "sha": "0b6fa465a064e3787dd6b7cd6293ad292e250b33",
+      "size": 8519
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/ESPTouch/udp/ESPUDPSocketServer.h",
+      "sha": "e798518120ca32d80f7c6b6a65463d7801589578",
+      "size": 948
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/ESPTouch/udp/ESPUDPSocketServer.m",
+      "sha": "b0a1c32bd2003124361659bcd8d4849fa44271e8",
+      "size": 9392
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/ESPTouchV2/ESPPacketUtils.h",
+      "sha": "24e44674ea1107c9b7b5baa34954e2a97326f2ab",
+      "size": 459
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/ESPTouchV2/ESPPacketUtils.m",
+      "sha": "02d8754e19f2a38bf36b8be6680a5e5301ef7014",
+      "size": 827
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/ESPTouchV2/ESPProvisioner.h",
+      "sha": "48baf8fc6edd8ec05b862ee8cea42840f2a796cb",
+      "size": 1238
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/ESPTouchV2/ESPProvisioner.m",
+      "sha": "b93b80f214205dd7e747fd74afc828216df68f74",
+      "size": 3116
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/ESPTouchV2/ESPProvisioningListeners.h",
+      "sha": "236969dcd217cea86e40ecc9212d3cdfa3788746",
+      "size": 255
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/ESPTouchV2/ESPProvisioningParams.h",
+      "sha": "9feccd22c63d6753fc07ad295e55e2b279a5f50b",
+      "size": 850
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/ESPTouchV2/ESPProvisioningParams.m",
+      "sha": "fd35b0b562c78f4a8bd3bddb3bff7f5695d34899",
+      "size": 12886
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/ESPTouchV2/ESPProvisioningRequest.h",
+      "sha": "c8ece1a699e24e9c7336512b4c91905e829f51f1",
+      "size": 665
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/ESPTouchV2/ESPProvisioningRequest.m",
+      "sha": "d699fa20b6901d218090b5a42a17523459a49636",
+      "size": 474
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/ESPTouchV2/ESPProvisioningResult.h",
+      "sha": "8e1576dca34d438fee6e26b7e1070fe2cc29ea5b",
+      "size": 466
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/ESPTouchV2/ESPProvisioningResult.m",
+      "sha": "f6f21438866421979030d4f68dae0c4540390efb",
+      "size": 417
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/ESPTouchV2/ESPProvisioningUDP.h",
+      "sha": "08e0113014a04bdf862c7e37b6791111c166399c",
+      "size": 1548
+    },
+    {
+      "path": "XprinterHotspotLab/Vendor/ESPTouchV2/ESPProvisioningUDP.m",
+      "sha": "ecff08d8923051f73106f6006a1c290cbf1c1728",
+      "size": 12390
+    },
+    {
+      "path": "XprinterHotspotLab/XprinterHotspotLab-Bridging-Header.h",
+      "sha": "603a97582b96cf3119b92ea4fc0e78df59caae6d",
+      "size": 102
+    },
+    {
+      "path": "XprinterHotspotLab/XprinterHotspotLabApp.swift",
+      "sha": "fb1d0a0e922e8e3b7c30e28e469ef6236af16bd4",
+      "size": 131
+    },
+    {
+      "path": "android-lab/app/build.gradle.kts",
+      "sha": "f85b75d19a7ae1bda28517c6b4f2616f1ea2b892",
+      "size": 785
+    },
+    {
+      "path": "android-lab/app/src/main/AndroidManifest.xml",
+      "sha": "80486c315593bfea40e6413aa426808871f19c9e",
+      "size": 1091
+    },
+    {
+      "path": "android-lab/app/src/main/java/com/wwt2/xprinterhotspotlab/EspTouchV1.kt",
+      "sha": "795e0b42d6d8216e049388715f9572b892161555",
+      "size": 1687
+    },
+    {
+      "path": "android-lab/app/src/main/java/com/wwt2/xprinterhotspotlab/MainActivity.kt",
+      "sha": "f5542e524a910d873f4ff265749bcf0c23b0834e",
+      "size": 5411
+    },
+    {
+      "path": "android-lab/build.gradle.kts",
+      "sha": "c7ad7549e74f63b6958ba4e171cc08161976da49",
+      "size": 142
+    },
+    {
+      "path": "android-lab/gradle.properties",
+      "sha": "0b88863382d1059b742e61f0ab8ad390113f9771",
+      "size": 58
+    },
+    {
+      "path": "android-lab/settings.gradle.kts",
+      "sha": "7ff7c3958608be81b531b70f91e35a2a2138eeb0",
+      "size": 328
+    },
+    {
+      "path": "ios-clean-project.yml",
+      "sha": "77ad84f4c8d7f1c131506f41c092bd8ac14c1985",
+      "size": 1304
+    },
+    {
+      "path": "ios-clean/Assets.xcassets/AppIcon.appiconset/Contents.json",
+      "sha": "f4e6bd7aff4d49f29cd798e8faa894a0dbdd0991",
+      "size": 360
+    },
+    {
+      "path": "ios-clean/Assets.xcassets/Contents.json",
+      "sha": "6df34f3acbf64afeb04834b767fadb7a3655f00b",
+      "size": 39
+    },
+    {
+      "path": "ios-clean/Bridging-Header.h",
+      "sha": "603a97582b96cf3119b92ea4fc0e78df59caae6d",
+      "size": 102
+    },
+    {
+      "path": "ios-clean/ContentView.swift",
+      "sha": "7950f3ae9311052474dbe83f77c9f702759bf79d",
+      "size": 2590
+    },
+    {
+      "path": "ios-clean/Info.plist",
+      "sha": "ee951a4fd15569efe7170f50fe2fa66ba72dc397",
+      "size": 1331
+    },
+    {
+      "path": "ios-clean/PrinterProvisioner.swift",
+      "sha": "a95b4ee2f3c7cc4fb97dd200bfd7287988da93a7",
+      "size": 1760
+    },
+    {
+      "path": "ios-clean/PrinterTCPClient.swift",
+      "sha": "ddeaab16a8b4c4f1208a544031c685f5ba25d496",
+      "size": 1456
+    },
+    {
+      "path": "ios-clean/Vendor/CocoaAsyncSocket/GCD/GCDAsyncUdpSocket.h",
+      "sha": "7438e22c26b402f469bc723f35f9df98a5d7c10c",
+      "size": 47576
+    },
+    {
+      "path": "ios-clean/Vendor/CocoaAsyncSocket/GCD/GCDAsyncUdpSocket.m",
+      "sha": "6fce269f6da5ff234b08898ac1b488f530241dfb",
+      "size": 138018
+    },
+    {
+      "path": "ios-clean/Vendor/ESPTouch/esptouch/ESPTouchDelegate.h",
+      "sha": "e04eccc81b1111bc41d94a3b1ef3ab9dfba12293",
+      "size": 463
+    },
+    {
+      "path": "ios-clean/Vendor/ESPTouch/esptouch/ESPTouchResult.h",
+      "sha": "198a66320171a597fa9f60c6e67fae2d09ca0443",
+      "size": 927
+    },
+    {
+      "path": "ios-clean/Vendor/ESPTouch/esptouch/ESPTouchTask.h",
+      "sha": "e57bb79905fcede8f1df912ca8293267be223293",
+      "size": 3910
+    },
+    {
+      "path": "ios-clean/Vendor/ESPTouch/protocol/ESPDataCode.h",
+      "sha": "f8c9c02cb7cee626518b16fc279fd86ef1934c4e",
+      "size": 832
+    },
+    {
+      "path": "ios-clean/Vendor/ESPTouch/protocol/ESPDataCode.m",
+      "sha": "21e2f234143c4c4bc83b52f2d9243495dff652fc",
+      "size": 1513
+    },
+    {
+      "path": "ios-clean/Vendor/ESPTouch/protocol/ESPDatumCode.h",
+      "sha": "6762119ea276bc8814bd5840cebe827e348d0565",
+      "size": 797
+    },
+    {
+      "path": "ios-clean/Vendor/ESPTouch/protocol/ESPDatumCode.m",
+      "sha": "ec812bda7bc4cdf1642b5e84136fd79d94d219f6",
+      "size": 5972
+    },
+    {
+      "path": "ios-clean/Vendor/ESPTouch/protocol/ESPGuideCode.h",
+      "sha": "6c3f28d5ef8220e4859c703df8c70802b9d12d4d",
+      "size": 224
+    },
+    {
+      "path": "ios-clean/Vendor/ESPTouch/protocol/ESPGuideCode.m",
+      "sha": "fb1c8bbf9ac5aa7779d8cfd8ab20bd38ccc3e4c3",
+      "size": 617
+    },
+    {
+      "path": "ios-clean/Vendor/ESPTouch/protocol/ESPTouchGenerator.h",
+      "sha": "ca4306c89693cac0e7d1706f64ae3dede093f922",
+      "size": 1091
+    },
+    {
+      "path": "ios-clean/Vendor/ESPTouch/protocol/ESPTouchGenerator.m",
+      "sha": "20e8319f626855cfce8ff594447b1800f6f78a52",
+      "size": 1781
+    },
+    {
+      "path": "ios-clean/Vendor/ESPTouch/task/ESPTouchResult.m",
+      "sha": "d1f6c52bd16ecf2ede05db431207ba1ccc4d2721",
+      "size": 1094
+    },
+    {
+      "path": "ios-clean/Vendor/ESPTouch/task/ESPTouchTask.m",
+      "sha": "6e339805460feef766b6c86a865c3dfbf733c4d7",
+      "size": 18121
+    },
+    {
+      "path": "ios-clean/Vendor/ESPTouch/task/ESPTouchTaskParameter.h",
+      "sha": "76278bcde830459ddf4142540e4e9773989f44e2",
+      "size": 4324
+    },
+    {
+      "path": "ios-clean/Vendor/ESPTouch/task/ESPTouchTaskParameter.m",
+      "sha": "2408d856d96aafa8b3d2b8b4b8a8ed8c7a05a6cf",
+      "size": 6215
+    },
+    {
+      "path": "ios-clean/Vendor/ESPTouch/udp/ESPUDPSocketClient.h",
+      "sha": "597d9b29b9c4c55faf629c0cb528546f1e90d64f",
+      "size": 1341
+    },
+    {
+      "path": "ios-clean/Vendor/ESPTouch/udp/ESPUDPSocketClient.m",
+      "sha": "0b6fa465a064e3787dd6b7cd6293ad292e250b33",
+      "size": 8519
+    },
+    {
+      "path": "ios-clean/Vendor/ESPTouch/udp/ESPUDPSocketServer.h",
+      "sha": "e798518120ca32d80f7c6b6a65463d7801589578",
+      "size": 948
+    },
+    {
+      "path": "ios-clean/Vendor/ESPTouch/udp/ESPUDPSocketServer.m",
+      "sha": "b0a1c32bd2003124361659bcd8d4849fa44271e8",
+      "size": 9392
+    },
+    {
+      "path": "ios-clean/Vendor/ESPUtils/ESPAES.h",
+      "sha": "82e47ff9da26892f4141b39908a0379927caee33",
+      "size": 318
+    },
+    {
+      "path": "ios-clean/Vendor/ESPUtils/ESPAES.m",
+      "sha": "9a3f718de96db3d098e453c252a5edc98241fce7",
+      "size": 2307
+    },
+    {
+      "path": "ios-clean/Vendor/ESPUtils/ESPTools.h",
+      "sha": "4a7c388d473a4fcd901a024ea7a0d316b79a3de9",
+      "size": 407
+    },
+    {
+      "path": "ios-clean/Vendor/ESPUtils/ESPTools.m",
+      "sha": "0a682d01b4c3d15dd5854b809a5eac838ee88043",
+      "size": 4867
+    },
+    {
+      "path": "ios-clean/Vendor/ESPUtils/ESPVersionMacro.h",
+      "sha": "cdb62239f619fd41cb96a09e160588e5037e73f9",
+      "size": 993
+    },
+    {
+      "path": "ios-clean/Vendor/ESPUtils/ESP_ByteUtil.h",
+      "sha": "9315d8effad39de3b7535e7a7c688e60a4734617",
+      "size": 2929
+    },
+    {
+      "path": "ios-clean/Vendor/ESPUtils/ESP_ByteUtil.m",
+      "sha": "dfe3307ca23630121e98f27609040a1c0049fbc0",
+      "size": 4033
+    },
+    {
+      "path": "ios-clean/Vendor/ESPUtils/ESP_CRC8.h",
+      "sha": "98aea244ad96d612a1e927375001e591d734a857",
+      "size": 1326
+    },
+    {
+      "path": "ios-clean/Vendor/ESPUtils/ESP_CRC8.m",
+      "sha": "924ba4e648fd561a3f35e3cd8fe7a2112a07879c",
+      "size": 1504
+    },
+    {
+      "path": "ios-clean/Vendor/ESPUtils/ESP_NetUtil.h",
+      "sha": "bf6870874360930fbad025aa16316efda6569563",
+      "size": 1616
+    },
+    {
+      "path": "ios-clean/Vendor/ESPUtils/ESP_NetUtil.m",
+      "sha": "b2e8d60d543f85e46f060275b9f7fc2291f7d066",
+      "size": 4957
+    },
+    {
+      "path": "ios-clean/Vendor/ESPUtils/ESP_WifiUtil.h",
+      "sha": "becdeab4d6d81bde2836c41b365e9c0c05579457",
+      "size": 796
+    },
+    {
+      "path": "ios-clean/Vendor/ESPUtils/ESP_WifiUtil.m",
+      "sha": "d7dc0d931e08e1be4d3fd28507ebf56ba6730a01",
+      "size": 3423
+    },
+    {
+      "path": "ios-clean/XprinterSetupApp.swift",
+      "sha": "f15363650d42d47487915b33243db765531ca5a5",
+      "size": 126
+    },
+    {
+      "path": "project.yml",
+      "sha": "c5b42e2a964af73cd9e5f33738e1d2e69acfa78f",
+      "size": 1812
+    }
+  ],
+  "scope": "Git tree metadata only; not full content audit"
+}
