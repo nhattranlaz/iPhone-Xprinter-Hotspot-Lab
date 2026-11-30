@@ -1,0 +1,27 @@
+PASS H01 /28 broadcast
+PASS H02 /24 broadcast
+PASS H03 offset subnet
+PASS H04 none
+PASS H05 duplicate
+PASS H06 ambiguous
+PASS H07 chosen
+PASS H08 missing selected
+PASS H09 unknown competing
+PASS H10 unknown not selectable
+PASS H11 excluded
+PASS H12 down
+PASS H13 noncontiguous
+PASS H14 public IP
+PASS H15 network address
+PASS H16 /31
+PASS H17 background
+PASS H18 no consent
+PASS H19 hotspot unconfirmed
+PASS H20 entitlement unknown
+PASS H21 permission denied
+PASS H22 permission unknown
+PASS H23 dry run only
+PASS H24 route changed
+PASS H25 no stale permission
+PASS H26 native disabled
+TOTAL 26/26

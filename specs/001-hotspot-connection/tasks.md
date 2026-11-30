@@ -31,4 +31,7 @@ Every next task proposal includes task ID, baseline, scope/gates/limits and acti
 
 ## ESP-Touch-only P0 checkpoint
 - [x] XPRINTER-OFFICIAL-ESPTOUCH-HOST-03: official upstream V1/V2 source and Apple API research; host transport architecture, BSSID and ACK contracts, entitlement and zero-client RF measurement gates. Exact firmware version, licensed chipset, signed entitlement and AP-host feasibility OPEN; no runtime change or transmission. See esptouch-host-03.md. 105/105 historical checks unchanged.
-- [ ] XPRINTER-ESPTOUCH-TRANSPORT-DIAGNOSTIC-04 (NEXT PROPOSAL, Owner approval): independent disabled-by-default public Apple interface + bound UDP diagnostic source and pure synthetic fixtures, no credentials, encoder or live transmission; entitlement/signing and zero-client measurement plan. No app build, Actions, WWT2, Codex, print changes or fees. Real diagnostic/physical test separately authorized. Preserve 105/105. Do not repeat unchanged blocker searches.
+- [ ] XPRINTER-ESPTOUCH-TRANSPORT-DIAGNOSTIC-04: superseded by Owner-approved HOST-TRANSPORT-04.
+
+- [x] XPRINTER-ESPTOUCH-HOST-TRANSPORT-04: independent Swift/C dry-run plan and disabled native bind-only candidate; actual 26/26 isolated checks PASS, 105/105 preserved not rerun. Apple branch NOT_RUN, no datagrams. See esptouch-host-transport-04.md.
+- [ ] XPRINTER-ESPTOUCH-HOST-PREFLIGHT-05 (NEXT PROPOSAL): verify signed multicast entitlement evidence, trusted iOS interface inventory/classification, bind-only diagnostic lifecycle/gates; isolated tests, supported SDK typecheck only if available, no credential encoder, no real packets, no app build, Actions, Codex, WWT2, print changes or fees. HOLD when required evidence absent. Owner approval required.

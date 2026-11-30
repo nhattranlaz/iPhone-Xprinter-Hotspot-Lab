@@ -16,3 +16,6 @@ Actual 2.4 GHz network mode and manufacturer-linked QR verified; payload https:/
 
 ## Owner correction — ESPTOUCH-HOST-03 (2026-11-30)
 Owner confirms XP-Q200 only uses ESP-Touch; this supersedes the AirKiss hypothesis, not proof of V1/V2 or exact chipset. Active provisioning scope ESP-Touch only; no AirKiss/BLE/SoftAP/Wireless Link/old connection code. P0 same-phone hotspot host. Prove public interface, signed multicast entitlement and zero-client RF or actual join before claiming feasibility. See esptouch-host-03.md. Separate diagnostic, encoder, ACK and join gates. Discovery release remains paused, print and 105 checks frozen.
+
+## HOST-TRANSPORT-04
+Independent lab-esptouch/ dry-run Swift/C plan, optional disabled native bind-only source. No real packet API or integration. 26/26 isolated checks; 105/105 historical evidence preserved. Native inventory and entitlement verification still OPEN, no RF or join claim. See esptouch-host-transport-04.md.
