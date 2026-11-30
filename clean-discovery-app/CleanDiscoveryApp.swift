@@ -10,6 +10,16 @@ import UIKit
 @MainActor final class LabScreenModel: ObservableObject {
     let printer = PrinterTCPClient() // frozen original source, explicit test only
     private let discovery: AppleDiscovery?
+    private let experiment = PasswordExperimentSession(channel: TouchNativeChannel())
+    private var experimentTask: Task<Void,Never>?
+    private var foregrounded = false
+    @Published private(set) var experimentBusy = false
+    // These remain UNKNOWN until separately authorized signing and permission evidence
+    // is wired to the exact released app. Never substitute Assigned or user toggles.
+    private let experimentSigning: PreflightEvidence = .unknown
+    private let experimentPermission: PreflightEvidence = .unknown
+    var experimentAvailable: Bool { ExperimentRelease.enabled && experimentSigning == .verified && experimentPermission == .verified }
+    var experimentCanStart: Bool { experimentAvailable && foregrounded && !experimentBusy && trial == nil && discovery?.driver.provisioningContext != nil }
     @Published private(set) var machine = Machine(profile:nil)
     @Published private(set) var records: [Record] = []
     @Published private(set) var readyIP: String?
@@ -26,7 +36,83 @@ import UIKit
             discovery=AppleDiscovery(store:ProfileStore(url:folder.appendingPathComponent("printer-profile.json")))
         } catch { discovery=nil; message="Không mở được nơi lưu cấu hình. Không dò hoặc in thử."; storageError=true }
     }
-    func foreground(_ value: Bool) { discovery?.foreground(value); refresh() }
+    func foreground(_ value: Bool) {
+        foregrounded = value
+        if !value { cancelExperiment() }
+        discovery?.foreground(value); refresh()
+    }
+    private func experimentGate() -> ExperimentGate {
+        // A start tap explicitly confirms owned Hotspot and consents to this one setup.
+        ExperimentGate(released: ExperimentRelease.enabled, foreground: foregrounded,
+                       consent: true, hostConfirmed: true, signed: experimentSigning, permission: experimentPermission)
+    }
+    private func routeForExperiment(_ selection: Record?, gate: ExperimentGate) -> (TouchHost, Row)? {
+        guard gate.allowed, let d = discovery, let context = try? resolve(d.records(), selection: selection).get(),
+              case .available(let inventory) = nativeSnapshot() else { return nil }
+        let approval = Approval(foreground: gate.foreground, consent: gate.consent, hostConfirmed: gate.hostConfirmed, permission: gate.permission, signed: gate.signed)
+        let rows = Set(inventory.filter { Int($0.index) == context.index && $0.ip == context.source && $0.destination == context.broadcast && $0.mask == ~(context.network ^ context.broadcast) })
+        guard rows.count == 1, let row = rows.first, let host = touchHost(row, approval: approval, inventory: inventory) else { return nil }
+        return (host, row)
+    }
+    func startExperiment(password: String, selection: Record?) {
+        guard experimentCanStart, let d = discovery, let prior = d.driver.provisioningContext else {
+            message = "Cấp Wi-Fi thử nghiệm đang khóa hoặc chưa hoàn tất lượt dò. Không gửi dữ liệu."; return
+        }
+        let gate = experimentGate()
+        guard let (host, row) = routeForExperiment(selection, gate: gate),
+              Int(host.index) == prior.index, host.ip == prior.source, host.destination == prior.broadcast,
+              (try? PasswordExperiment.prepare(password: password, host: host)) != nil else {
+            message = "Mật khẩu phải có 8–63 ký tự ASCII hoặc đường truyền chưa xác minh."; return
+        }
+        let approval = Approval(foreground: gate.foreground, consent: gate.consent, hostConfirmed: gate.hostConfirmed, permission: gate.permission, signed: gate.signed)
+        guard nativePreflight(approval: approval, selected: row, mode: .broadcast) == .boundOnly else {
+            message = "Chưa xác minh được UDP. Không gửi cấu hình."; return
+        }
+        d.driver.cancel() // remove prior Discovery consent/reconnect before UDP opens
+        guard experiment.start(password: password, host: routeForExperiment(selection, gate: gate)?.0,
+                               gate: gate, discoveryIdle: d.driver.provisioningIdle, now: AppleDiscovery.now()) else {
+            experimentBusy = experiment.blocksDiscovery
+            message = "Không mở được phiên thử nghiệm. Không tự thử lại."; refresh(); return
+        }
+        experimentBusy = true
+        message = "Đang thử cấp Wi-Fi V2. Chưa xác nhận máy in kết nối."
+        experimentTask = Task { @MainActor [weak self] in
+            while !Task.isCancelled {
+                guard let self else { return }
+                if !self.stepExperiment(selection: selection) { return }
+                try? await Task.sleep(nanoseconds: 15_000_000)
+            }
+        }
+        refresh()
+    }
+    private func stepExperiment(selection: Record?) -> Bool {
+        guard let d = discovery else { cancelExperiment(); return false }
+        let gate = experimentGate()
+        let result = experiment.tick(now: AppleDiscovery.now(), host: routeForExperiment(selection, gate: gate)?.0,
+                                     gate: gate, discoveryIdle: d.driver.provisioningIdle, handoff: { host in
+            let records = d.records()
+            guard touchDiscovery(host, records: records, transportClosed: true, authorized: gate.allowed) != nil,
+                  let exact = records.first(where: { $0.index == Int(host.index) && parse($0.ip) == host.ip && parse($0.mask) == host.mask && $0.kind == .local && $0.bound }),
+                  d.driver.provisioningIdle else { return false }
+            return d.driver.search(authorized: true, selection: exact)
+        })
+        experimentBusy = experiment.blocksDiscovery
+        switch result {
+        case .waiting, .sent: return true
+        case .readyForDiscovery: message = "Đã đóng UDP. Đang dò IP; chưa xác nhận máy in."
+        case .stopped: message = "Đã dừng thử nghiệm. Cần dò lại."
+        case .transportFailed: message = "Lỗi truyền hoặc đóng UDP. Nếu chưa đóng được, thoát hẳn app trước khi thử lại."
+        }
+        experimentTask = nil; refresh(); return false
+    }
+    func cancelExperiment() {
+        experimentTask?.cancel(); experimentTask = nil
+        if experiment.active {
+            let result = experiment.cancel()
+            message = result == .transportFailed ? "Không xác nhận được đóng UDP. Thoát hẳn app." : "Đã hủy cấp Wi-Fi thử nghiệm."
+        }
+        experimentBusy = experiment.blocksDiscovery
+    }
     func refresh() {
         guard let discovery else { return }
         let d=discovery.driver
@@ -34,7 +120,7 @@ import UIKit
         machine=d.machine; readyIP=d.handoff().map(format); storageError=d.storageError
     }
     func search(selection: Record?, manualIP: String? = nil) {
-        guard trial==nil, let discovery else { return }
+        guard !experimentBusy, trial==nil, let discovery else { return }
         let r=resolve(discovery.records(),selection:selection)
         switch r {
         case .failure(let reason): message="Chưa xác minh được mạng: \(reason). Kiểm tra Hotspot và chọn đúng mạng."; discovery.driver.cancel()
@@ -44,9 +130,9 @@ import UIKit
         }
         refresh()
     }
-    func cancel() { guard trial==nil else { return }; discovery?.driver.cancel(); refresh() }
+    func cancel() { guard !experimentBusy, trial==nil else { return }; discovery?.driver.cancel(); refresh() }
     func testPrint(_ ip: UInt32) {
-        guard trial==nil, let discovery else { return }
+        guard !experimentBusy, trial==nil, let discovery else { return }
         let epoch=discovery.driver.machine.epoch
         guard discovery.driver.beginTrial(epoch:epoch,ip:ip) else { message="IP đã hết hạn hoặc đang dò. Hãy tìm lại."; refresh(); return }
         trial=Trial(epoch:epoch,ip:ip); sent=false
@@ -75,10 +161,11 @@ import UIKit
     @StateObject private var model=LabScreenModel()
     @State private var selected: Record?
     @State private var manualIP=""
+    @State private var experimentPassword=""
     @State private var pendingPrint: UInt32?
     @State private var paperDialog=false
     private let timer=Timer.publish(every:0.4,on:.main,in:.common).autoconnect()
-    private var scanning: Bool { [.searching,.checkingPermission].contains(model.machine.state) }
+    private var scanning: Bool { model.experimentBusy || [.searching,.checkingPermission,.resolving].contains(model.machine.state) }
     private var eligible:[Record] { Array(Set(model.records.filter{$0.kind == .local && $0.bound})).sorted { ($0.index,$0.ip,$0.mask) < ($1.index,$1.ip,$1.mask) } }
     var body: some View {
         NavigationStack {
@@ -99,20 +186,37 @@ import UIKit
                 }
                 Section("2. Tìm máy in") {
                     Button("Kết nối máy in — tìm trước") { model.search(selection:selected) }.disabled(scanning || model.trial != nil || scenePhase != .active)
-                    Button("Hủy tìm kiếm",role:.cancel) { model.cancel() }.disabled(!scanning || model.trial != nil)
+                    Button("Hủy tìm kiếm",role:.cancel) { model.cancel() }.disabled(!scanning || model.experimentBusy || model.trial != nil)
                     TextField("IP máy in (thủ công)",text:$manualIP).keyboardType(.numbersAndPunctuation).autocorrectionDisabled().disabled(scanning || model.trial != nil)
                     Button("Kiểm tra IP này") { model.search(selection:selected,manualIP:manualIP) }.disabled(scanning || model.trial != nil || manualIP.isEmpty || scenePhase != .active)
                     Text(statusText).font(.subheadline)
                     if model.machine.state == .noCandidate && connectionDecision == .versionUnknown {
-                        Text("Chưa tìm thấy máy in. Cấp Wi-Fi tự động chưa khả dụng: cần xác minh phiên bản ESP-Touch và điểm phát Wi-Fi. Chưa cần nhập mật khẩu.").font(.footnote).foregroundStyle(.secondary)
+                        Text("Chưa tìm thấy máy in. Có thể dùng chế độ cấp Wi-Fi thử nghiệm V2 sau khi được mở khóa phát hành.").font(.footnote).foregroundStyle(.secondary)
                     }
                     if model.machine.total>0 { ProgressView(value:Double(model.machine.examined),total:Double(model.machine.total)); Text("\(model.machine.examined)/\(model.machine.total) IP") }
                     if let host=model.machine.profile?.host { Text("IP đã lưu (chỉ gợi ý): \(format(host))") }
                 }
-                Section("3. Xác nhận máy in") {
+                Section("3. Cấp Wi-Fi thử nghiệm") {
+                    Text("ESP-Touch V2 · Không nhập SSID hoặc BSSID. Bật Hotspot của chính iPhone, đưa máy in của bạn vào chế độ chờ rồi nhấn nút. Chỉ dùng khi đã dò toàn mạng mà không thấy máy.")
+                    SecureField("Mật khẩu Hotspot", text: $experimentPassword)
+                        .textInputAutocapitalization(.never).autocorrectionDisabled()
+                        .disabled(!model.experimentCanStart || scenePhase != .active)
+                    Button("Cấp Wi-Fi cho máy in của tôi") {
+                        let password = experimentPassword
+                        experimentPassword = ""
+                        model.startExperiment(password: password, selection: selected)
+                    }.disabled(!model.experimentCanStart || experimentPassword.isEmpty || scenePhase != .active)
+                    Button("Hủy cấp Wi-Fi", role: .cancel) {
+                        experimentPassword = ""; model.cancelExperiment()
+                    }.disabled(!model.experimentBusy)
+                    if !model.experimentAvailable {
+                        Text("Đang khóa truyền thật. Không nhập mật khẩu cho đến khi bản thử nghiệm được phê duyệt.").font(.footnote).foregroundStyle(.secondary)
+                    }
+                }
+                Section("4. Xác nhận máy in") {
                     if model.machine.candidates.isEmpty { Text("Chưa có IP ứng viên.").foregroundStyle(.secondary) }
                     ForEach(model.machine.candidates,id:\.self) { ip in
-                        Button("In thử tại \(format(ip))") { pendingPrint=ip }.disabled(model.machine.state != .candidates || model.trial != nil || scenePhase != .active)
+                        Button("In thử tại \(format(ip))") { pendingPrint=ip }.disabled(model.experimentBusy || model.machine.state != .candidates || model.trial != nil || scenePhase != .active)
                     }
                     if let t=model.trial {
                         Text("IP đang in thử: \(format(t.ip))")
@@ -129,9 +233,13 @@ import UIKit
         .onAppear { if scenePhase == .active { model.foreground(true) }; model.refresh() }
         .onChange(of:scenePhase) { phase in
             if phase == .active { model.foreground(true) }
-            else if phase == .background { model.foreground(false); pendingPrint=nil; paperDialog=false }
+            else {
+                experimentPassword = ""; model.cancelExperiment()
+                if phase == .background { model.foreground(false); pendingPrint=nil; paperDialog=false }
+            }
             // .inactive may be the local network permission prompt; do not cancel it.
         }
+        .onDisappear { experimentPassword = ""; model.cancelExperiment() }
         .onReceive(timer) { _ in if scenePhase == .active { model.refresh(); if let selected,!eligible.contains(selected) { self.selected=nil } } }
         .onReceive(model.printer.$status) { model.printStatus($0) }
         .alert("Gửi một lệnh in thử?",isPresented:Binding(get:{pendingPrint != nil},set:{if !$0 { pendingPrint=nil }})) {
@@ -145,7 +253,7 @@ import UIKit
     }
     private var connectionDecision: AutoConnectDecision {
         // Actual hosted identity and firmware version are not yet verified on this device.
-        // Never expose a password input or start UDP provisioning on guessed evidence.
+        // The strict mode remains unchanged; the explicit experiment has independent gates.
         let scan:AutoConnectScan
         switch model.machine.state {
         case .idle,.cancelled: scan = .notStarted

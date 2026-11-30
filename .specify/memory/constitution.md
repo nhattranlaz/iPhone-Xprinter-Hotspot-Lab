@@ -37,3 +37,6 @@ Prefer official documents, working app samples and existing licensed implementat
 
 ## Reference integration checkpoint — REFERENCE-INTEGRATE-12
 Keep MIT attribution/license and exact reference behavior scoped to test-only V2 omission experiment. Never treat zero BSSID as verified actual identity or test PASS as physical join. Preserve strict default and prior test evidence; no app build, live traffic, new app or permission research without separate approval. Mandatory next task controls.
+
+## APP-EXPERIMENT-13
+Preserve strict defaults and explicit locked V2 omission experiment in existing app. No real transmission until separate release approval plus verified signing, permission and current host route. Never dispatch legacy ios-clean release target for new code. All old test evidence remains scoped. No new app, additional Apple rights, WWT2, print changes, Codex or fees. Approval controls mandatory.

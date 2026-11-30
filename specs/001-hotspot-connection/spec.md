@@ -46,3 +46,6 @@ Owner reports older TestFlight XP-Q200 joined with SSID omitted in correct comma
 
 ## REFERENCE-INTEGRATE-12
 Pinned MIT source-derived V2 omission experiment only, empty SSID and default zero BSSID CRC, synthetic ASCII data. 33 new assertions PASS with complete existing Preflight/Discovery/TouchDriver/AutoConnectFlow code; 81 prior assertions rerun PASS. No actual receiver proof, production target or strict default changed. Test-only files excluded from app. See esptouch-reference-integrate-12.md; next existing-app source integration only after approval.
+
+## APP-EXPERIMENT-13
+Existing app source links explicit locked V2 password-only experiment, MIT-derived ASCII mode, shared native and Discovery gates, no automatic retry/print. 35 isolated checks PASS; actual app SDK/signing/device not tested. Release path currently targets wrong legacy project; adapt under approval, not dispatch. See esptouch-app-experiment-13.md.

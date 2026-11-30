@@ -1,0 +1,79 @@
+import Foundation
+
+// Adapted from esp-smartconfig-dart (Alija Bobija, MIT), commit
+// ab982cec1e56b66340b6dacec27c2b036336d5d5; see reference-12/LICENSE-esp-smartconfig-dart.txt.
+// V2 clear ASCII only. Zero BSSID is the reference's omission value, not a real AP MAC.
+enum PasswordExperiment {
+    static func prepare(password: String, host: TouchHost, portMark: Int = 0) throws -> PreparedAutoTouch {
+        let p = Array(password.utf8)
+        guard (8...63).contains(p.count), p.allSatisfy({ (32...126).contains($0) }) else { throw TouchError.credentials }
+        guard host.destination != nil else { throw TouchError.context }
+        guard (0...3).contains(portMark) else { throw TouchError.port }
+        var head: [UInt8] = [0, UInt8(p.count), 0, TouchEncoder.crc(Array(repeating: 0, count: 6)), UInt8(1 | portMark << 3)]
+        head.append(TouchEncoder.crc(head))
+        var chunks = [head]
+        for offset in stride(from: 0, to: p.count, by: 6) { chunks.append(Array(p[offset..<min(offset + 6, p.count)])) }
+        let size = 1072 + chunks.count - 1
+        var lengths = [1048, size, 1048, size]
+        for (index, read) in chunks.enumerated() {
+            // Match the selected Dart branch: CRC actual bytes read, not zero padding.
+            let buf = read + Array(repeating: UInt8(0), count: 6 - read.count)
+            let tailIsCRC = index != 0
+            if tailIsCRC { lengths += Array(repeating: 128 + index - 1, count: 3) }
+            for bit in 0..<(tailIsCRC ? 7 : 8) {
+                var data = 0
+                for j in 0..<6 { data |= Int((buf[5-j] >> bit) & 1) << j }
+                lengths.append((bit << 7) | 64 | data)
+            }
+            if tailIsCRC { lengths.append((7 << 7) | 64 | Int(TouchEncoder.crc(read))) }
+        }
+        return PreparedAutoTouch(host: host, plan: TouchPlan(version: .v2, guide: [], data: lengths, marker: 0, listenPort: [18266, 28266, 38266, 48266][portMark]))
+    }
+}
+
+// Compile-time source release lock, independent from the C native flags.
+// Change only under a separately approved release. No user setting can change it.
+enum ExperimentRelease {
+    static let enabled = false
+}
+struct ExperimentGate {
+    var released: Bool
+    var foreground: Bool
+    var consent: Bool
+    var hostConfirmed: Bool
+    var signed: PreflightEvidence
+    var permission: PreflightEvidence
+    var allowed: Bool { released && foreground && consent && hostConfirmed && signed == .verified && permission == .verified }
+}
+// App owns this on the main actor; tests inject a memory channel. No credential persistence.
+final class PasswordExperimentSession {
+    private let driver: TouchDriver
+    private let flow: AutoConnectFlow
+    private(set) var active = false
+    var blocksDiscovery: Bool { active || !driver.closed }
+    init(channel: TouchChannel) {
+        let d = TouchDriver(channel: channel)
+        driver = d; flow = AutoConnectFlow(driver: d)
+    }
+    func start(password: String, host: TouchHost?, gate: ExperimentGate, discoveryIdle: Bool, now: Int) -> Bool {
+        guard !blocksDiscovery, gate.allowed, discoveryIdle, let host,
+              let prepared = try? PasswordExperiment.prepare(password: password, host: host) else { return false }
+        active = flow.start(prepared, current: host, allowed: gate.allowed, discoveryIdle: discoveryIdle, now: now)
+        return active
+    }
+    func tick(now: Int, host: TouchHost?, gate: ExperimentGate, discoveryIdle: Bool, handoff: (TouchHost) -> Bool) -> TouchRunResult {
+        guard active else { return .stopped }
+        let result = flow.tick(now: now, current: host, allowed: gate.allowed, discoveryIdle: discoveryIdle, handoff: { h in
+            self.driver.closed && handoff(h)
+        })
+        switch result {
+        case .waiting, .sent: break
+        default: active = false
+        }
+        return result
+    }
+    @discardableResult func cancel() -> TouchRunResult {
+        active = false
+        return flow.cancel()
+    }
+}

@@ -22,6 +22,13 @@ import Foundation
         self.store=store; self.snapshot=snapshot; self.clock=clock; self.launch=launch; self.stop=stop
         self.machine=Machine(profile:store.load())
     }
+    // Provisioning shares the same owner and may never run beside TCP probes/printing.
+    var provisioningIdle: Bool { foregrounded && !busy && trial == nil && running.isEmpty && stopping.isEmpty && !reconnect && machine.active.isEmpty }
+    var provisioningContext: Context? {
+        guard provisioningIdle, machine.state == .noCandidate, manualTarget == nil,
+              let c = consent, current() == c else { return nil }
+        return c
+    }
     private func current() -> Context? { try? resolve(snapshot(),selection:selected).get() }
     func foreground(_ value: Bool) {
         foregrounded=value

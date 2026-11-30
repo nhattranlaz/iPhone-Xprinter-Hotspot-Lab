@@ -15,6 +15,18 @@ targets:
       - lab-esptouch/AutoConnect.swift
       - lab-esptouch/TouchDriver.swift
       - lab-esptouch/AutoConnectFlow.swift
+      - lab-esptouch/PasswordExperiment.swift
+      - lab-esptouch/TouchNativeChannel.swift
+      - lab-esptouch/TouchHandoff.swift
+      - lab-esptouch/Preflight.swift
+      - lab-esptouch/HostTransport.c
+      - lab-esptouch/HostTransport.h
+      - lab-esptouch/Preflight.c
+      - lab-esptouch/Preflight.h
+      - lab-esptouch/TouchNative.c
+      - lab-esptouch/TouchNative.h
+      - path: lab-esptouch/reference-12/LICENSE-esp-smartconfig-dart.txt
+        buildPhase: resources
       - lab-discovery/Sources/Discovery.swift
       - lab-discovery/Sources/AdapterDriver.swift
       - lab-discovery/Sources/AppleDiscovery.swift

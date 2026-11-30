@@ -1,0 +1,36 @@
+PASS release disabled
+PASS reference short vector
+PASS reference aligned vector
+PASS port mark
+PASS host bound
+PASS short blocked
+PASS 64 bytes blocked
+PASS non ASCII blocked
+PASS control byte blocked
+PASS invalid port blocked
+PASS invalid host blocked
+PASS max ASCII length bounded
+PASS strict encoder unchanged
+PASS release lock no open
+PASS unknown signing no open
+PASS unknown permission no open
+PASS background no open
+PASS no consent no open
+PASS host unconfirmed no open
+PASS Discovery busy no open
+PASS simulation start
+PASS duplicate blocked
+PASS first send fake
+PASS rate limiting
+PASS timeout closes and scans once
+PASS no duplicate scan
+PASS restart
+PASS ACK closes before handoff
+PASS restart for drift
+PASS route change stops
+PASS restart for cancel
+PASS cancel closes
+PASS restart for failure
+PASS close failure locks Discovery
+PASS no retry after failed close
+TOTAL 35/35
