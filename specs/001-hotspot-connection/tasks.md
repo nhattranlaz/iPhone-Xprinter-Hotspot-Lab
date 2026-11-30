@@ -59,3 +59,6 @@ Every next task proposal includes task ID, baseline, scope/gates/limits and acti
 
 - [x] XPRINTER-ESPTOUCH-APP-EXPERIMENT-13: existing app source integration and 35/35 isolated controller/encoder checks; strict mode and native locks retained. Apple SDK/signing/device NOT_RUN. See esptouch-app-experiment-13.md.
 - [ ] XPRINTER-ESPTOUCH-RELEASE-PREFLIGHT-14 (NEXT PROPOSAL): close current target/workflow mapping, actual entitlement/runtime permission evidence and native error/port handling; no legacy target build or automatic Actions, no live transmission, no build/upload without separate approval. If safe workflow change impossible, HOLD. No WWT2/Codex/fees.
+
+- [ ] XPRINTER-ESPTOUCH-RELEASE-PREFLIGHT-14: PARTIAL. Native error/port fallback + signing guard 26 new isolated checks PASS, 35/35 rerun; correct-target inactive workflow draft. Live ASC number/storage/profile/permission and Apple SDK unresolved. See esptouch-release-preflight-14.md. No Actions.
+- [ ] XPRINTER-ESPTOUCH-RELEASE-CLOSURE-15 (NEXT PROPOSAL): explicitly approve scoped first-join OS-enforced permission policy; close no-client bootstrap and signing provenance, obtain fresh ASC inventory and free artifact allowance, finalize exact current project preflight. No app build/upload/Actions without separate approval. No new app or rights, WWT2/Codex/print changes/fees.

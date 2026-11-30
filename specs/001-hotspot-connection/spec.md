@@ -49,3 +49,6 @@ Pinned MIT source-derived V2 omission experiment only, empty SSID and default ze
 
 ## APP-EXPERIMENT-13
 Existing app source links explicit locked V2 password-only experiment, MIT-derived ASCII mode, shared native and Discovery gates, no automatic retry/print. 35 isolated checks PASS; actual app SDK/signing/device not tested. Release path currently targets wrong legacy project; adapt under approval, not dispatch. See esptouch-app-experiment-13.md.
+
+## RELEASE-PREFLIGHT-14
+Native UDP error/close classification and bounded pre-send V2 port selection, 26 new offline checks PASS and 35 rerun. Inactive manual package draft targets correct existing app; profile/signature/ASC evidence validator prepared. Actual ASC build and artifact quota unknown, real app signing and permission gate unknown; zero-client bootstrap requires explicit scoped OS-enforced permission policy. Native send locked. See esptouch-release-preflight-14.md.

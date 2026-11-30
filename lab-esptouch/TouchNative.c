@@ -26,8 +26,8 @@ int xpl_touch_open(uint32_t index,uint32_t source,uint32_t mask,uint16_t port,in
  int one=1,flags=fcntl(s,F_GETFL,0);
  struct sockaddr_in a={0},actual={0};a.sin_len=sizeof(a);a.sin_family=AF_INET;a.sin_addr.s_addr=htonl(source);a.sin_port=htons(port);
  socklen_t len=sizeof(actual);
- if (flags<0 || fcntl(s,F_SETFL,flags|O_NONBLOCK)<0 || setsockopt(s,IPPROTO_IP,IP_BOUND_IF,&index,sizeof(index))<0 || setsockopt(s,SOL_SOCKET,SO_BROADCAST,&one,sizeof(one))<0 || bind(s,(struct sockaddr *)&a,sizeof(a))<0 || getsockname(s,(struct sockaddr *)&actual,&len)<0) {e=errno;close(s);return e;}
- if (len<sizeof(actual) || actual.sin_family!=AF_INET || actual.sin_addr.s_addr!=a.sin_addr.s_addr || actual.sin_port!=a.sin_port) {close(s);return EADDRNOTAVAIL;}
+ if (flags<0 || fcntl(s,F_SETFL,flags|O_NONBLOCK)<0 || setsockopt(s,IPPROTO_IP,IP_BOUND_IF,&index,sizeof(index))<0 || setsockopt(s,SOL_SOCKET,SO_BROADCAST,&one,sizeof(one))<0 || bind(s,(struct sockaddr *)&a,sizeof(a))<0 || getsockname(s,(struct sockaddr *)&actual,&len)<0) {e=errno;if(close(s)!=0){*fd=-2;return EIO;}return e;}
+ if (len<sizeof(actual) || actual.sin_family!=AF_INET || actual.sin_addr.s_addr!=a.sin_addr.s_addr || actual.sin_port!=a.sin_port) {if(close(s)!=0){*fd=-2;return EIO;}return EADDRNOTAVAIL;}
  *fd=s;return 0;
 #else
  (void)index;(void)source;(void)mask;(void)port;return ENOTSUP;
@@ -55,7 +55,8 @@ int xpl_touch_receive(int fd,uint8_t *buf,size_t cap,size_t *len,uint32_t *sourc
  struct sockaddr_in a={0};socklen_t alen=sizeof(a);
  ssize_t n=recvfrom(fd,buf,cap,0,(struct sockaddr *)&a,&alen);
  if (n<0) return errno;
- if ((size_t)n>=cap || alen<sizeof(a) || a.sin_family!=AF_INET) return EINVAL;
+ if ((size_t)n>=cap) return EMSGSIZE;
+ if (alen<sizeof(a) || a.sin_family!=AF_INET) return EPROTO;
  *len=(size_t)n;*source=ntohl(a.sin_addr.s_addr);*port=ntohs(a.sin_port);return 0;
 #else
  (void)fd;(void)buf;(void)cap;return ENOTSUP;

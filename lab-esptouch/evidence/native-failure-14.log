@@ -1,0 +1,12 @@
+PASS busy port fallback only before send
+PASS send begins after open
+PASS empty receive continues
+PASS fatal receive closes without Discovery
+PASS permission failure never retries
+PASS all busy bounded to four ports
+PASS explicit fresh start
+PASS fatal receive plus failed close locks
+PASS uncertain close blocks new start
+PASS uncertain failed open blocks fallback
+PASS release lock preserved
+TOTAL 11/11

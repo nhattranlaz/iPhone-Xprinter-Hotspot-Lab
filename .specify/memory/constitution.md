@@ -40,3 +40,6 @@ Keep MIT attribution/license and exact reference behavior scoped to test-only V2
 
 ## APP-EXPERIMENT-13
 Preserve strict defaults and explicit locked V2 omission experiment in existing app. No real transmission until separate release approval plus verified signing, permission and current host route. Never dispatch legacy ios-clean release target for new code. All old test evidence remains scoped. No new app, additional Apple rights, WWT2, print changes, Codex or fees. Approval controls mandatory.
+
+## RELEASE-PREFLIGHT-14
+Do not dispatch legacy workflow or reuse fixed old artifact. Require exact approved SHA/current project, verified unused build, verified profile and actual signed multicast, free artifact allowance, IPA digest. Keep manual package draft inactive until approval. No fabricated permission grant; any first-join policy change requires explicit Owner approval and OS enforcement, strict default preserved. No build, Actions or upload absent authorization.

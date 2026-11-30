@@ -56,10 +56,17 @@ final class PasswordExperimentSession {
         driver = d; flow = AutoConnectFlow(driver: d)
     }
     func start(password: String, host: TouchHost?, gate: ExperimentGate, discoveryIdle: Bool, now: Int) -> Bool {
-        guard !blocksDiscovery, gate.allowed, discoveryIdle, let host,
-              let prepared = try? PasswordExperiment.prepare(password: password, host: host) else { return false }
-        active = flow.start(prepared, current: host, allowed: gate.allowed, discoveryIdle: discoveryIdle, now: now)
-        return active
+        guard !blocksDiscovery, gate.allowed, discoveryIdle, let host else { return false }
+        // Only try another documented V2 listening port on EADDRINUSE, before any send.
+        // Rebuild the header with the corresponding port mark. No retry on other errors.
+        for mark in 0...3 {
+            guard let prepared = try? PasswordExperiment.prepare(password: password, host: host, portMark: mark) else { return false }
+            if flow.start(prepared, current: host, allowed: gate.allowed, discoveryIdle: discoveryIdle, now: now) {
+                active = true; return true
+            }
+            guard driver.closed, driver.lastError == EADDRINUSE else { return false }
+        }
+        return false
     }
     func tick(now: Int, host: TouchHost?, gate: ExperimentGate, discoveryIdle: Bool, handoff: (TouchHost) -> Bool) -> TouchRunResult {
         guard active else { return .stopped }

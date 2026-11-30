@@ -8,6 +8,13 @@ protocol TouchChannel: AnyObject {
  func receive()->TouchDatagram?
  func reply(to:TouchDatagram)->Bool
  func close()->Bool
+ // Last fatal operation errno; nil includes empty/nonfatal receive.
+ var lastError:Int32? { get }
+ var closureUncertain:Bool { get }
+}
+extension TouchChannel {
+ var lastError:Int32? { nil }
+ var closureUncertain:Bool { false }
 }
 enum TouchRunResult:Equatable {case waiting,sent,readyForDiscovery,stopped,transportFailed}
 // Foreground single-owner driver. Calls are synchronous; injected channel must not block.
@@ -16,10 +23,11 @@ final class TouchDriver {
  private var session:TouchSession?
  private(set) var closed=true
  private var delivered=false
+ var lastError:Int32? { channel.lastError }
  init(channel:TouchChannel){self.channel=channel}
  func start(host:TouchHost,plan:TouchPlan,now:Int,allowed:Bool)->Bool {
   guard closed,session==nil,allowed,host.destination != nil else{return false}
-  guard channel.open(host:host,port:plan.listenPort) else{return false}
+  guard channel.open(host:host,port:plan.listenPort) else{closed = !channel.closureUncertain;return false}
   closed=false;delivered=false;session=TouchSession(host:host,plan:plan,started:now);return true
  }
  func tick(now:Int,current:TouchHost?,allowed:Bool)->TouchRunResult {
@@ -28,7 +36,10 @@ final class TouchDriver {
   if delivered {
    // Bounded receive processing; stale/unrelated packets are not join evidence.
    for _ in 0..<8 {
-    guard let packet=channel.receive() else{break}
+    guard let packet=channel.receive() else {
+     if channel.lastError != nil {return finish(.transportFailed)}
+     break
+    }
     if let ack=s.accept(packet.bytes,source:packet.source,now:now,current:current,allowed:allowed) {
      if ack.reply && !channel.reply(to:packet) {return finish(.transportFailed)}
      break
