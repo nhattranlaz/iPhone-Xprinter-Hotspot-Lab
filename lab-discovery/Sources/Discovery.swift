@@ -82,12 +82,13 @@ struct Machine: Sendable {
     private var permissionSweep = false
     private var draining: [Request] = []
     init(profile: Profile?) { self.profile = profile }
-    mutating func start(_ c: Context, now: Int, authorized: Bool, permissionSweep: Bool = false) {
+    mutating func start(_ c: Context, now: Int, authorized: Bool, permissionSweep: Bool = false, target: UInt32? = nil) {
         guard !printBusy else { if active.isEmpty { state = .deferred }; return }
         guard draining.isEmpty, now >= retryAfter else { return }
         if !active.isEmpty { if ctx != c { networkChanged(now:now) }; return }
+        guard target.map({c.peers.contains($0)}) ?? true else { return }
         epoch &+= 1; ctx=c; lease=nil; candidates=[]; examined=0; requests=[]; cancellations=[]
-        queue=c.peers; total=queue.count; observed=[:]; cachedFirst=false; self.permissionSweep=permissionSweep
+        queue=target.map { [$0] } ?? c.peers; total=queue.count; observed=[:]; cachedFirst=false; self.permissionSweep=permissionSweep
         if let saved=profile?.host, let i=queue.firstIndex(of:saved) { queue.remove(at:i); queue.insert(saved,at:0); cachedFirst=true }
         cutoff=now+(authorized ? 15000 : 30000); state=authorized ? .searching : .checkingPermission
         pump(now)
@@ -144,6 +145,9 @@ struct Machine: Sendable {
     mutating func confirm(epoch e: UInt64, _ ip: UInt32, paper: Bool, now: Int) -> Bool {
         guard e == epoch, paper, fresh(ip,now:now) else { return false }
         profile=Profile(host:ip,stableID:nil); lease=(ip,now,now+30000); end(.ready); return true
+    }
+    func eligibleCandidate(epoch e: UInt64, ip: UInt32, now: Int) -> Bool {
+        e == epoch && state == .candidates && fresh(ip,now:now)
     }
     private func fresh(_ ip: UInt32, now: Int) -> Bool {
         guard state == .searching || state == .candidates, let t=observed[ip], candidates.contains(ip) else { return false }; return now >= t && now-t < 30000

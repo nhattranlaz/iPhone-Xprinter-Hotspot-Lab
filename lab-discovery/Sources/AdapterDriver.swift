@@ -12,6 +12,8 @@ import Foundation
     private let stop: (Request) -> Void
     private var foregrounded = false, consent: Context?, selected: Record?
     private var reconnect = false, busy = false
+    private var trial: (epoch: UInt64, ip: UInt32)?
+    private var manualTarget: UInt32?
     private var running: [Request] = [], stopping: [Request] = []
     private var sent: [Request] = []
     private(set) var storageError = false
@@ -26,17 +28,21 @@ import Foundation
         if !value { consent=nil; reconnect=false; selected=nil; machine.background(); flush() }
     }
     // authorized is explicit user consent for this local context, NOT iOS permission.
-    func search(authorized: Bool, selection: Record? = nil) {
-        guard authorized, foregrounded, !busy, running.isEmpty else { return }
+    @discardableResult func search(authorized: Bool, selection: Record? = nil, manualIP: String? = nil) -> Bool {
+        guard authorized, foregrounded, !busy, running.isEmpty else { return false }
         selected=selection
-        guard let c=current() else { consent=nil; reconnect=false; machine.networkChanged(now:clock()); flush(); return }
-        consent=c; reconnect=true; startIfPossible()
+        guard let c=current() else { consent=nil; reconnect=false; machine.networkChanged(now:clock()); flush(); return false }
+        if let manualIP {
+            guard let ip=parse(manualIP), c.peers.contains(ip) else { consent=nil; reconnect=false; machine.cancel(); flush(); return false }
+            manualTarget=ip
+        } else { manualTarget=nil }
+        consent=c; reconnect=true; startIfPossible(); return true
     }
     private func startIfPossible() {
         guard foregrounded,!busy,reconnect,running.isEmpty,clock() >= machine.retryAfter else { return }
         guard let c=current(),c==consent else { consent=nil; reconnect=false; return }
         reconnect=false; sent=[]
-        machine.start(c,now:clock(),authorized:false,permissionSweep:true); flush()
+        machine.start(c,now:clock(),authorized:false,permissionSweep:true,target:manualTarget); flush()
     }
     func pathChanged() {
         guard foregrounded else { return }
@@ -69,6 +75,21 @@ import Foundation
         guard foregrounded,!busy,consent != nil,current()==consent else { return false }
         let old=machine.profile
         let ok=machine.confirm(epoch:epoch,ip,paper:paper,now:clock()); persistIfChanged(old); flush(); return ok && !storageError
+    }
+    // Explicit test print only after the search and all probe closures finish.
+    // The frozen printer has no close callback; never auto-resume or retry it.
+    func beginTrial(epoch: UInt64, ip: UInt32) -> Bool {
+        guard foregrounded,!busy,trial==nil,running.isEmpty,consent != nil,current()==consent,
+              machine.eligibleCandidate(epoch:epoch,ip:ip,now:clock()) else { return false }
+        trial=(epoch,ip); busy=true; machine.printBusy=true; reconnect=false
+        return true
+    }
+    func finishTrial(epoch: UInt64, ip: UInt32, sent: Bool, paper: Bool) -> Bool {
+        guard let t=trial,t.epoch==epoch,t.ip==ip,sent,paper else { return false }
+        trial=nil; busy=false; machine.printBusy=false
+        // Route/lifecycle drift invalidates proof, even if paper was produced.
+        guard foregrounded,consent != nil,current()==consent,machine.epoch==epoch else { return false }
+        return confirm(epoch:epoch,ip:ip,paper:true)
     }
     // No public vendor identity protocol wired in this phase.
     func handoff() -> UInt32? {

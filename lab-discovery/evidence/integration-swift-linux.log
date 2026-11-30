@@ -1,0 +1,23 @@
+PASS I01 cannot print during probe
+PASS I02 port alone not ready
+PASS I03 wrong epoch rejected
+PASS I04 unobserved IP rejected
+PASS I05 explicit trial accepted
+PASS I06 duplicate trial rejected
+PASS I07 cannot confirm before physical paper
+PASS I08 cannot confirm unknown send
+PASS I09 no scan while test active
+PASS I10 physical proof persists
+PASS I11 duplicate proof rejected
+PASS I12 cached hint not ready
+PASS I13 route drift blocks confirmation
+PASS I14 new scope after explicit completed trial
+PASS I15 expired candidate rejected
+PASS I16 foreground trial
+PASS I17 background invalidates confirmation
+PASS I18 old persisted hint unchanged
+PASS I19 manual outside scope rejected
+PASS I20 manual valid starts only target
+PASS I21 target only
+PASS I22 manual remains candidate
+TOTAL 22/22
