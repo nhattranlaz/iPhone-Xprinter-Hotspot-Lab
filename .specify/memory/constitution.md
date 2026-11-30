@@ -19,3 +19,6 @@ Prioritize P0 provisioning: one iPhone hosts WiFi and joins an unconfigured XP-Q
 
 ## Mandatory task approval — Owner rule 2026-11-30
 For every next task, provide clear proposal (task ID, repo/branch, baseline, scope, acceptance/evidence, prohibitions) and two actionable chat controls Đồng ý / Không đồng ý. Do not execute before explicit Owner approval. Save the next proposal and checkpoint in Spec Kit. Status inquiries do not authorize execution. No release without separate approval. Applies to all future Lab tasks; preserve existing WWT2 owner rules independently.
+
+## ESP-Touch-only Owner correction — 2026-11-30
+XP-Q200 only uses ESP-Touch per Owner. Scope V1/V2 official source, exact supported version/chipset not independently verified. Exclude AirKiss, BLE, SoftAP, Wireless Link and old connection code. Historical research is archival. P0 same-phone Hotspot provisioning; prove public host transport/entitlement and supported protocol before actual credentials. Preserve 105/105 and print. Every next task has explicit proposal and Đồng ý/Không đồng ý controls; no build or release without separate authorization.

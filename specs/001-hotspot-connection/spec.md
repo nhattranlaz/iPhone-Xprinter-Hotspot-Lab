@@ -13,3 +13,6 @@ P0 is joining the unconfigured XP-Q200 to the same iPhone's Personal Hotspot. Di
 
 ## Self-test evidence — CAPABILITY-02
 Actual 2.4 GHz network mode and manufacturer-linked QR verified; payload https://iot.espressif.cn/configWXDeviceWiFi.html. Owner observes no standalone AP. AirKiss/SmartConfig now leading hypothesis, exact mode and own-hotspot emission unproven. See provisioning-capability-02.md and provisioning-selftest-evidence.json. Keep provisioning P0 and discovery release paused. No speculative encoder, no legacy code.
+
+## Owner correction — ESPTOUCH-HOST-03 (2026-11-30)
+Owner confirms XP-Q200 only uses ESP-Touch; this supersedes the AirKiss hypothesis, not proof of V1/V2 or exact chipset. Active provisioning scope ESP-Touch only; no AirKiss/BLE/SoftAP/Wireless Link/old connection code. P0 same-phone hotspot host. Prove public interface, signed multicast entitlement and zero-client RF or actual join before claiming feasibility. See esptouch-host-03.md. Separate diagnostic, encoder, ACK and join gates. Discovery release remains paused, print and 105 checks frozen.
