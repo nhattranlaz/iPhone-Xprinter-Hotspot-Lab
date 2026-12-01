@@ -1,0 +1,26 @@
+{
+  "task": "XPRINTER-BUILD8-LIVE-RELEASE-43",
+  "source": "d754ebb8d7652af51c0cf5a0208301330377d225",
+  "run": 46689496012,
+  "attempt": 1,
+  "linux_job": 142792647717,
+  "macos_job": 142793495530,
+  "historical_core": "468/468",
+  "current": "459/459",
+  "macos": "171/171",
+  "release_tests": "40/40",
+  "sdk": "26.5",
+  "xcode": "26.6",
+  "signed_multicast": "PASS",
+  "ipa_sha256": "bd45fa2f79ebca3130c8ead2c414fa8bc6704a73456be04aeafa5e825c0b1b59",
+  "apple_delivery": "66fd4371-ebb9-4c95-99ae-79c139ebaaf0",
+  "apple_upload": "success, 0 errors, 1 warning 90725",
+  "owner_observation": {
+    "time": "2026-12-01 23:49–23:51 ICT",
+    "connection": "FAIL",
+    "ui": "connecting then generic failure; print disabled",
+    "route_udp_rf_join_ack_tcp": "unknown"
+  },
+  "release_authorization": "consumed",
+  "no_retry": true
+}
