@@ -106,3 +106,6 @@ Run 46567003032/job 142368385965 success; 40 tests, Archive/Export, primary icon
 
 ## REQUIREMENTS-23A technical audit
 Requirements matrix and build 5 source failure tree recorded in hotspot-requirements-23a.md. Exact XP-Q200 firmware/version/security, current AP identity, real zero-client RF emission, local permission and device join remain HOLD. User-approved explicit SSID/password and independent LAN discovery UX preserved but not implemented. Do not mistake public API socket support or 40/40 release PASS for actual hardware. Next read-only device evidence task 23B; no new code.
+
+## DEVICE-EVIDENCE-23B collection started
+Owner-approved read-only checklist in hotspot-device-evidence-23b.md. Current build 5 interface diagnostics and actual device settings requested first; existing firmware paper/label and optional owned-network observation later. Existing build diagnostics are NWPath/record hints, not full native route or RF evidence. No gate promoted until actual evidence arrives. Implementation HOLD.

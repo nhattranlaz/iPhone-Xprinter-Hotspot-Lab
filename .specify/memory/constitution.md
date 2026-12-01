@@ -73,3 +73,6 @@ Build 5 installed and opened per Owner. UI too complicated; password-only provis
 
 ## Owner technical prerequisite rule — REQUIREMENTS-23A (2026-12-01)
 Owner approves two independent main-screen actions (SSID/password provisioning and LAN discovery); implementation remains HOLD until exact hardware protocol/security, AP identity or supported omission, current host route, zero-client RF and receiver join evidence are established. No fabricated BSSID, private API, indiscriminate credential broadcast or permanent second-device requirement. Preserve signed build 5 and print. Collect nonsecret evidence first; no code/build/upload/Actions/WWT2/Codex/fees. See hotspot-requirements-23a.md.
+
+## DEVICE-EVIDENCE-23B — 2026-12-01
+Owner approved read-only device evidence collection using existing build 5 and XP-Q200. No application changes or provisioning traffic. UI remains approved but deferred pending required technical evidence. Record scoped observations separately from native/RF/receiver proof; no passwords, reset, purchase, new build, Actions, Codex, WWT2 or fees.
