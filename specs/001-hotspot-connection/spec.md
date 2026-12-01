@@ -76,3 +76,6 @@ Team approval confirmed by Owner screenshots. Actual new profile inspected local
 
 ## PROFILE-FIX-17 second download
 Owner enabled Multicast; second supplied file exactly matches prior pre-activation profile. Generate distinctly named replacement with same App ID and certificate; verify entitlement before secret update. No build or retry.
+
+## PROFILE-FIX-17 verified fresh profile
+Actual regenerated profile contains true multicast, correct existing app/distribution and prior certificate. Profile gate PASS; existing GitHub secret still pending replacement. No code, workflow or build change. Signed app verification remains pending next approved release.

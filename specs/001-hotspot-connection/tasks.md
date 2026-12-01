@@ -79,3 +79,5 @@ Every next task proposal includes task ID, baseline, scope/gates/limits and acti
 - [ ] MULTICAST-PROFILE-FIX-17 actual regenerated profile (2026-12-01): exact app/distribution/cert/integrity PASS; multicast ABSENT. Stop secret update and build. Inspect existing App ID Capabilities and distribution restrictions before another regeneration.
 
 - [ ] PROFILE-FIX-17: capability checkbox now checked, second download byte-identical to first (created before activation); multicast absent. Next distinct replacement App Store profile with same app/certificate, preserve old. No secret/build until verified.
+
+- [ ] MULTICAST-PROFILE-FIX-17: fresh profile generated after capability enabled, actual multicast true and certificate/identity/integrity checks PASS. Secret update pending Owner action; no build. Separate approval needed for one new attempt.
