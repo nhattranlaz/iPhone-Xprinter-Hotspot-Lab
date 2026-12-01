@@ -127,3 +127,6 @@ Independent Swift encoder and ACK/timing policy under lab-esptouch/wire-27, outs
 
 ## HOST-TRANSPORT-28
 Standalone HostSession and candidate DarwinHostUDP under lab-esptouch/host-28; not in app target. Reuses WireEncoder, limited broadcast, explicit current route, one active session, protocol timing, bounded ACK drain, errno handling and cancellation. Actual Linux 70/70 wire rerun and 42/42 mock transport checks PASS. Darwin branch not compiled for iOS or executed; target hosted interface identification remains external and unverified. No actual packets or join evidence. See esptouch-host-transport-28.md.
+
+## HOST-ROUTE-CLOSURE-29
+Standalone HostRouteOwner and DarwinHostInventory in lab-esptouch/host-29. 150/150 actual offline assertions (70 wire + 42 session + 38 new), prior logs byte-identical. Raw IPv4 inventory, exact externally verified target matching and explicit failure states; no Discovery dependency or guessed route. Serialized lifecycle/pulse logic tested with injected clock/ticker and in-memory UDP, not physical timer or iOS SDK. Automatic hosted AP identification HOLD; needs device inventory evidence. No app target/source changes. See esptouch-host-route-closure-29.md.
