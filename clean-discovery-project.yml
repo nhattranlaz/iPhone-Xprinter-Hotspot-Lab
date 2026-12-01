@@ -11,6 +11,11 @@ targets:
     platform: iOS
     sources:
       - clean-discovery-app/CleanDiscoveryApp.swift
+      - clean-discovery-app/ProvisionContract33.swift
+      - clean-discovery-app/ProvisionEngine33.swift
+      - lab-esptouch/wire-27/WireCandidate.swift
+      - lab-esptouch/host-28/HostSession.swift
+      - lab-esptouch/host-29/HostRouteOwner.swift
       - lab-esptouch/route-30/NativeRouteDiagnostic.swift
       - lab-esptouch/route-30/NativeRouteDiagnosticView.swift
       - lab-esptouch/TouchProtocol.swift

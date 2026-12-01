@@ -140,3 +140,7 @@ Manual workflow pins exact task-30 source and build 6, historical builds 4 and 5
 
 ## UI-RESTORE-32 — 2026-12-01
 Owner reports Build 6 release success / UI FAIL. Approved two independent actions restored in source; editable SSID/password, reveal, advanced diagnostics, independent LAN search and explicit print confirmation. UI-only provisioning HOLD, no legacy sender call. 12/12 isolated Swift policy and 20/20 static checks; 171/171 inherited. Apple SDK/device UI and keyboard acceptance HOLD. No release/traffic/Actions. See xprinter-ui-restore-32.md.
+
+
+## UI-FUNCTION-CONTRACT-33 — 2026-12-01
+Owner approved task-32 layout; frozen. UI input contract aligns with WireEncoder (UTF-8 byte counts, no embedded NUL, no trimming). Two independent actions retained; submit now passes complete SSID/password to typed ProvisionEngine33 contract, not legacy password-only path. Exact wire-27, host-28, host-29 source reused in target without native UDP adapter. App explicitly passes releaseAuthorized=false, verifiedTarget=nil, mode=nil, owner=nil; no runtime live send or ownership handoff, no guessed route. 22/22 pure Swift and 22/22 actual engine + mock UDP checks pass; 171/171 prior evidence unchanged, not fresh rerun. Apple SDK/UI device, current Hotspot route, exact firmware mode and real send/reconnect remain HOLD. No build/Actions/TestFlight/traffic/WWT2/Codex/fees. See xprinter-ui-function-contract-33.md.

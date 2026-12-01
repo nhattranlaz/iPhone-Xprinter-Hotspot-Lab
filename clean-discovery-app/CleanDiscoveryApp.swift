@@ -14,6 +14,7 @@ import UIKit
     private var experimentTask: Task<Void,Never>?
     private var foregrounded = false
     @Published private(set) var experimentBusy = false
+    @Published private(set) var provisionResult: ProvisionResult33?
     // Runtime cannot independently attest distribution signing or the Local Network
     // grant. The approved packaging path must verify the exact IPA before release.
     // UNKNOWN remains UNKNOWN; only this explicit lab mode permits an OS-gated attempt.
@@ -115,6 +116,14 @@ import UIKit
         }
         experimentBusy = experiment.blocksDiscovery
     }
+    // UI-33 source candidate: no live owner, verified target/mode, or send approval.
+    // This action does not inspect Discovery to decide whether a network exists.
+    func submitProvision(ssid: String, password: String) {
+        let busy = experimentBusy || trial != nil || [.searching,.checkingPermission,.resolving].contains(machine.state)
+        provisionResult=ProvisionEngine33.submit(ssid:ssid,password:password,active:foregrounded,busy:busy,
+            releaseAuthorized:false,verifiedTarget:nil,mode:nil,owner:nil)
+    }
+    func resetProvisionResult() { provisionResult=nil }
     func refresh() {
         guard let discovery else { return }
         let d=discovery.driver
@@ -157,13 +166,6 @@ import UIKit
     }
 }
 
-// UI-32: form validation only, not transport readiness.
-enum ProvisionFormPolicy {
-    static func canSubmit(ssid: String, password: String, active: Bool, busy: Bool) -> Bool {
-        active && !busy && (1...32).contains(ssid.utf8.count) && (8...63).contains(password.utf8.count)
-    }
-}
-
 @MainActor struct DiscoveryScreen: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.openURL) private var openURL
@@ -172,7 +174,6 @@ enum ProvisionFormPolicy {
     @SwiftUI.State private var manualIP=""
     @SwiftUI.State private var wifiSSID=""
     @SwiftUI.State private var showPassword=false
-    @SwiftUI.State private var provisionRejected=false
     @SwiftUI.State private var experimentPassword=""
     @SwiftUI.State private var pendingPrint: UInt32?
     @SwiftUI.State private var paperDialog=false
@@ -211,11 +212,10 @@ enum ProvisionFormPolicy {
                         .accessibilityLabel(showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu")
                     }
                     Button("Cấp Wi-Fi và kết nối") {
-                        // UI-only HOLD: never invoke the legacy password-only sender.
-                        provisionRejected=true
+                        model.submitProvision(ssid:wifiSSID,password:experimentPassword)
                         showPassword=false
                     }.disabled(!canSubmit).accessibilityIdentifier("provisionAction")
-                    Text(provisionRejected ? "Chưa thể cấp Wi-Fi. Chức năng kết nối đang chờ hoàn thiện; chưa gửi dữ liệu." : "Chức năng cấp Wi-Fi chưa được mở.")
+                    Text(model.provisionResult?.message ?? "Chức năng cấp Wi-Fi chưa được mở.")
                         .font(.footnote).foregroundStyle(.secondary)
                     if !experimentPassword.isEmpty {
                         Button("Xóa mật khẩu",role:.cancel) { clearPassword() }
@@ -262,8 +262,8 @@ enum ProvisionFormPolicy {
             }.navigationTitle("Xprinter Hotspot Lab").navigationBarTitleDisplayMode(.inline)
         }
         .onAppear { if scenePhase == .active { model.foreground(true) }; model.refresh() }
-        .onChange(of:wifiSSID) { _ in provisionRejected=false }
-        .onChange(of:experimentPassword) { _ in provisionRejected=false }
+        .onChange(of:wifiSSID) { _ in model.resetProvisionResult() }
+        .onChange(of:experimentPassword) { _ in model.resetProvisionResult() }
         .onChange(of:scenePhase) { phase in
             if phase == .active { model.foreground(true) }
             else {
@@ -286,7 +286,7 @@ enum ProvisionFormPolicy {
         } message: { Text("Xác nhận nếu đúng máy in đã thực sự in tờ giấy thử.") }
     }
     private func clearPassword() {
-        experimentPassword=""; showPassword=false; provisionRejected=false
+        experimentPassword=""; showPassword=false; model.resetProvisionResult()
     }
     private var advancedSettings: some View {
         Form {

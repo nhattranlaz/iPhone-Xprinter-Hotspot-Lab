@@ -1,0 +1,23 @@
+PASS valid fields
+PASS empty SSID
+PASS short password
+PASS NUL SSID
+PASS NUL password
+PASS 32 byte SSID
+PASS 33 byte SSID
+PASS UTF8 bytes valid
+PASS UTF8 bytes too long
+PASS 63 byte password
+PASS 64 byte password
+PASS space not silently trimmed
+PASS inactive
+PASS busy
+PASS release locked even with all evidence
+PASS unknown route
+PASS unknown mode
+PASS no owner
+PASS only ready with all evidence
+PASS UI button ignores runtime route/release
+PASS UI button inactive
+PASS UI button busy
+TOTAL 22/22

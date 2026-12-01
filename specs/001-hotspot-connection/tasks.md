@@ -137,3 +137,7 @@ Every next task proposal includes task ID, baseline, scope/gates/limits and acti
 - [x] XPRINTER-UI-RESTORE-32: source candidate; 12/12 isolated form tests, 20/20 static checks, 171/171 inherited. Build 6 Owner-reported release success, UI FAIL; no further release. See xprinter-ui-restore-32.md.
 - [ ] UI runtime acceptance (Apple SDK, device layout/keyboard/interactions) HOLD.
 - [ ] XPRINTER-UI-FUNCTION-CONTRACT-33 (next proposal, separate approval): independent actual full SSID/password action, verified route, preserve layout and engine safeguards; no real credentials or release without approval.
+
+
+- [x] XPRINTER-UI-FUNCTION-CONTRACT-33: source contract and mock bridge 44/44 PASS; approved layout frozen; 171/171 inherited. Runtime live owner/verified Hotspot route/mode HOLD; no release. See xprinter-ui-function-contract-33.md.
+- [ ] XPRINTER-RUNTIME-OWNERSHIP-34 (next proposal; separate approval): close actual exclusive ownership/lifecycle and route/mode evidence gates; no live transmission or release without approval.

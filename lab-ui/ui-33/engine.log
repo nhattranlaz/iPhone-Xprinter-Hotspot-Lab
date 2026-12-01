@@ -1,0 +1,23 @@
+PASS locked release no socket
+PASS unknown route no socket
+PASS unknown mode no socket
+PASS no owner no socket
+PASS busy no socket
+PASS bad fields no socket
+PASS target absent no socket
+PASS V1 omitted identity rejected
+PASS mock V2 start
+PASS duplicate tap no second socket
+PASS initial delay
+PASS exact full SSID/password packet plan
+PASS ACK stops session and closes
+PASS ACK not printer confirmation
+PASS new explicit attempt
+PASS background cancels
+PASS foreground no auto restart
+PASS third explicit attempt
+PASS route drift stops
+PASS fourth explicit attempt
+PASS uncertain close blocks restart
+PASS uncertain close remains visible
+TOTAL 22/22
