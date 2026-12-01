@@ -46,3 +46,6 @@ Do not dispatch legacy workflow or reuse fixed old artifact. Require exact appro
 
 ## RELEASE-CLOSURE-15
 Owner approves lab-only OS-enforced first join without pretending permission is granted. Runtime package markers are selection, not proof of signature; independent actual IPA signing/profile/multicast and provenance checks required before distribution. Native flags only in separately approved release. Prefer same-job verified upload without retained artifacts or cache; no automatic retries, new app, extra rights, WWT2 or fees. Verify fresh build inventory and explicit approval before running. Strict default remains locked.
+
+## TESTFLIGHT-18 release checkpoint — 2026-12-01
+Owner reports replacement of existing APPLE_PROVISIONING_PROFILE_BASE64 and explicitly authorizes exactly one new manual build/upload, conditional on current unused build, zero additional fees and actual signing/IPA gates. This is not permission to rerun the failed run, bypass workflow gates or trigger by push. Retain existing public standard runner and no artifact/cache upload. No new source, printer, WWT2, Codex or resources. If current ASC inventory cannot be read, Owner must check it before manual dispatch; signed profile/IPA and Apple processing remain NOT_RUN until actual evidence. Resume same approved task, no duplicate approval or automatic retry.

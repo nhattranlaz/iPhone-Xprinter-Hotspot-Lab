@@ -79,3 +79,6 @@ Owner enabled Multicast; second supplied file exactly matches prior pre-activati
 
 ## PROFILE-FIX-17 verified fresh profile
 Actual regenerated profile contains true multicast, correct existing app/distribution and prior certificate. Profile gate PASS; existing GitHub secret still pending replacement. No code, workflow or build change. Signed app verification remains pending next approved release.
+
+## TESTFLIGHT-18 checkpoint (2026-12-01)
+Owner confirmed replacement of existing provisioning secret and approved one new conditional release. Public repository and standard macos-26 runner verified; no retained artifact/cache in existing manual workflow. Candidate build 5, pinned app source f1607f1af35095388842724b325b1c5b4c1845c4. Live ASC inventory and secret content cannot be read via connector; Owner must verify build 5 unused/no pending delivery before one manual dispatch. Existing signing and exported IPA gates retained. No source/build/upload executed by this checkpoint. See esptouch-testflight-18.md.

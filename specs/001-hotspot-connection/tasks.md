@@ -81,3 +81,5 @@ Every next task proposal includes task ID, baseline, scope/gates/limits and acti
 - [ ] PROFILE-FIX-17: capability checkbox now checked, second download byte-identical to first (created before activation); multicast absent. Next distinct replacement App Store profile with same app/certificate, preserve old. No secret/build until verified.
 
 - [ ] MULTICAST-PROFILE-FIX-17: fresh profile generated after capability enabled, actual multicast true and certificate/identity/integrity checks PASS. Secret update pending Owner action; no build. Separate approval needed for one new attempt.
+
+- [ ] XPRINTER-ESPTOUCH-TESTFLIGHT-18 (OWNER APPROVED; BLOCKED BEFORE DISPATCH): Owner confirms existing profile secret replacement; public standard macos-26 and existing manual-only workflow checked, pinned source unchanged. Candidate 5; live ASC inventory/no pending delivery still needs Owner check, no new dispatch action in connector. One-run approval unused. Resume same task via manual workflow only if all gates hold, then inspect signing, IPA multicast/SHA-256 and Apple processing. No retry or source change. See esptouch-testflight-18.md.
