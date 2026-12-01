@@ -1,0 +1,45 @@
+test_adhoc (test_verify_release.ReleaseChecks.test_adhoc) ... ok
+test_cert_mismatch (test_verify_release.ReleaseChecks.test_cert_mismatch) ... ok
+test_development (test_verify_release.ReleaseChecks.test_development) ... ok
+test_duplicate_build (test_verify_release.ReleaseChecks.test_duplicate_build) ... ok
+test_expiry (test_verify_release.ReleaseChecks.test_expiry) ... ok
+test_incomplete_history (test_verify_release.ReleaseChecks.test_incomplete_history) ... ok
+test_missing_usage_text (test_verify_release.ReleaseChecks.test_missing_usage_text) ... ok
+test_profile_multicast (test_verify_release.ReleaseChecks.test_profile_multicast) ... ok
+test_signed_multicast (test_verify_release.ReleaseChecks.test_signed_multicast) ... ok
+test_unknown_format (test_verify_release.ReleaseChecks.test_unknown_format) ... ok
+test_valid (test_verify_release.ReleaseChecks.test_valid) ... ok
+test_wildcard (test_verify_release.ReleaseChecks.test_wildcard) ... ok
+test_wrong_build (test_verify_release.ReleaseChecks.test_wrong_build) ... ok
+test_wrong_target (test_verify_release.ReleaseChecks.test_wrong_target) ... ok
+test_bad_sha (test_experiment_metadata.ExperimentMetadataTests.test_bad_sha) ... ok
+test_missing_mode (test_experiment_metadata.ExperimentMetadataTests.test_missing_mode) ... ok
+test_valid (test_experiment_metadata.ExperimentMetadataTests.test_valid) ... ok
+test_wrong_mode (test_experiment_metadata.ExperimentMetadataTests.test_wrong_mode) ... ok
+test_wrong_source (test_experiment_metadata.ExperimentMetadataTests.test_wrong_source) ... ok
+test_bad_files (test_verify_icon.IconChecks.test_bad_files) ... ok
+test_bad_icons_type (test_verify_icon.IconChecks.test_bad_icons_type) ... ok
+test_bad_json_shape (test_verify_icon.IconChecks.test_bad_json_shape) ... ok
+test_bad_primary_type (test_verify_icon.IconChecks.test_bad_primary_type) ... ok
+test_bad_root_type (test_verify_icon.IconChecks.test_bad_root_type) ... ok
+test_cli_binary_xml_and_fail_closed (test_verify_icon.IconChecks.test_cli_binary_xml_and_fail_closed) ... ok
+test_conflicting_root (test_verify_icon.IconChecks.test_conflicting_root) ... ok
+test_cross_row_dimensions (test_verify_icon.IconChecks.test_cross_row_dimensions) ... ok
+test_dimension_types (test_verify_icon.IconChecks.test_dimension_types) ... ok
+test_extra_metadata (test_verify_icon.IconChecks.test_extra_metadata) ... ok
+test_matching_root (test_verify_icon.IconChecks.test_matching_root) ... ok
+test_missing_dimension (test_verify_icon.IconChecks.test_missing_dimension) ... ok
+test_missing_each_size (test_verify_icon.IconChecks.test_missing_each_size) ... ok
+test_missing_files (test_verify_icon.IconChecks.test_missing_files) ... ok
+test_missing_name (test_verify_icon.IconChecks.test_missing_name) ... ok
+test_nested (test_verify_icon.IconChecks.test_nested) ... ok
+test_root_only (test_verify_icon.IconChecks.test_root_only) ... ok
+test_unrelated_image (test_verify_icon.IconChecks.test_unrelated_image) ... ok
+test_valid_renditions (test_verify_icon.IconChecks.test_valid_renditions) ... ok
+test_wrong_asset_type (test_verify_icon.IconChecks.test_wrong_asset_type) ... ok
+test_wrong_name (test_verify_icon.IconChecks.test_wrong_name) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 3.637s
+
+OK
