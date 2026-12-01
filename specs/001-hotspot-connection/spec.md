@@ -109,3 +109,6 @@ Requirements matrix and build 5 source failure tree recorded in hotspot-requirem
 
 ## DEVICE-EVIDENCE-23B collection started
 Owner-approved read-only checklist in hotspot-device-evidence-23b.md. Current build 5 interface diagnostics and actual device settings requested first; existing firmware paper/label and optional owned-network observation later. Existing build diagnostics are NWPath/record hints, not full native route or RF evidence. No gate promoted until actual evidence arrives. Implementation HOLD.
+
+## DEVICE-EVIDENCE-23B first observation
+Owner reports iPhone settings OK; actual build 5 screenshot shows empty interface diagnostics and no verified local interface; section 4 network verification failure reported. G06 fails UI-level verification; actual native inventory, error code, root cause and zero-client RF remain unknown. No code changes. Compare existing network states read-only if available and collect firmware evidence before provisioning implementation.
