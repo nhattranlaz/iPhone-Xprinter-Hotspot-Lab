@@ -118,3 +118,6 @@ Exact pinned upstream iOS V1/V2 sender inspected. Prior Discovery, printer IP, c
 
 ## ESPTOUCH-MINIMAL-DESIGN-25
 Focused reference source audit: limited broadcast transport avoids prior Discovery/subnet scan but needs actual appropriate local route; Apple DTS recommends IP_BOUND_IF. BSSID omission third-party evidence scoped to ESP32 V2 encrypted case, not Q200. Separate ProvisionSession design and acceptance fixtures specified; no runtime changes. Exact receiver and hosted AP RF remain HOLD. See esptouch-minimal-design-25.md.
+
+## TARGETED-VALIDATION-26
+Owner no-real-BSSID requirement accepted within actual device observation scope, no packet capture. Source-model comparison of official V2 ASCII padded vs Dart unaligned path found 5/7 differing sequences with equal counts; 5 comparison assertions PASS. Official framing preferred, exact receiver mode and zero-client transport HOLD. No app implementation. See esptouch-targeted-validation-26.md.
