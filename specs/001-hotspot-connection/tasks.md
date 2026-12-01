@@ -174,3 +174,7 @@ Task 35 final review: retain original NWConnection.cancel() rather than forceCan
 
 - [x] XPRINTER-DARWIN-NETMASK-FIX-39: shared decoder, six source consumers, 29/29 new tests, 21/21 exact regression, 12/12 static assertions; 439 historical retained. See xprinter-darwin-netmask-fix-39.md.
 - [ ] Apple SDK/device mask and route acceptance; separate release-readiness approval. Build 7 HOLD; no real sender.
+
+
+- [x] XPRINTER-BUILD7-READINESS-40: offline readiness audit, 90/90 rerun (50 core + 40 existing release checks); 468 core historical preserved, 418 not rerun. Target and release gap audit complete; no code/workflow change. See xprinter-build7-readiness-40.md.
+- [ ] XPRINTER-BUILD7-DIAGNOSTIC-RELEASE-41 (proposal only): fresh ASC/signing/no-cost evidence, pin exact source and corrected test include, all regression/Apple SDK/IPA gates before one separately authorized upload. Sender locked; stop on unmet gate, no retry.

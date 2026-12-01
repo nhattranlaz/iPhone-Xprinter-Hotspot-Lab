@@ -1,0 +1,82 @@
+{
+  "task": "XPRINTER-BUILD7-READINESS-40",
+  "date": "2026-12-01",
+  "appSourceCandidate": "4dcdcbd0cdad86b135cf0a5d3364b9bbbff341bd",
+  "status": "READINESS_AUDIT_COMPLETE_RELEASE_HOLD",
+  "regressions": {
+    "coreRerun": 50,
+    "coreHistoricalRetained": 468,
+    "coreNotRerun": 418,
+    "releaseValidatorRerun": 40,
+    "newDistinctCoreTests": 0,
+    "totalFinalRerun": 90,
+    "exactCoreLogs": [
+      {
+        "path": "lab-esptouch/netmask-39/c.log",
+        "gitBlob": "088e4f540cc94e95e7896e4dd9ea5f75f5ec8dbe",
+        "passed": 22
+      },
+      {
+        "path": "lab-esptouch/netmask-39/swift.log",
+        "gitBlob": "70057ff017852f13eefb7e8072fa30eee4241881",
+        "passed": 7
+      },
+      {
+        "path": "lab-esptouch/netmask-39/diagnostic.log",
+        "gitBlob": "bda63ad1a4a7bd4045471e17b96ef754b9e0ef11",
+        "passed": 21
+      }
+    ],
+    "releaseLog": {
+      "path": "release-preflight/build7-readiness-40/preflight.log",
+      "gitBlob": "19337c9b2f58699889e602edc3e55fe60872f933",
+      "sha256": "38941ddaa6bc59917d5fe027a9803dccac0ad9a16a1c2360075177bc62e4224d"
+    },
+    "releaseSources": {
+      "verify_release.py": "2101f70865e3ca839766dea6ecc3c08ff404a4d3",
+      "test_verify_release.py": "9b0e658458d72c0b1545cc3a3d59c5ea1df6389d",
+      "test_experiment_metadata.py": "fda8c384e3b09b5b808fb818c5a2b383b70ef05b",
+      "verify_icon.py": "39700ad5c2b9594f9207d3d6a6ee50688a3dae40",
+      "test_verify_icon.py": "2112eeda6689f1f9c03447f98d53331fcb1e467e"
+    }
+  },
+  "target": {
+    "entries": 31,
+    "swiftFiles": 21,
+    "headerBlob": "a84e39f68add2228908f1ef9a08fcfc6b943a73c",
+    "moduleMapBlob": "5db40b256cb39ac07ad35afe3237bf5ae1b37c87",
+    "projectBlob": "3208fb3fefffa570c4d1a9aefa2e56bc009f5d97",
+    "includePath": "$(SRCROOT)/lab-esptouch/netmask-39",
+    "appBlob": "e0691b816dc58a7d667395eb846bddb237674434",
+    "printerBlob": "0f399bcdb2326467f8c8140e9935a43ce898ea85",
+    "appleSDK": "NOT_RUN",
+    "nativeSender": "LOCKED"
+  },
+  "release": {
+    "bundle": "com.nhattranlaz.xprinterhotspotlab",
+    "version": "2.0",
+    "candidateBuild": "7 (not verified unused)",
+    "liveASC": "UNKNOWN",
+    "historicalBuild6": "PASS runner signing/upload evidence",
+    "currentSigning": "UNKNOWN",
+    "multicastDeclaration": true,
+    "publicRepo": true,
+    "runner": "macos-26",
+    "policy": "standard hosted runner public repo free per current GitHub docs; billing account and other costs not independently checked",
+    "workflowBlob": "950747cc75e94711bee8d8f0807a30e8ac000cf9",
+    "workflowPin": "old source/build 6",
+    "workflowNeedsModuleInclude": true,
+    "approval": false
+  },
+  "device": {
+    "actualMaskBytes": "UNKNOWN",
+    "apOwnership": "UNVERIFIED",
+    "rf": "UNVERIFIED",
+    "firmwareMode": "UNVERIFIED"
+  },
+  "limitations": [
+    "Direct Git clone unavailable (DNS); only existing exact local netmask files and five manually transferred Git-blob-matched Python files executed.",
+    "Remaining 418 core checks retained not replayed in task 40.",
+    "No Apple SDK build, signing extraction for current candidate, ASC authentication, transmission, or device validation."
+  ]
+}
