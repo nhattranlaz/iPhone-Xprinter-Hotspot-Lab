@@ -73,3 +73,6 @@ Actual profile validation failure reconfirmed. Existing capability Assigned hist
 
 ## PROFILE-FIX-17 actual regenerated profile
 Team approval confirmed by Owner screenshots. Actual new profile inspected locally: correct app and certificate, multicast absent. No secret update. Check enabled capability on App ID and eligible distribution before regeneration.
+
+## PROFILE-FIX-17 second download
+Owner enabled Multicast; second supplied file exactly matches prior pre-activation profile. Generate distinctly named replacement with same App ID and certificate; verify entitlement before secret update. No build or retry.

@@ -77,3 +77,5 @@ Every next task proposal includes task ID, baseline, scope/gates/limits and acti
 - [ ] XPRINTER-MULTICAST-PROFILE-FIX-17: PARTIAL, actual Apple distribution capability and regenerated profile pending Owner portal; local read-only/explicit secret update helper prepared, not executed. No build/retry. Resume same task on new evidence.
 
 - [ ] MULTICAST-PROFILE-FIX-17 actual regenerated profile (2026-12-01): exact app/distribution/cert/integrity PASS; multicast ABSENT. Stop secret update and build. Inspect existing App ID Capabilities and distribution restrictions before another regeneration.
+
+- [ ] PROFILE-FIX-17: capability checkbox now checked, second download byte-identical to first (created before activation); multicast absent. Next distinct replacement App Store profile with same app/certificate, preserve old. No secret/build until verified.
