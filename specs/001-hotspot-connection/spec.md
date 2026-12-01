@@ -133,3 +133,6 @@ Standalone HostRouteOwner and DarwinHostInventory in lab-esptouch/host-29. 150/1
 
 ## HOTSPOT-ROUTE-EVIDENCE-30
 Existing screen includes collapsed manual-read native diagnostics next to old interface view. Shows getifaddrs errno or success with total/IPv4/IP-mask counts; all rows including missing address/mask and non-IPv4 family presence, interface name/index, flags, IPv4, mask, raw Darwin sockaddr lengths and mask family. No MAC or IPv6 addresses, credentials, network send, route selection, storage or automatic refresh. Exact two new app target source files, test sources excluded. 150/150 regressions and 21/21 diagnostics PASS on Linux; Apple SDK and actual device evidence HOLD. See xprinter-hotspot-route-evidence-30.md.
+
+## ROUTE-EVIDENCE-RELEASE-31
+Manual workflow pins exact task-30 source and build 6, historical builds 4 and 5. Diagnostic-only release mode owner-route-diagnostic; previous credential-sender compile flags removed, no new transmission. Signed IPA provenance checks preserved, plus four standalone regression suites gated on 171/171; 40 release-preflight test methods retained. Static checks passed, actual build/signing/upload and ASC availability HOLD. See xprinter-hotspot-route-evidence-release-31.md.

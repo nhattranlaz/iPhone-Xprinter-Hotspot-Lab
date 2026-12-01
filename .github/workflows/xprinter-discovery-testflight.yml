@@ -1,12 +1,12 @@
-# TESTFLIGHT-16: Owner requested one confirmation and all release fields prefilled.
-# Source pinned to the verified preceding commit; this commit changes workflow/docs only.
-# Build 5 is conditional on Owner verifying current highest build 4 and no pending delivery.
+# ROUTE-EVIDENCE-RELEASE-31: diagnostic-only candidate, one conditional manual run.
+# Exact source pinned to task 30. Build 6 requires Owner verification of ASC iOS 2.0 builds and uploads, no extra cost.
+# Old ESP-Touch sender compile locks remain OFF for this diagnostic release.
 name: Xprinter Discovery TestFlight Release
 on:
   workflow_dispatch:
     inputs:
       confirm_release:
-        description: "Xác nhận build 5 chưa dùng, không có upload đang chờ, không thêm phí; cho phép build và upload một lần"
+        description: "Xác nhận iOS 2.0 cao nhất build 5, build 6 chưa dùng, không upload đang chờ, không thêm phí; chạy đúng một lần"
         required: true
         type: boolean
         default: false
@@ -22,9 +22,9 @@ jobs:
     timeout-minutes: 30
     env:
       IOS_BUNDLE_ID: com.nhattranlaz.xprinterhotspotlab
-      APPROVED_SHA: '60e12ae1a43a132ecbf9a1e2db85b28d6b2b5d23'
-      BUILD_NUMBER: '5'
-      SEEN_BUILDS: '["4"]'
+      APPROVED_SHA: 'e00921c8cbadc94c48f774b68a00ad279d08f9a2'
+      BUILD_NUMBER: '6'
+      SEEN_BUILDS: '["4","5"]'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,7 +39,27 @@ jobs:
           PYTHONPATH=release-preflight python3 -c 'import json, os; from verify_release import candidate_check; candidate_check(os.environ["BUILD_NUMBER"],json.load(open(os.environ["RUNNER_TEMP"]+"/seen-builds.json")))'
           (cd release-preflight && python3 -m unittest -v test_verify_release.py test_experiment_metadata.py test_verify_icon.py)
           echo "BUILD_NUMBER=$BUILD_NUMBER" >> "$GITHUB_ENV"
-          # Known highest build 4, not a live ASC inventory. Owner confirms build 5 unused and no pending delivery.
+          # Historical builds 4 and 5; not live ASC inventory. Owner confirms highest 5, 6 unused and no pending delivery.
+      - name: Re-run 171 standalone wire, transport, lifecycle and diagnostic assertions
+        run: |
+          set -euo pipefail
+          W=lab-esptouch/wire-27
+          H=lab-esptouch/host-28
+          R=lab-esptouch/host-29
+          D=lab-esptouch/route-30
+          swiftc -swift-version 5 "$W/WireCandidate.swift" "$W/WireCandidateTests.swift" -o "$RUNNER_TEMP/wire27"
+          "$RUNNER_TEMP/wire27" "$W/vectors26.json" "$W/extended-vectors.json" | tee "$RUNNER_TEMP/wire27.log"
+          grep -Fx 'TOTAL 70/70' "$RUNNER_TEMP/wire27.log"
+          swiftc -swift-version 5 "$W/WireCandidate.swift" "$H/HostSession.swift" "$H/DarwinHostUDP.swift" "$H/HostSessionTests.swift" -o "$RUNNER_TEMP/host28"
+          "$RUNNER_TEMP/host28" | tee "$RUNNER_TEMP/host28.log"
+          grep -Fx 'TOTAL 42/42' "$RUNNER_TEMP/host28.log"
+          swiftc -swift-version 5 "$W/WireCandidate.swift" "$H/HostSession.swift" "$H/DarwinHostUDP.swift" "$R/HostRouteOwner.swift" "$R/DarwinHostInventory.swift" "$R/HostRouteOwnerTests.swift" -o "$RUNNER_TEMP/route29"
+          "$RUNNER_TEMP/route29" | tee "$RUNNER_TEMP/route29.log"
+          grep -Fx 'TOTAL 38/38' "$RUNNER_TEMP/route29.log"
+          swiftc -swift-version 5 "$D/NativeRouteDiagnostic.swift" "$D/NativeRouteDiagnosticTests.swift" -o "$RUNNER_TEMP/route30"
+          "$RUNNER_TEMP/route30" | tee "$RUNNER_TEMP/route30.log"
+          grep -Fx 'TOTAL 21/21' "$RUNNER_TEMP/route30.log"
+          echo '171/171 standalone regression PASS (macOS host; not physical iOS evidence)'
       - name: Verify required secrets
         env:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
@@ -86,7 +106,7 @@ jobs:
           from pathlib import Path
           p = Path('clean-discovery-app/Info.plist')
           info = plistlib.loads(p.read_bytes())
-          info['XPLReleaseMode'] = 'owner-lab-v2'
+          info['XPLReleaseMode'] = 'owner-route-diagnostic'
           info['XPLApprovedSource'] = os.environ['APPROVED_SHA']
           p.write_bytes(plistlib.dumps(info))
           PY
@@ -146,8 +166,8 @@ jobs:
             DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
             PRODUCT_BUNDLE_IDENTIFIER="$IOS_BUNDLE_ID" \
             CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
-            SWIFT_ACTIVE_COMPILATION_CONDITIONS='$(inherited) XPL_APPROVED_EXPERIMENT' \
-            GCC_PREPROCESSOR_DEFINITIONS='$(inherited) XPL_ENABLE_HOST_PREFLIGHT=1 XPL_ENABLE_ESPTOUCH_SEND=1' \
+            SWIFT_ACTIVE_COMPILATION_CONDITIONS='' \
+            GCC_PREPROCESSOR_DEFINITIONS='' \
             CODE_SIGN_STYLE=Manual \
             CODE_SIGN_ENTITLEMENTS="$GITHUB_WORKSPACE/release-preflight/Multicast.entitlements" \
             CODE_SIGN_IDENTITY="Apple Distribution" \
@@ -176,6 +196,8 @@ jobs:
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist")" = "com.nhattranlaz.xprinterhotspotlab"
           python3 release-preflight/verify_icon.py --info "$APP/Info.plist"
           /usr/libexec/PlistBuddy -c 'Print :NSLocalNetworkUsageDescription' "$APP/Info.plist" >/dev/null
+          test "$(/usr/libexec/PlistBuddy -c 'Print :XPLReleaseMode' "$APP/Info.plist")" = 'owner-route-diagnostic'
+          test "$(/usr/libexec/PlistBuddy -c 'Print :XPLApprovedSource' "$APP/Info.plist")" = "$APPROVED_SHA"
           test -x "$APP/XprinterDiscoveryLab"
           codesign --verify --deep --strict --verbose=2 "$APP"
           security cms -D -i "$APP/embedded.mobileprovision" > "$RUNNER_TEMP/embedded-profile.plist"
@@ -183,7 +205,7 @@ jobs:
           (cd "$RUNNER_TEMP" && codesign -d --extract-certificates "$APP")
           test -s "$RUNNER_TEMP/codesign0"
           mkdir -p verified-output
-          python3 release-preflight/verify_release.py --profile "$RUNNER_TEMP/embedded-profile.plist" --team "$APPLE_TEAM_ID" --build "$BUILD_NUMBER" --seen-builds "$RUNNER_TEMP/seen-builds.json" --entitlements "$RUNNER_TEMP/app-entitlements.plist" --info "$APP/Info.plist" --cert "$RUNNER_TEMP/codesign0" --ipa "$IPA" --source-sha "$APPROVED_SHA" --lab-experiment > verified-output/manifest.json
+          python3 release-preflight/verify_release.py --profile "$RUNNER_TEMP/embedded-profile.plist" --team "$APPLE_TEAM_ID" --build "$BUILD_NUMBER" --seen-builds "$RUNNER_TEMP/seen-builds.json" --entitlements "$RUNNER_TEMP/app-entitlements.plist" --info "$APP/Info.plist" --cert "$RUNNER_TEMP/codesign0" --ipa "$IPA" --source-sha "$APPROVED_SHA" > verified-output/manifest.json
           cp "$IPA" verified-output/XprinterDiscoveryLab-verified.ipa
           test -s "$APP/Assets.car"
           xcrun --sdk iphoneos assetutil --info "$APP/Assets.car" > "$RUNNER_TEMP/assets-info.json"
@@ -209,7 +231,7 @@ jobs:
           m = json.loads(Path('verified-output/manifest.json').read_text())
           with p.open('rb') as f:
               digest = hashlib.file_digest(f, 'sha256').hexdigest()
-          if not (m['source'] == os.environ['APPROVED_SHA'] and m['build'] == os.environ['BUILD_NUMBER'] and m['experiment_mode'] == 'owner-lab-v2' and m['profile_and_signed_entitlements'] == 'PASS' and digest == m['ipa_sha256']):
+          if not (m['source'] == os.environ['APPROVED_SHA'] and m['build'] == os.environ['BUILD_NUMBER'] and m['experiment_mode'] == 'not_requested' and m['profile_and_signed_entitlements'] == 'PASS' and digest == m['ipa_sha256']):
               raise SystemExit('BLOCKED: package provenance mismatch')
           print('PASS exact package SHA-256 and approved source/build')
           print(json.dumps({'source': m['source'], 'build': m['build'], 'ipa_sha256': digest}))
