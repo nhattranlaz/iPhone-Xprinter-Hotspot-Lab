@@ -70,3 +70,6 @@ Run 46451030749 halted before archive because supplied distribution provisioning
 
 ## MULTICAST-PROFILE-FIX-17
 Actual profile validation failure reconfirmed. Existing capability Assigned historically; App Store distribution unknown. Regenerate existing distribution profile and verify true multicast and same certificate before changing only profile secret. Local helper prepared; no real profile or secret update verified. No retry/build.
+
+## PROFILE-FIX-17 actual regenerated profile
+Team approval confirmed by Owner screenshots. Actual new profile inspected locally: correct app and certificate, multicast absent. No secret update. Check enabled capability on App ID and eligible distribution before regeneration.
