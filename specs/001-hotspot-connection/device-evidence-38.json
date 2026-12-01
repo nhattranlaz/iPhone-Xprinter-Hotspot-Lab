@@ -1,0 +1,74 @@
+{
+  "task": "XPRINTER-DEVICE-EVIDENCE-CLOSURE-38",
+  "date": "2026-12-01",
+  "baseline": "8553658a2d4ceb0790150a6afd3493288ee5d185",
+  "status": "RELEASE6_EVIDENCE_PASS_DEVICE_HOLD",
+  "build6": {
+    "run": 46606709825,
+    "job": 142501241336,
+    "workflowSha": "2bfc2782a0703cf56f4e66c8da700ecb7618a998",
+    "appSha": "e00921c8cbadc94c48f774b68a00ad279d08f9a2",
+    "build": 6,
+    "runAttempt": 1,
+    "conclusion": "success",
+    "xcode": "26.6",
+    "preflightTests": 40,
+    "standaloneTests": 171,
+    "archive": "PASS",
+    "export": "PASS",
+    "signedIPAVerification": "PASS",
+    "releaseMode": "owner-route-diagnostic",
+    "ipaSHA256": "81ca281eae1d97c7e177d450cc3a0bdf3e530bfbafb2b10e10886b195a20d571",
+    "deliveryUUID": "4a3d7b6a-02c4-4b73-9a13-355404d922ee",
+    "uploadUTC": "2026-12-01T08:42:35Z",
+    "uploadResult": "UPLOAD SUCCEEDED with no errors",
+    "digestScope": "runner log, same-job rehash before upload; IPA bytes not available to independently hash in this task",
+    "appStoreConnectLiveInventory": "UNKNOWN",
+    "ownerInstalled": true,
+    "uiAcceptance": "FAIL"
+  },
+  "screenshots": [
+    {
+      "name": "IMG_8247(1).png",
+      "sha256": "d2a6cec51551bbe600731ca506f4c423fe43ee272f791355f46b5a631fbfaf57",
+      "observed": "11:18, password field/action greyed, no SSID field in section 3, idle/cancelled text, no native snapshot"
+    },
+    {
+      "name": "IMG_8248.png",
+      "sha256": "3f4106dbff321f38d5aa8bcad1bdae017043c5cfc5359e4040cdc2b1ee068f32",
+      "observed": "11:21, no candidate IP, noLocalContext, no native snapshot"
+    }
+  ],
+  "receiver": {
+    "selfTestReportBlob": "f70b2ebdd0f931bf8ddd1c728cbae4649c216075",
+    "ownerESPOnly": true,
+    "ownerNoBSSIDRequirement": true,
+    "band": "2.4 GHz per historical self-test",
+    "qr": "https://iot.espressif.cn/configWXDeviceWiFi.html",
+    "exactChip": "UNKNOWN",
+    "exactFirmware": "UNKNOWN",
+    "version": "UNKNOWN V1/V2",
+    "security": "UNKNOWN",
+    "omissionWireAcceptance": "UNKNOWN",
+    "zeroClientHostRF": "UNKNOWN"
+  },
+  "native": {
+    "offSnapshot": "NOT_RECEIVED",
+    "onZeroClientsSnapshot": "NOT_RECEIVED",
+    "getifaddrsErrno": "UNKNOWN",
+    "interfaceIndex": "UNKNOWN",
+    "route": "UNVERIFIED",
+    "iosVersion": "NOT_VERIFIED_FROM_BUILD6_IMAGES"
+  },
+  "build7": {
+    "status": "HOLD",
+    "workflowStillPinsBuild6": true,
+    "liveOwner": "nil",
+    "releaseAuthorized": false,
+    "target": "nil",
+    "mode": "nil",
+    "noNewReleaseAuthorization": true
+  },
+  "historicAssertions": 439,
+  "newTestExecution": 0
+}

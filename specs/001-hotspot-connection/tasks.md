@@ -160,3 +160,7 @@ Task 35 final review: retain original NWConnection.cancel() rather than forceCan
 
 - [x] XPRINTER-APP-RUNTIME-CLOSURE-37: 38/38 unchanged model + 15/15 temporary mock host integration, 53/53 PASS. Preserve 386 prior evidence. Production source and target unchanged, Apple SDK/device HOLD. See xprinter-app-runtime-closure-37.md.
 - [ ] Existing Build 6 read-only route/mode evidence; separate Owner approval before release/live send.
+
+
+- [x] XPRINTER-DEVICE-EVIDENCE-CLOSURE-38: historical Build 6 release audit PASS, screenshots/hash verified, compatibility evidence reviewed, no code changes.
+- [ ] XPRINTER-DEVICE-EVIDENCE-CLOSURE-38 device gate HOLD: await actual Build 6 read-only OFF/ON snapshots, client count and existing exact receiver evidence. Resume same task; no new speculative work or release. Build 7 HOLD. See xprinter-device-evidence-closure-38.md.
