@@ -1,0 +1,152 @@
+{
+  "task": "XPRINTER-OFFLINE-INTEGRATION-CLOSURE-36",
+  "base": "c854edce194413f5c0e4636acb6a12e9ec02a19b",
+  "environment": "Swift 6.2.1 Linux, swift-version 5, synthetic transport; route diagnostics read-only",
+  "regressions": [
+    {
+      "suite": "ESP-Touch Wire",
+      "passed": 70,
+      "total": 70,
+      "existingLog": "lab-esptouch/wire-27/result.log",
+      "rerunGitBlob": "da2db11f7f3854e3e4a7b7633da98c108e01ec31",
+      "exactMatch": true
+    },
+    {
+      "suite": "Host Transport",
+      "passed": 42,
+      "total": 42,
+      "existingLog": "lab-esptouch/host-28/result.log",
+      "rerunGitBlob": "4bb36f82fe8486e2eef6c51d27f2437627a6a747",
+      "exactMatch": true
+    },
+    {
+      "suite": "Host Route",
+      "passed": 38,
+      "total": 38,
+      "existingLog": "lab-esptouch/host-29/result.log",
+      "rerunGitBlob": "fcb473dd4aabd278fa98de2cec6f2f14730b23fb",
+      "exactMatch": true
+    },
+    {
+      "suite": "Route Diagnostic",
+      "passed": 21,
+      "total": 21,
+      "existingLog": "lab-esptouch/route-30/result.log",
+      "rerunGitBlob": "bda63ad1a4a7bd4045471e17b96ef754b9e0ef11",
+      "exactMatch": true
+    },
+    {
+      "suite": "Form contract",
+      "passed": 22,
+      "total": 22,
+      "existingLog": "lab-ui/ui-33/contract.log",
+      "rerunGitBlob": "b540d83c1d6e79375024d606ef5c29ae204e1133",
+      "exactMatch": true
+    },
+    {
+      "suite": "Engine bridge",
+      "passed": 22,
+      "total": 22,
+      "existingLog": "lab-ui/ui-33/engine.log",
+      "rerunGitBlob": "01406dcc32bb443178a50218c15c594b356e1d94",
+      "exactMatch": true
+    },
+    {
+      "suite": "Ownership",
+      "passed": 42,
+      "total": 42,
+      "existingLog": "lab-ui/ui-34/ownership.log",
+      "rerunGitBlob": "b60a7fba8a681473c554043327d329cdf280ec22",
+      "exactMatch": true
+    },
+    {
+      "suite": "Print",
+      "passed": 33,
+      "total": 33,
+      "existingLog": "lab-ui/ui-35/print.log",
+      "rerunGitBlob": "6c44d8fdd1bb6c3b67992fed3f90156f1e62ae2d",
+      "exactMatch": true
+    },
+    {
+      "suite": "Composition",
+      "passed": 26,
+      "total": 26,
+      "existingLog": "lab-ui/ui-35/integration.log",
+      "rerunGitBlob": "d304c313fe0406ab856a6d4a399e0f27f9f5ad02",
+      "exactMatch": true
+    },
+    {
+      "suite": "Discovery Adapter",
+      "passed": 27,
+      "total": 27,
+      "existingLog": "lab-discovery/evidence/adapter-swift-linux.log",
+      "rerunGitBlob": "efdac7d21d0439d953dc75feb3908a81f6aa8628",
+      "exactMatch": true
+    }
+  ],
+  "totalRegression": 343,
+  "newIntegration": 43,
+  "totalExecutedDistinct": 386,
+  "finalDriverGitBlob": "3acd85872d796426748cfcaa1972b3ea0e4845ee",
+  "newTestGitBlob": "bec04d236bbc775bb94fd0076f2c7f78079dc234",
+  "newLogGitBlob": "830edd1835436893b7e97813657d31f57a056788",
+  "targetPaths": [
+    "clean-discovery-app/CleanDiscoveryApp.swift",
+    "clean-discovery-app/ProvisionContract33.swift",
+    "clean-discovery-app/ProvisionEngine33.swift",
+    "clean-discovery-app/RuntimeOwnership34.swift",
+    "lab-esptouch/wire-27/WireCandidate.swift",
+    "lab-esptouch/host-28/HostSession.swift",
+    "lab-esptouch/host-29/HostRouteOwner.swift",
+    "lab-esptouch/route-30/NativeRouteDiagnostic.swift",
+    "lab-esptouch/route-30/NativeRouteDiagnosticView.swift",
+    "lab-esptouch/TouchProtocol.swift",
+    "lab-esptouch/AutoConnect.swift",
+    "lab-esptouch/TouchDriver.swift",
+    "lab-esptouch/AutoConnectFlow.swift",
+    "lab-esptouch/PasswordExperiment.swift",
+    "lab-esptouch/TouchNativeChannel.swift",
+    "lab-esptouch/TouchHandoff.swift",
+    "lab-esptouch/Preflight.swift",
+    "lab-esptouch/HostTransport.c",
+    "lab-esptouch/HostTransport.h",
+    "lab-esptouch/Preflight.c",
+    "lab-esptouch/Preflight.h",
+    "lab-esptouch/TouchNative.c",
+    "lab-esptouch/TouchNative.h",
+    "lab-esptouch/reference-12/LICENSE-esp-smartconfig-dart.txt",
+    "lab-discovery/Sources/Discovery.swift",
+    "lab-discovery/Sources/AdapterDriver.swift",
+    "lab-discovery/Sources/AppleDiscovery.swift",
+    "lab-discovery/Platform/XPLInterface.c",
+    "lab-discovery/Platform/XPLInterface.h",
+    "clean-discovery-app/PrinterTCPClient35.swift",
+    "ios-clean/Assets.xcassets"
+  ],
+  "staticChecks": {
+    "target31Paths": true,
+    "targetUnique": true,
+    "swift21": true,
+    "mainLayoutLabels": true,
+    "twoMainActions": true,
+    "noNativeUDP": true,
+    "releaseLocked": true,
+    "startupActiveTimer": true,
+    "startupBound": true,
+    "startupOneShot": true,
+    "startupManualCancel": true,
+    "startupNoAutomaticPrint": true,
+    "singleSavedIP": true,
+    "busyReal": true,
+    "readyReprint": true,
+    "paperConfirmationPreserved": true,
+    "printTargetUnchanged": true,
+    "testsExcluded": true
+  },
+  "limitations": [
+    "actual LabScreenModel/SwiftUI and Apple Network Framework branch not compiled or executed",
+    "no full iOS app build",
+    "no actual device route, receiver identity or RF evidence",
+    "no physical printer or credential traffic"
+  ]
+}

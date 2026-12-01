@@ -13,10 +13,12 @@ import Foundation
     private var foregrounded = false, consent: Context?, selected: Record?
     private var reconnect = false, busy = false
     private var ownershipBlocked = false
+    private var savedProbeOnly = false
+    private var startupResumeConsumed = false
     // A transport with uncertain closure may not be followed by a new probe.
     // Preserve already-confirmed profile; prevent path-change reconnect too.
     func suspendNewOperations() { ownershipBlocked=true; reconnect=false }
-    private var trial: (epoch: UInt64, ip: UInt32)?
+    private var trial: (epoch: UInt64, ip: UInt32, reprint: Bool)?
     private var manualTarget: UInt32?
     private var running: [Request] = [], stopping: [Request] = []
     private var sent: [Request] = []
@@ -27,7 +29,8 @@ import Foundation
         self.machine=Machine(profile:store.load())
     }
     // Provisioning shares the same owner and may never run beside TCP probes/printing.
-    var provisioningIdle: Bool { foregrounded && !ownershipBlocked && !busy && trial == nil && running.isEmpty && stopping.isEmpty && !reconnect && machine.active.isEmpty }
+    var hasDiscoveryWork: Bool { !running.isEmpty || !stopping.isEmpty || reconnect || !machine.active.isEmpty }
+    var provisioningIdle: Bool { foregrounded && !ownershipBlocked && !busy && trial == nil && !hasDiscoveryWork }
     // Explicit first-join lab option does not require a responding TCP peer.
     // A denied permission, active probe, incomplete ordinary search, candidate,
     // or outstanding close still blocks it. Route validation is independent.
@@ -48,13 +51,27 @@ import Foundation
     // authorized is explicit user consent for this local context, NOT iOS permission.
     @discardableResult func search(authorized: Bool, selection: Record? = nil, manualIP: String? = nil) -> Bool {
         guard authorized, foregrounded, !ownershipBlocked, !busy, running.isEmpty else { return false }
-        selected=selection
+        savedProbeOnly=false; selected=selection
         guard let c=current() else { consent=nil; reconnect=false; machine.networkChanged(now:clock()); flush(); return false }
         if let manualIP {
             guard let ip=parse(manualIP), c.peers.contains(ip) else { consent=nil; reconnect=false; machine.cancel(); flush(); return false }
             manualTarget=ip
         } else { manualTarget=nil }
         consent=c; reconnect=true; startIfPossible(); return true
+    }
+    // One explicit-owner-authorized startup probe of the saved IP only. A saved
+    // IP is a hint, never printer identity; the caller owns the one-shot window.
+    var canResumeSavedCandidate: Bool {
+        guard provisioningIdle, !storageError, !startupResumeConsumed, consent == nil,
+              machine.state != .permissionRequired, let host=machine.profile?.host,
+              let context=try? resolve(snapshot()).get() else { return false }
+        return context.peers.contains(host)
+    }
+    @discardableResult func resumeSavedCandidate() -> Bool {
+        guard canResumeSavedCandidate, let host=machine.profile?.host,
+              let context=try? resolve(snapshot()).get(), context.peers.contains(host) else { return false }
+        selected=nil; manualTarget=host; consent=context; savedProbeOnly=true; startupResumeConsumed=true
+        reconnect=true; startIfPossible(); return true
     }
     private func startIfPossible() {
         guard foregrounded,!ownershipBlocked,!busy,reconnect,running.isEmpty,clock() >= machine.retryAfter else { return }
@@ -64,7 +81,8 @@ import Foundation
     }
     func pathChanged() {
         guard foregrounded else { return }
-        reconnect = !ownershipBlocked && consent != nil
+        if savedProbeOnly { consent=nil; reconnect=false; savedProbeOnly=false }
+        else { reconnect = !ownershipBlocked && consent != nil }
         machine.networkChanged(now:clock()); flush()
     }
     func permissionRevoked() { reconnect=false; consent=nil; machine.permissionRevoked(); flush() }
@@ -97,9 +115,10 @@ import Foundation
     // Explicit test print only after the search and all probe closures finish.
     // The current app calls finish/abort only after confirmed transport closure.
     func beginTrial(epoch: UInt64, ip: UInt32) -> Bool {
-        guard foregrounded,!ownershipBlocked,!busy,trial==nil,running.isEmpty,consent != nil,current()==consent,
-              machine.eligibleCandidate(epoch:epoch,ip:ip,now:clock()) else { return false }
-        trial=(epoch,ip); busy=true; machine.printBusy=true; reconnect=false
+        guard foregrounded,!ownershipBlocked,!busy,trial==nil,running.isEmpty,consent != nil,current()==consent else { return false }
+        let reprint=machine.epoch==epoch && machine.handoff(now:clock())==ip && !storageError
+        guard reprint || machine.eligibleCandidate(epoch:epoch,ip:ip,now:clock()) else { return false }
+        trial=(epoch,ip,reprint); busy=true; machine.printBusy=true; reconnect=false
         return true
     }
     func finishTrial(epoch: UInt64, ip: UInt32, sent: Bool, paper: Bool) -> Bool {
@@ -107,6 +126,7 @@ import Foundation
         trial=nil; busy=false; machine.printBusy=false; reconnect=false
         // Route/lifecycle drift invalidates proof, even if paper was produced.
         guard foregrounded,consent != nil,current()==consent,machine.epoch==epoch else { return false }
+        if t.reprint { return !storageError && machine.handoff(now:clock())==ip }
         return confirm(epoch:epoch,ip:ip,paper:true)
     }
     // Called only by the print owner after proven closure (or rejection before open).

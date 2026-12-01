@@ -17,7 +17,10 @@ import UIKit
     private var runtimeToken: UInt64?
     private var runtimeTarget: HostRoute?
     private var foregrounded = false
+    private var startupResumeArmed=false
+    private var startupResumeUntil: Int?
     @Published private(set) var experimentBusy = false
+    @Published private(set) var discoveryBusy = false
     @Published private(set) var operationsBlocked = false
     @Published private(set) var provisionResult: ProvisionResult33?
     @Published private(set) var machine = Machine(profile:nil)
@@ -50,6 +53,11 @@ import UIKit
         }
     }
     func foreground(_ value: Bool) {
+        if value && !startupResumeArmed {
+            startupResumeArmed=true
+            if discovery?.driver.machine.profile != nil { startupResumeUntil=AppleDiscovery.now()+5000 }
+        }
+        if !value { startupResumeUntil=nil }
         foregrounded=value
         ownership.setForeground(value)
         if !value { cancelExperiment(); cancelPrintForLifecycle() }
@@ -57,6 +65,7 @@ import UIKit
         discovery?.foreground(value); refresh()
     }
     func submitProvision(ssid: String, password: String) {
+        startupResumeUntil=nil
         ownership.finishDiscovery(drained:discoveryDrained)
         guard !operationsBlocked else { return }
         guard ownership.idle, discoveryDrained, trial == nil else {
@@ -128,6 +137,7 @@ import UIKit
         completeProvision(update,owner:hostOwner,allowHandoff:true)
     }
     func cancelExperiment() {
+        startupResumeUntil=nil
         ownership.interruptProvision()
         if runtimeToken != nil, let hostOwner {
             let update=hostOwner.cancel()
@@ -139,16 +149,35 @@ import UIKit
     func resetProvisionResult() {
         if !ownership.provisionBusy && !operationsBlocked { provisionResult=nil }
     }
+    // Called only from the existing active-scene timer. One startup window,
+    // no full scan, no print or automatic identity claim.
+    func resumeSavedIfEligible() {
+        guard let until=startupResumeUntil else { return }
+        guard foregrounded, AppleDiscovery.now()<until, !operationsBlocked else {
+            startupResumeUntil=nil; return
+        }
+        guard let discovery, trial==nil else { return }
+        ownership.finishDiscovery(drained:discoveryDrained)
+        guard ownership.idle, discovery.driver.canResumeSavedCandidate,
+              ownership.beginDiscovery(drained:discoveryDrained) else { return }
+        startupResumeUntil=nil
+        let ok=discovery.driver.resumeSavedCandidate()
+        if !ok { ownership.finishDiscovery(drained:discoveryDrained) }
+        message=ok ? "Đang tìm lại IP máy in đã lưu." : "Chưa thể tìm lại IP máy in. Hãy tìm máy in."
+        refresh()
+    }
     func refresh() {
         pollProvision()
         ownership.finishDiscovery(drained:discoveryDrained)
         publishOwnership()
         guard let discovery else { return }
         let d=discovery.driver
+        discoveryBusy=d.hasDiscoveryWork
         records=discovery.records().sorted { ($0.index,$0.ip,$0.mask) < ($1.index,$1.ip,$1.mask) }
         machine=d.machine; readyIP=d.handoff().map(format); storageError=d.storageError
     }
     func search(selection: Record?, manualIP: String? = nil) {
+        startupResumeUntil=nil
         ownership.finishDiscovery(drained:discoveryDrained)
         guard trial==nil, let discovery, ownership.beginDiscovery(drained:discoveryDrained) else { return }
         let r=resolve(discovery.records(),selection:selection)
@@ -160,8 +189,9 @@ import UIKit
         }
         refresh()
     }
-    func cancel() { guard !experimentBusy, !operationsBlocked, trial==nil else { return }; discovery?.driver.cancel(); refresh() }
+    func cancel() { startupResumeUntil=nil; guard !experimentBusy, !operationsBlocked, trial==nil else { return }; discovery?.driver.cancel(); refresh() }
     func testPrint(_ ip: UInt32) {
+        startupResumeUntil=nil
         ownership.finishDiscovery(drained:discoveryDrained)
         guard trial==nil, let discovery, ownership.beginPrint(drained:discoveryDrained) else { return }
         let epoch=discovery.driver.machine.epoch
@@ -229,7 +259,7 @@ import UIKit
     @SwiftUI.State private var pendingPrint: UInt32?
     @SwiftUI.State private var paperDialog=false
     private let timer=Timer.publish(every:0.4,on:.main,in:.common).autoconnect()
-    private var scanning: Bool { model.experimentBusy || [.searching,.checkingPermission,.resolving].contains(model.machine.state) }
+    private var scanning: Bool { model.experimentBusy || model.discoveryBusy }
     private var eligible:[Record] { Array(Set(model.records.filter{$0.kind == .local && $0.bound})).sorted { ($0.index,$0.ip,$0.mask) < ($1.index,$1.ip,$1.mask) } }
     private var busy: Bool { scanning || model.trial != nil || model.operationsBlocked }
     private var canSubmit: Bool {
@@ -295,7 +325,9 @@ import UIKit
                                 .disabled(busy || scenePhase != .active)
                         }
                     } else if model.trial == nil {
-                        Button("In thử") {}.disabled(true)
+                        Button("In thử") {
+                            if let ready=model.readyIP, let ip=parse(ready) { pendingPrint=ip }
+                        }.disabled(busy || scenePhase != .active || model.readyIP == nil)
                     }
                     if let t=model.trial {
                         Text("IP đang in thử: \(format(t.ip))")
@@ -325,7 +357,7 @@ import UIKit
             // intentionally cancelled on inactive, and requires a fresh explicit tap.
         }
         .onDisappear { clearPassword(); model.cancelExperiment() }
-        .onReceive(timer) { _ in if scenePhase == .active { model.refresh(); if let selected,!eligible.contains(selected) { self.selected=nil } } }
+        .onReceive(timer) { _ in if scenePhase == .active { model.resumeSavedIfEligible(); model.refresh(); if let selected,!eligible.contains(selected) { self.selected=nil } } }
         .alert("Gửi một lệnh in thử?",isPresented:Binding(get:{pendingPrint != nil},set:{if !$0 { pendingPrint=nil }})) {
             Button("In thử") { if let ip=pendingPrint,scenePhase == .active { model.testPrint(ip) }; pendingPrint=nil }
             Button("Hủy",role:.cancel) { pendingPrint=nil }
@@ -374,7 +406,7 @@ import UIKit
     }
     private var friendlyStatus:String {
         if model.operationsBlocked { return "Chưa xác nhận đóng kết nối. Thoát hẳn ứng dụng trước thao tác tiếp theo." }
-        if model.trial == nil && (model.message.hasPrefix("In thử") || model.message.hasPrefix("Đã xác nhận giấy") || model.message.hasPrefix("Chưa xác nhận được máy in")) { return model.message }
+        if model.trial == nil && !scanning && [.idle,.cancelled,.candidates,.ready].contains(model.machine.state) && (model.machine.state != .ready || model.readyIP != nil) && (model.message.hasPrefix("In thử") || model.message.hasPrefix("Đã xác nhận giấy") || model.message.hasPrefix("Chưa xác nhận được máy in")) { return model.message }
         if model.message.hasPrefix("Chưa xác minh được mạng:") && model.machine.state != .ready {
             return "Chưa xác minh được mạng. Kiểm tra Hotspot và Cài đặt nâng cao."
         }

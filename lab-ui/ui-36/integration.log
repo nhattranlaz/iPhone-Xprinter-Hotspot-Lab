@@ -1,0 +1,44 @@
+PASS no profile no resume
+PASS explicit scan owns
+PASS scan accepted
+PASS TCP probe no payload
+PASS cannot print while probe open
+PASS candidate not identity
+PASS print owner
+PASS trial acquired
+PASS single send
+PASS send waits close
+PASS no LAN while print
+PASS close callback
+PASS paper required
+PASS paper saves profile
+PASS ready and drained
+PASS fresh ready reprint
+PASS stale close ignored
+PASS reprint closure
+PASS reprint paper keeps profile
+PASS expired lease blocks reprint
+PASS startup profile not proof
+PASS empty inventory no probe
+PASS ambiguous route no probe
+PASS saved IP outside scope no probe
+PASS verified context permits cached probe
+PASS only saved IP probed
+PASS cached result still candidate
+PASS path change no automatic replay
+PASS manual scan still available
+PASS new trial
+PASS aborted closed trial releases
+PASS no reconnect after abort
+PASS startup probe cannot repeat in same owner
+PASS new process may probe saved IP once
+PASS outstanding close blocks new operation
+PASS stale result never confirms
+PASS quarantine blocks saved and manual
+PASS startup probe accepted before permission result
+PASS denied startup never retries
+PASS unresolved without pending work does not block
+PASS explicit scan can start after denied path change
+PASS cancel retains busy until real close
+PASS closed cancelled probe clears busy
+TOTAL 43/43
