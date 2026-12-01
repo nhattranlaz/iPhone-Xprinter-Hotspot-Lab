@@ -10,20 +10,16 @@ import UIKit
 @MainActor final class LabScreenModel: ObservableObject {
     let printer = PrinterTCPClient() // frozen original source, explicit test only
     private let discovery: AppleDiscovery?
-    private let experiment = PasswordExperimentSession(channel: TouchNativeChannel())
-    private var experimentTask: Task<Void,Never>?
+    // No native UDP adapter is instantiated in task 34. All three evidence gates
+    // remain deliberately unavailable until a separately approved device task.
+    private let hostOwner: HostRouteOwner? = nil
+    private var ownership=RuntimeOwnership34()
+    private var runtimeToken: UInt64?
+    private var runtimeTarget: HostRoute?
     private var foregrounded = false
     @Published private(set) var experimentBusy = false
+    @Published private(set) var operationsBlocked = false
     @Published private(set) var provisionResult: ProvisionResult33?
-    // Runtime cannot independently attest distribution signing or the Local Network
-    // grant. The approved packaging path must verify the exact IPA before release.
-    // UNKNOWN remains UNKNOWN; only this explicit lab mode permits an OS-gated attempt.
-    private let experimentSigning: PreflightEvidence = .unknown
-    private var experimentPermission: PreflightEvidence {
-        discovery?.driver.state == .permissionRequired ? .denied : .unknown
-    }
-    var experimentAvailable: Bool { ExperimentRelease.enabled && ExperimentRelease.packageSelected }
-    var experimentCanStart: Bool { experimentAvailable && foregrounded && !experimentBusy && trial == nil && discovery?.driver.firstJoinEligible == true && experimentPermission != .denied }
     @Published private(set) var machine = Machine(profile:nil)
     @Published private(set) var records: [Record] = []
     @Published private(set) var readyIP: String?
@@ -40,98 +36,120 @@ import UIKit
             discovery=AppleDiscovery(store:ProfileStore(url:folder.appendingPathComponent("printer-profile.json")))
         } catch { discovery=nil; message="Không mở được nơi lưu cấu hình. Không dò hoặc in thử."; storageError=true }
     }
+    private var discoveryDrained: Bool { discovery?.driver.provisioningIdle ?? true }
+    private var releaseAuthorized: Bool { false }
+    private func verifiedTarget() -> HostRoute? { nil }
+    private func verifiedMode() -> VerifiedProvisionMode33? { nil }
+
+    private func publishOwnership() {
+        experimentBusy=ownership.provisionBusy
+        if ownership.phase == .quarantined {
+            operationsBlocked=true
+            discovery?.driver.suspendNewOperations()
+        }
+    }
     func foreground(_ value: Bool) {
-        foregrounded = value
+        foregrounded=value
+        ownership.setForeground(value)
         if !value { cancelExperiment() }
+        hostOwner?.setForeground(value)
         discovery?.foreground(value); refresh()
     }
-    private func experimentGate() -> ExperimentGate {
-        // A start tap explicitly confirms owned Hotspot and consents to this one setup.
-        ExperimentGate(released: ExperimentRelease.enabled, foreground: foregrounded,
-                       consent: true, hostConfirmed: true, signed: experimentSigning, permission: experimentPermission,
-                       osControlledFirstJoin: true, approvedPackagePath: ExperimentRelease.packageSelected)
+    func submitProvision(ssid: String, password: String) {
+        ownership.finishDiscovery(drained:discoveryDrained)
+        guard !operationsBlocked else { return }
+        guard ownership.idle, discoveryDrained, trial == nil else {
+            if !ownership.provisionBusy { provisionResult = .rejected(.busy) }
+            return
+        }
+        let target=verifiedTarget(), mode=verifiedMode()
+        let decision=ProvisionDecision33.evaluate(ssid:ssid,password:password,active:foregrounded,busy:false,
+            releaseAuthorized:releaseAuthorized,targetVerified:target?.valid == true,
+            modeVerified:mode != nil,ownerAvailable:hostOwner != nil)
+        guard decision == .ready, let target, let mode, let hostOwner else {
+            provisionResult = .rejected(decision); return
+        }
+        // Only clear old Discovery consent after all provision evidence gates pass.
+        // This prevents its own path-change reconnect from racing the UDP owner.
+        discovery?.driver.cancel()
+        guard let token=ownership.beginProvision(drained:discoveryDrained) else {
+            provisionResult = .rejected(.busy); return
+        }
+        runtimeToken=token; runtimeTarget=target
+        let result=ProvisionEngine33.submit(ssid:ssid,password:password,active:foregrounded,busy:false,
+            releaseAuthorized:releaseAuthorized,verifiedTarget:target,mode:mode,owner:hostOwner)
+        provisionResult=result
+        if !result.accepted {
+            if case .host(let update)=result { completeProvision(update,owner:hostOwner,allowHandoff:false) }
+            else { ownership.endProvision(token,terminal:.stopped,closed:!hostOwner.active); runtimeToken=nil; runtimeTarget=nil }
+        }
+        publishOwnership()
     }
-    private func routeForExperiment(_ selection: Record?, gate: ExperimentGate) -> (TouchHost, Row)? {
-        // Before the first station joins, NWPath may not expose a usable TCP route.
-        // The native inventory still must identify one eligible local broadcast row.
-        guard case .available(let inventory) = nativeSnapshot() else { return nil }
-        return firstJoinHost(gate: gate, inventory: inventory, selection: selection)
-    }
-    func startExperiment(password: String, selection: Record?) {
-        guard experimentCanStart, let d = discovery else {
-            message = "Cấp Wi-Fi thử nghiệm đang khóa, mạng bị từ chối hoặc đang bận. Không gửi dữ liệu."; return
+    private func completeProvision(_ update: HostUpdate, owner: HostRouteOwner, allowHandoff: Bool) {
+        guard let token=runtimeToken else { return }
+        if owner.active && (update.status == .waiting || update.status == .sending) { return }
+        let terminal: RuntimeOwnership34.Terminal
+        switch update.status {
+        case .acknowledged: terminal = .acknowledged
+        case .failed(.close): terminal = .closeUncertain
+        default: terminal = .stopped
         }
-        let gate = experimentGate()
-        guard let (host, row) = routeForExperiment(selection, gate: gate),
-              (try? PasswordExperiment.prepare(password: password, host: host)) != nil else {
-            message = "Mật khẩu phải có 8–63 ký tự ASCII hoặc đường truyền chưa xác minh."; return
-        }
-        guard nativeFirstJoinPreflight(gate: gate, selected: row) == .boundOnly else {
-            message = "Chưa xác minh được UDP. Không gửi cấu hình."; return
-        }
-        d.driver.cancel() // remove prior Discovery consent/reconnect before UDP opens
-        guard let (currentHost, currentRow) = routeForExperiment(selection, gate: gate),
-              currentHost == host, currentRow == row,
-              experiment.start(password: password, host: host,
-                               gate: gate, discoveryIdle: d.driver.provisioningIdle, now: AppleDiscovery.now()) else {
-            experimentBusy = experiment.blocksDiscovery
-            message = "Không mở được phiên thử nghiệm. Không tự thử lại."; refresh(); return
-        }
-        experimentBusy = true
-        message = "Đang thử cấp Wi-Fi V2 theo quyền iOS. Chưa xác nhận máy in kết nối."
-        experimentTask = Task { @MainActor [weak self] in
-            while !Task.isCancelled {
-                guard let self else { return }
-                if !self.stepExperiment(selection: selection) { return }
-                try? await Task.sleep(nanoseconds: 15_000_000)
+        if !allowHandoff { ownership.interruptProvision() }
+        ownership.endProvision(token,terminal:terminal,closed:!owner.active && update.status != .failed(.close))
+        let target=runtimeTarget
+        runtimeToken=nil; runtimeTarget=nil
+        // ACK is not printer identity. Handoff is only one TCP discovery on the
+        // same independently reverified target and exact current Discovery record.
+        if case .handoff(token)=ownership.phase {
+            let selection: Record?
+            if let target, verifiedTarget()==target, let discovery {
+                let matches=Array(Set(discovery.records().filter {
+                    $0.index == Int(target.index) && parse($0.ip)==target.address &&
+                    parse($0.mask)==target.mask && $0.kind == .local && $0.bound
+                }))
+                selection=matches.count == 1 ? matches.first : nil
+            } else { selection=nil }
+            if ownership.takeHandoff(token,routeVerified:selection != nil,drained:discoveryDrained),
+               let selection, let discovery {
+                let ok=discovery.driver.search(authorized:true,selection:selection)
+                if !ok { ownership.finishDiscovery(drained:discoveryDrained) }
+                message=ok ? "Đã nhận phản hồi. Đang tìm máy in." : "Chưa thể tìm máy in. Hãy tìm lại."
+            } else {
+                message="Đã nhận phản hồi nhưng chưa xác minh được mạng để tìm máy in."
             }
         }
-        refresh()
+        publishOwnership()
     }
-    private func stepExperiment(selection: Record?) -> Bool {
-        guard let d = discovery else { cancelExperiment(); return false }
-        let gate = experimentGate()
-        let result = experiment.tick(now: AppleDiscovery.now(), host: routeForExperiment(selection, gate: gate)?.0,
-                                     gate: gate, discoveryIdle: d.driver.provisioningIdle, handoff: { host in
-            let records = d.records()
-            guard touchDiscovery(host, records: records, transportClosed: true, authorized: gate.allowed) != nil,
-                  let exact = records.first(where: { $0.index == Int(host.index) && parse($0.ip) == host.ip && parse($0.mask) == host.mask && $0.kind == .local && $0.bound }),
-                  d.driver.provisioningIdle else { return false }
-            return d.driver.search(authorized: true, selection: exact)
-        })
-        experimentBusy = experiment.blocksDiscovery
-        switch result {
-        case .waiting, .sent: return true
-        case .readyForDiscovery: message = "Đã đóng UDP. Đang dò IP; chưa xác nhận máy in."
-        case .stopped: message = "Đã dừng thử nghiệm. Cần dò lại."
-        case .transportFailed: message = "iOS hoặc đường truyền từ chối UDP, hoặc lỗi đóng socket. Kiểm tra quyền Mạng cục bộ; nếu chưa đóng được, thoát hẳn app. Không tự gửi lại."
-        }
-        experimentTask = nil; refresh(); return false
+    private func pollProvision() {
+        guard runtimeToken != nil, let hostOwner else { return }
+        let update=hostOwner.update
+        provisionResult = .host(update)
+        completeProvision(update,owner:hostOwner,allowHandoff:true)
     }
     func cancelExperiment() {
-        experimentTask?.cancel(); experimentTask = nil
-        if experiment.active {
-            let result = experiment.cancel()
-            message = result == .transportFailed ? "Không xác nhận được đóng UDP. Thoát hẳn app." : "Đã hủy cấp Wi-Fi thử nghiệm."
+        ownership.interruptProvision()
+        if runtimeToken != nil, let hostOwner {
+            let update=hostOwner.cancel()
+            provisionResult = .host(update)
+            completeProvision(update,owner:hostOwner,allowHandoff:false)
         }
-        experimentBusy = experiment.blocksDiscovery
+        publishOwnership()
     }
-    // UI-33 source candidate: no live owner, verified target/mode, or send approval.
-    // This action does not inspect Discovery to decide whether a network exists.
-    func submitProvision(ssid: String, password: String) {
-        let busy = experimentBusy || trial != nil || [.searching,.checkingPermission,.resolving].contains(machine.state)
-        provisionResult=ProvisionEngine33.submit(ssid:ssid,password:password,active:foregrounded,busy:busy,
-            releaseAuthorized:false,verifiedTarget:nil,mode:nil,owner:nil)
+    func resetProvisionResult() {
+        if !ownership.provisionBusy && !operationsBlocked { provisionResult=nil }
     }
-    func resetProvisionResult() { provisionResult=nil }
     func refresh() {
+        pollProvision()
+        ownership.finishDiscovery(drained:discoveryDrained)
+        publishOwnership()
         guard let discovery else { return }
         let d=discovery.driver
         records=discovery.records().sorted { ($0.index,$0.ip,$0.mask) < ($1.index,$1.ip,$1.mask) }
         machine=d.machine; readyIP=d.handoff().map(format); storageError=d.storageError
     }
     func search(selection: Record?, manualIP: String? = nil) {
-        guard !experimentBusy, trial==nil, let discovery else { return }
+        ownership.finishDiscovery(drained:discoveryDrained)
+        guard trial==nil, let discovery, ownership.beginDiscovery(drained:discoveryDrained) else { return }
         let r=resolve(discovery.records(),selection:selection)
         switch r {
         case .failure(let reason): message="Chưa xác minh được mạng: \(reason). Kiểm tra Hotspot và chọn đúng mạng."; discovery.driver.cancel()
@@ -141,11 +159,12 @@ import UIKit
         }
         refresh()
     }
-    func cancel() { guard !experimentBusy, trial==nil else { return }; discovery?.driver.cancel(); refresh() }
+    func cancel() { guard !experimentBusy, !operationsBlocked, trial==nil else { return }; discovery?.driver.cancel(); refresh() }
     func testPrint(_ ip: UInt32) {
-        guard !experimentBusy, trial==nil, let discovery else { return }
+        ownership.finishDiscovery(drained:discoveryDrained)
+        guard trial==nil, let discovery, ownership.beginPrint(drained:discoveryDrained) else { return }
         let epoch=discovery.driver.machine.epoch
-        guard discovery.driver.beginTrial(epoch:epoch,ip:ip) else { message="IP đã hết hạn hoặc đang dò. Hãy tìm lại."; refresh(); return }
+        guard discovery.driver.beginTrial(epoch:epoch,ip:ip) else { ownership.rejectPrintBeforeOpen(); message="IP đã hết hạn hoặc đang dò. Hãy tìm lại."; refresh(); return }
         trial=Trial(epoch:epoch,ip:ip); sent=false
         message="Đang gửi một lệnh in thử. Không tự gửi lại."
         printer.printTest(ip:format(ip)); refresh()
@@ -155,13 +174,19 @@ import UIKit
         // PRINT PASS means send completion, not paper output or a socket close callback.
         sent = status == "PRINT PASS"
         if sent { message="Đã gửi lệnh. Chỉ xác nhận nếu đúng máy in đã in giấy." }
-        else if status.hasPrefix("PRINT FAIL") || status.hasPrefix("TCP FAIL") { message="In thử lỗi; không gửi lại tự động. Thoát hẳn ứng dụng rồi mở lại để thử mới." }
+        else if status.hasPrefix("PRINT FAIL") || status.hasPrefix("TCP FAIL") {
+            ownership.finishPrint(closed:false); publishOwnership()
+            message="In thử lỗi; không gửi lại tự động. Thoát hẳn ứng dụng rồi mở lại để thử mới."
+        }
     }
     func confirmPaper() {
         guard let t=trial, sent, let discovery else { return }
         let ok=discovery.driver.finishTrial(epoch:t.epoch,ip:t.ip,sent:true,paper:true)
         trial=nil; sent=false
-        message=ok ? "Đã xác nhận giấy và lưu IP cho lần dò sau." : "Mạng, thời hạn hoặc lưu trữ đã thay đổi. Cần tìm và xác nhận lại."
+        // Frozen printer exposes no socket-close callback. Paper confirmation
+        // persists as before, but cannot release the transport owner safely.
+        ownership.finishPrint(closed:false); publishOwnership()
+        message=ok ? "Đã xác nhận giấy và lưu IP. Mở lại ứng dụng trước thao tác tiếp theo." : "Chưa xác nhận được máy in. Mở lại ứng dụng để tìm lại."
         refresh()
     }
 }
@@ -180,7 +205,7 @@ import UIKit
     private let timer=Timer.publish(every:0.4,on:.main,in:.common).autoconnect()
     private var scanning: Bool { model.experimentBusy || [.searching,.checkingPermission,.resolving].contains(model.machine.state) }
     private var eligible:[Record] { Array(Set(model.records.filter{$0.kind == .local && $0.bound})).sorted { ($0.index,$0.ip,$0.mask) < ($1.index,$1.ip,$1.mask) } }
-    private var busy: Bool { scanning || model.trial != nil }
+    private var busy: Bool { scanning || model.trial != nil || model.operationsBlocked }
     private var canSubmit: Bool {
         ProvisionFormPolicy.canSubmit(ssid:wifiSSID,password:experimentPassword,active:scenePhase == .active,busy:busy)
     }
@@ -323,6 +348,7 @@ import UIKit
         }.navigationTitle("Cài đặt nâng cao").navigationBarTitleDisplayMode(.inline)
     }
     private var friendlyStatus:String {
+        if model.operationsBlocked { return "Chưa xác nhận đóng kết nối. Thoát hẳn ứng dụng trước thao tác tiếp theo." }
         if model.message.hasPrefix("Chưa xác minh được mạng:") && model.machine.state != .ready {
             return "Chưa xác minh được mạng. Kiểm tra Hotspot và Cài đặt nâng cao."
         }

@@ -141,3 +141,7 @@ Every next task proposal includes task ID, baseline, scope/gates/limits and acti
 
 - [x] XPRINTER-UI-FUNCTION-CONTRACT-33: source contract and mock bridge 44/44 PASS; approved layout frozen; 171/171 inherited. Runtime live owner/verified Hotspot route/mode HOLD; no release. See xprinter-ui-function-contract-33.md.
 - [ ] XPRINTER-RUNTIME-OWNERSHIP-34 (next proposal; separate approval): close actual exclusive ownership/lifecycle and route/mode evidence gates; no live transmission or release without approval.
+
+
+- [x] XPRINTER-RUNTIME-OWNERSHIP-34: source candidate and 42/42 ownership tests, 14/14 static checks; 44/44, 13/13 and 171/171 inherited. Live sender locked, real device and printer close callback HOLD. See xprinter-runtime-ownership-34.md.
+- [ ] XPRINTER-PRINT-CLOSURE-AND-RUNTIME-35 (separate approval): verify actual close callback, continuous operation and integration; no print bytes/layout change, live traffic or build without approval.

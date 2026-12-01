@@ -1,0 +1,43 @@
+PASS initial idle
+PASS inactive UDP rejected
+PASS inactive search rejected
+PASS inactive print rejected
+PASS outstanding TCP close blocks UDP
+PASS outstanding TCP close blocks search
+PASS outstanding TCP close blocks print
+PASS UDP acquired
+PASS duplicate UDP blocked
+PASS LAN blocked during UDP
+PASS print blocked during UDP
+PASS stale completion ignored
+PASS ACK waits for handoff
+PASS stale handoff ignored
+PASS exact handoff acquired
+PASS handoff single use
+PASS UDP blocked during discovery
+PASS print blocked during discovery
+PASS discovery retained until drained
+PASS discovery released after drain
+PASS new generation
+PASS unknown route consumes handoff
+PASS busy drain consumes handoff
+PASS background retains UDP ownership
+PASS late ACK after background cannot hand off
+PASS inactive cancels pending handoff
+PASS timeout or cancellation no handoff
+PASS independent LAN search
+PASS explicit print acquired
+PASS LAN blocked during print
+PASS UDP blocked during print
+PASS rejected print releases
+PASS confirmed closure releases print
+PASS unknown print close quarantines
+PASS quarantine blocks UDP
+PASS quarantine blocks LAN
+PASS quarantine blocks print
+PASS foreground does not clear quarantine
+PASS UDP uncertain close quarantines
+PASS late success cannot clear quarantine
+PASS ACK without closure quarantines
+PASS close error quarantines even if claimed closed
+TOTAL 42/42

@@ -12,6 +12,10 @@ import Foundation
     private let stop: (Request) -> Void
     private var foregrounded = false, consent: Context?, selected: Record?
     private var reconnect = false, busy = false
+    private var ownershipBlocked = false
+    // A transport with uncertain closure may not be followed by a new probe.
+    // Preserve already-confirmed profile; prevent path-change reconnect too.
+    func suspendNewOperations() { ownershipBlocked=true; reconnect=false }
     private var trial: (epoch: UInt64, ip: UInt32)?
     private var manualTarget: UInt32?
     private var running: [Request] = [], stopping: [Request] = []
@@ -23,7 +27,7 @@ import Foundation
         self.machine=Machine(profile:store.load())
     }
     // Provisioning shares the same owner and may never run beside TCP probes/printing.
-    var provisioningIdle: Bool { foregrounded && !busy && trial == nil && running.isEmpty && stopping.isEmpty && !reconnect && machine.active.isEmpty }
+    var provisioningIdle: Bool { foregrounded && !ownershipBlocked && !busy && trial == nil && running.isEmpty && stopping.isEmpty && !reconnect && machine.active.isEmpty }
     // Explicit first-join lab option does not require a responding TCP peer.
     // A denied permission, active probe, incomplete ordinary search, candidate,
     // or outstanding close still blocks it. Route validation is independent.
@@ -43,7 +47,7 @@ import Foundation
     }
     // authorized is explicit user consent for this local context, NOT iOS permission.
     @discardableResult func search(authorized: Bool, selection: Record? = nil, manualIP: String? = nil) -> Bool {
-        guard authorized, foregrounded, !busy, running.isEmpty else { return false }
+        guard authorized, foregrounded, !ownershipBlocked, !busy, running.isEmpty else { return false }
         selected=selection
         guard let c=current() else { consent=nil; reconnect=false; machine.networkChanged(now:clock()); flush(); return false }
         if let manualIP {
@@ -53,14 +57,14 @@ import Foundation
         consent=c; reconnect=true; startIfPossible(); return true
     }
     private func startIfPossible() {
-        guard foregrounded,!busy,reconnect,running.isEmpty,clock() >= machine.retryAfter else { return }
+        guard foregrounded,!ownershipBlocked,!busy,reconnect,running.isEmpty,clock() >= machine.retryAfter else { return }
         guard let c=current(),c==consent else { consent=nil; reconnect=false; return }
         reconnect=false; sent=[]
         machine.start(c,now:clock(),authorized:false,permissionSweep:true,target:manualTarget); flush()
     }
     func pathChanged() {
         guard foregrounded else { return }
-        reconnect = consent != nil
+        reconnect = !ownershipBlocked && consent != nil
         machine.networkChanged(now:clock()); flush()
     }
     func permissionRevoked() { reconnect=false; consent=nil; machine.permissionRevoked(); flush() }
@@ -93,7 +97,7 @@ import Foundation
     // Explicit test print only after the search and all probe closures finish.
     // The frozen printer has no close callback; never auto-resume or retry it.
     func beginTrial(epoch: UInt64, ip: UInt32) -> Bool {
-        guard foregrounded,!busy,trial==nil,running.isEmpty,consent != nil,current()==consent,
+        guard foregrounded,!ownershipBlocked,!busy,trial==nil,running.isEmpty,consent != nil,current()==consent,
               machine.eligibleCandidate(epoch:epoch,ip:ip,now:clock()) else { return false }
         trial=(epoch,ip); busy=true; machine.printBusy=true; reconnect=false
         return true
@@ -120,7 +124,7 @@ import Foundation
             if running.contains(q) { if !stopping.contains(q) { stopping.append(q); stop(q) } }
             else { machine.closed(q) }
         }
-        guard foregrounded,!busy,consent != nil,current()==consent else { return }
+        guard foregrounded,!ownershipBlocked,!busy,consent != nil,current()==consent else { return }
         for q in machine.requests where q.epoch==machine.epoch && machine.active.contains(q.ip) && !sent.contains(q) {
             guard running.count < 16 else { break }
             sent.append(q); running.append(q); launch(q)
