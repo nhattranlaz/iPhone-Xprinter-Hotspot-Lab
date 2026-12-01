@@ -187,6 +187,7 @@ import UIKit
                             Text("#\(r.index) · \(r.ip) · \(r.mask) · \(r.kind.rawValue) · \(r.bound ? "có đường ràng buộc" : "chưa ràng buộc")").font(.caption)
                         }
                     }
+                    NativeRouteDiagnosticView()
                     Button("Cài đặt quyền Mạng cục bộ") { if let url=URL(string:UIApplication.openSettingsURLString) { openURL(url) } }
                 }
                 Section("2. Tìm máy in") {

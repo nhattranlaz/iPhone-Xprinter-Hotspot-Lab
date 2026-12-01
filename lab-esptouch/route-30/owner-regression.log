@@ -1,0 +1,39 @@
+PASS inventory error preserved
+PASS empty inventory distinct
+PASS single interface not AP proof
+PASS name not AP proof
+PASS multiple interfaces not guessed
+PASS exact target selected among others
+PASS no arbitrary subnet size restriction
+PASS changed address rejected
+PASS target absent no fallback
+PASS down interface rejected
+PASS nonbroadcast rejected
+PASS excluded interface rejected
+PASS duplicate identical rows accepted
+PASS no I/O on initialization
+PASS background start rejected
+PASS unknown target no socket
+PASS explicit start creates one pulse
+PASS duplicate start preserves live session
+PASS timer honors initial delay
+PASS timer sends one packet
+PASS timer does not oversend
+PASS background closes socket and pulse
+PASS stale callback cannot send
+PASS foreground does not auto restart
+PASS new start needs fresh target
+PASS old generation cannot drive new session
+PASS new generation drives current session
+PASS route drift stops immediately
+PASS ACK stops pulse and closes
+PASS terminal cancel idempotent
+PASS timeout terminates without confirmed join
+PASS inventory failure closes and exposes errno
+PASS open failure no pulse or retry
+PASS send failure stops pulse
+PASS owner teardown closes socket
+PASS teardown callback inert
+PASS close failure quarantines
+PASS quarantine refuses reopening
+TOTAL 38/38

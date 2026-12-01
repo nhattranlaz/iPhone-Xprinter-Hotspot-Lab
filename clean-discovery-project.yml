@@ -11,6 +11,8 @@ targets:
     platform: iOS
     sources:
       - clean-discovery-app/CleanDiscoveryApp.swift
+      - lab-esptouch/route-30/NativeRouteDiagnostic.swift
+      - lab-esptouch/route-30/NativeRouteDiagnosticView.swift
       - lab-esptouch/TouchProtocol.swift
       - lab-esptouch/AutoConnect.swift
       - lab-esptouch/TouchDriver.swift
