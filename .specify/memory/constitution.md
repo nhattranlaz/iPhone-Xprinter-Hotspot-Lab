@@ -58,3 +58,6 @@ Owner authorizes narrow source correction and isolated compiler/regression check
 
 ## TESTFLIGHT-20 release checkpoint — 2026-12-01
 Owner approves one new conditional manual build/upload from corrected candidate 578fb96251041fb4ed9f57822f4b8b05a513a103. Repin existing manual-only workflow to exact candidate, preserving all signing/IPA/multicast/provenance gates and first-attempt/public repository guards. No retry of old runs, no additional workflow/resource, no secret/print/ESP-Touch/WWT2/Codex changes or fees. Fresh ASC inventory/absence of pending delivery and existing membership required before dispatch; if connector lacks dispatch Owner uses existing one-confirmation UI. Do not assert signed IPA or Apple success without actual evidence.
+
+## TESTFLIGHT-20 result — 2026-12-01
+Approved single release attempt consumed: Archive and Export IPA passed on actual Xcode 26.6; inspection failed on root CFBundleIconName lookup. Preserve source/signing/profile/print/ESP-Touch. Do not bypass icon validation or rerun. Correct validator only after separate approval, use official nested primary icon structure and fail-closed fixtures; audit remaining IPA checks for format assumptions. Actual signed entitlement and digest verification and Apple upload not reached.

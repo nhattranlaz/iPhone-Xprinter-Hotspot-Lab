@@ -91,3 +91,6 @@ Five @SwiftUI.State property wrappers explicitly qualified in CleanDiscoveryApp.
 
 ## TESTFLIGHT-20 release preparation — 2026-12-01
 Existing manual workflow APPROVED_SHA repinned to corrected candidate 578fb96251041fb4ed9f57822f4b8b05a513a103. All other workflow bytes unchanged. Public standard macos-26 runner free per current official GitHub docs. Previous two failed runs did not reach upload; candidate build 5 remains conditional on fresh ASC inventory and no pending delivery. Owner approved one new run; connector lacks dispatch and live ASC inventory. No build/IPA/upload yet. See esptouch-testflight-20.md.
+
+## TESTFLIGHT-20 actual result
+Run 46565328384/job 142362721628: release preflight 19 tests OK; profile/signing preflight success, Xcode 26.6 Archive and Export IPA success. Export inspection failed because PlistBuddy root :CFBundleIconName absent. Apple documents nested CFBundleIcons/CFBundlePrimaryIcon/CFBundleIconName; actool selected AppIcon and emplaced AppIcon60x60@2x.png. Actual exported plist not retained, nested value/compiled renditions not independently verified. Upload skipped. See esptouch-testflight-20.md. No application edits or retry.
