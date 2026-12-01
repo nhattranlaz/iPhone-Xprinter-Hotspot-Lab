@@ -178,3 +178,7 @@ Task 35 final review: retain original NWConnection.cancel() rather than forceCan
 
 - [x] XPRINTER-BUILD7-READINESS-40: offline readiness audit, 90/90 rerun (50 core + 40 existing release checks); 468 core historical preserved, 418 not rerun. Target and release gap audit complete; no code/workflow change. See xprinter-build7-readiness-40.md.
 - [ ] XPRINTER-BUILD7-DIAGNOSTIC-RELEASE-41 (proposal only): fresh ASC/signing/no-cost evidence, pin exact source and corrected test include, all regression/Apple SDK/IPA gates before one separately authorized upload. Sender locked; stop on unmet gate, no retry.
+
+
+- [x] XPRINTER-BUILD7-DIAGNOSTIC-RELEASE-41: workflow prepared, 90/90 local reruns, 468 historical preserved; exact pinned source and mandatory full Linux gate plus macOS SDK/signing/IPA checks. No dispatch.
+- [ ] Task 41 release HOLD: fresh Owner ASC inventory, 7 unused, no pending delivery, no added fee; single permitted workflow number 6 attempt 1 only. Verify runner results, IPA digest and Apple receipt before acceptance; no retry. See xprinter-build7-diagnostic-release-41.md.

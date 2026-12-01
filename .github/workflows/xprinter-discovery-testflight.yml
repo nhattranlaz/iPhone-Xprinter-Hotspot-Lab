@@ -1,30 +1,64 @@
-# ROUTE-EVIDENCE-RELEASE-31: diagnostic-only candidate, one conditional manual run.
-# Exact source pinned to task 30. Build 6 requires Owner verification of ASC iOS 2.0 builds and uploads, no extra cost.
-# Old ESP-Touch sender compile locks remain OFF for this diagnostic release.
+# BUILD7-DIAGNOSTIC-RELEASE-41: one conditional diagnostic-only run.
+# No live ESP-Touch sender. Fresh Owner ASC inventory required; no retry.
 name: Xprinter Discovery TestFlight Release
 on:
   workflow_dispatch:
     inputs:
       confirm_release:
-        description: "Xác nhận iOS 2.0 cao nhất build 5, build 6 chưa dùng, không upload đang chờ, không thêm phí; chạy đúng một lần"
+        description: "ASC 2.0: build 7 chưa dùng, không delivery chờ; xác nhận không phí và chạy một lần"
         required: true
         type: boolean
         default: false
+      seen_builds:
+        description: "Danh sách build iOS 2.0 đầy đủ vừa kiểm tra trên ASC, dạng JSON chuỗi số"
+        required: true
+        type: string
 permissions:
   contents: read
 concurrency:
   group: xprinter-discovery-package
   cancel-in-progress: false
+env:
+  IOS_BUNDLE_ID: com.nhattranlaz.xprinterhotspotlab
+  APPROVED_SHA: '3b5116fd68cc148bf4aa6d9a5cbdcd1ecdcfaded'
+  BUILD_NUMBER: '7'
+  SEEN_BUILDS: ${{ inputs.seen_builds }}
 jobs:
+  linux_regression:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/clean-connection' && github.event.repository.private == false && github.run_number == '6' && github.run_attempt == '1' && inputs.confirm_release == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.APPROVED_SHA }}
+          persist-credentials: false
+      - name: Validate fresh Owner-attested inventory and source
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
+          test "$GITHUB_REF_NAME" = clean-connection
+          test "$GITHUB_RUN_NUMBER" = 6
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          PYTHONPATH=release-preflight python3 - <<'PY'
+          import json, os
+          from verify_release import candidate_check
+          seen=json.loads(os.environ["SEEN_BUILDS"])
+          candidate_check(os.environ["BUILD_NUMBER"],seen)
+          if not {"4","5","6"}.issubset(seen):
+              raise SystemExit("BLOCKED: historical build inventory incomplete")
+          print("PASS supplied ASC inventory; Owner attestation, not live API verification")
+          PY
+      - name: Re-run all 468 core assertions on Linux
+        run: |
+          set -euo pipefail
+          bash release-preflight/build7-release-41/regression-linux.sh | tee "$RUNNER_TEMP/core468.log"
+          grep -Fx 'TOTAL CORE 468/468' "$RUNNER_TEMP/core468.log"
   package:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/clean-connection' && github.event.repository.private == false && github.run_attempt == 1 && inputs.confirm_release == true
+    needs: linux_regression
+    if: success() && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/clean-connection' && github.event.repository.private == false && github.run_number == '6' && github.run_attempt == '1' && inputs.confirm_release == true
     runs-on: macos-26
     timeout-minutes: 30
-    env:
-      IOS_BUNDLE_ID: com.nhattranlaz.xprinterhotspotlab
-      APPROVED_SHA: 'e00921c8cbadc94c48f774b68a00ad279d08f9a2'
-      BUILD_NUMBER: '6'
-      SEEN_BUILDS: '["4","5"]'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,7 +73,7 @@ jobs:
           PYTHONPATH=release-preflight python3 -c 'import json, os; from verify_release import candidate_check; candidate_check(os.environ["BUILD_NUMBER"],json.load(open(os.environ["RUNNER_TEMP"]+"/seen-builds.json")))'
           (cd release-preflight && python3 -m unittest -v test_verify_release.py test_experiment_metadata.py test_verify_icon.py)
           echo "BUILD_NUMBER=$BUILD_NUMBER" >> "$GITHUB_ENV"
-          # Historical builds 4 and 5; not live ASC inventory. Owner confirms highest 5, 6 unused and no pending delivery.
+          # The supplied inventory is Owner-attested, not live ASC API evidence.
       - name: Re-run 171 standalone wire, transport, lifecycle and diagnostic assertions
         run: |
           set -euo pipefail
@@ -50,13 +84,13 @@ jobs:
           swiftc -swift-version 5 "$W/WireCandidate.swift" "$W/WireCandidateTests.swift" -o "$RUNNER_TEMP/wire27"
           "$RUNNER_TEMP/wire27" "$W/vectors26.json" "$W/extended-vectors.json" | tee "$RUNNER_TEMP/wire27.log"
           grep -Fx 'TOTAL 70/70' "$RUNNER_TEMP/wire27.log"
-          swiftc -swift-version 5 "$W/WireCandidate.swift" "$H/HostSession.swift" "$H/DarwinHostUDP.swift" "$H/HostSessionTests.swift" -o "$RUNNER_TEMP/host28"
+          swiftc -swift-version 5 -I lab-esptouch/netmask-39 "$W/WireCandidate.swift" "$H/HostSession.swift" "$H/DarwinHostUDP.swift" "$H/HostSessionTests.swift" -o "$RUNNER_TEMP/host28"
           "$RUNNER_TEMP/host28" | tee "$RUNNER_TEMP/host28.log"
           grep -Fx 'TOTAL 42/42' "$RUNNER_TEMP/host28.log"
-          swiftc -swift-version 5 "$W/WireCandidate.swift" "$H/HostSession.swift" "$H/DarwinHostUDP.swift" "$R/HostRouteOwner.swift" "$R/DarwinHostInventory.swift" "$R/HostRouteOwnerTests.swift" -o "$RUNNER_TEMP/route29"
+          swiftc -swift-version 5 -I lab-esptouch/netmask-39 "$W/WireCandidate.swift" "$H/HostSession.swift" "$H/DarwinHostUDP.swift" "$R/HostRouteOwner.swift" "$R/DarwinHostInventory.swift" "$R/HostRouteOwnerTests.swift" -o "$RUNNER_TEMP/route29"
           "$RUNNER_TEMP/route29" | tee "$RUNNER_TEMP/route29.log"
           grep -Fx 'TOTAL 38/38' "$RUNNER_TEMP/route29.log"
-          swiftc -swift-version 5 "$D/NativeRouteDiagnostic.swift" "$D/NativeRouteDiagnosticTests.swift" -o "$RUNNER_TEMP/route30"
+          swiftc -swift-version 5 -I lab-esptouch/netmask-39 "$D/NativeRouteDiagnostic.swift" "$D/NativeRouteDiagnosticTests.swift" -o "$RUNNER_TEMP/route30"
           "$RUNNER_TEMP/route30" | tee "$RUNNER_TEMP/route30.log"
           grep -Fx 'TOTAL 21/21' "$RUNNER_TEMP/route30.log"
           echo '171/171 standalone regression PASS (macOS host; not physical iOS evidence)'
@@ -75,8 +109,15 @@ jobs:
           done
       - name: Verify Xcode 26
         run: |
-          xcodebuild -version
+          set -euo pipefail
+          xcodebuild -version | tee "$RUNNER_TEMP/xcode-version.log"
+          grep -E '^Xcode 26(\.|$)' "$RUNNER_TEMP/xcode-version.log"
           xcrun --sdk iphoneos --show-sdk-version
+      - name: Typecheck Darwin candidates against iPhoneOS SDK without enabling sender
+        run: |
+          set -euo pipefail
+          SDK=$(xcrun --sdk iphoneos --show-sdk-path)
+          xcrun --sdk iphoneos swiftc -swift-version 5 -parse-as-library -typecheck -target arm64-apple-ios16.0 -sdk "$SDK" -I lab-esptouch/netmask-39 lab-esptouch/wire-27/WireCandidate.swift lab-esptouch/host-28/HostSession.swift lab-esptouch/host-28/DarwinHostUDP.swift lab-esptouch/host-29/HostRouteOwner.swift lab-esptouch/host-29/DarwinHostInventory.swift lab-esptouch/route-30/NativeRouteDiagnostic.swift
       - name: Install XcodeGen
         run: brew install xcodegen
       - name: Generate clean app icons

@@ -1,0 +1,33 @@
+{
+  "task": "XPRINTER-BUILD7-DIAGNOSTIC-RELEASE-41",
+  "baseline": "80639eb27be0d909777460dd072be813904484ed",
+  "sourcePin": "3b5116fd68cc148bf4aa6d9a5cbdcd1ecdcfaded",
+  "workflowBlob": "5903f50f5a875559457276eed0f3e2e9c8041692",
+  "regressionScriptBlob": "0c14651007e469f9856a7419871952c0fcb4646d",
+  "scriptSyntax": "bash -n PASS",
+  "referencePaths": 47,
+  "coreLocalRerun": 50,
+  "coreHistorical": 468,
+  "coreNotLocallyRerun": 418,
+  "preflightLocalRerun": 40,
+  "preflightLogBlob": "ac357e6c5fb88a9644d11ba90d51d04cbdad57af",
+  "newCoreAssertions": 0,
+  "priorRun": {
+    "workflowId": 435836851,
+    "id": 46606709825,
+    "number": 5,
+    "attempt": 1
+  },
+  "allowedRun": {
+    "number": 6,
+    "attempt": 1,
+    "build": 7
+  },
+  "actualASCInventory": "UNKNOWN",
+  "currentSigning": "UNKNOWN",
+  "currentIPA": "NOT_CREATED",
+  "newRun": "NOT_DISPATCHED",
+  "releaseStatus": "HOLD",
+  "runnerPolicy": "public standard runner usage free per GitHub docs; account-wide charges unknown",
+  "nativeSender": "LOCKED"
+}
