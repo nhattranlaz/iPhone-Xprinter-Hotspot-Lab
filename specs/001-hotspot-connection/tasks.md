@@ -156,3 +156,7 @@ Task 35 final review: retain original NWConnection.cancel() rather than forceCan
 
 - [x] XPRINTER-OFFLINE-INTEGRATION-CLOSURE-36: 343/343 actual regression rerun and 43/43 new core integration; approved UI frozen, startup saved-IP candidate and fresh reprint, no live sender. See xprinter-offline-integration-closure-36.md.
 - [ ] Native app model / Apple SDK / device route and actual hardware acceptance HOLD; separate approval required.
+
+
+- [x] XPRINTER-APP-RUNTIME-CLOSURE-37: 38/38 unchanged model + 15/15 temporary mock host integration, 53/53 PASS. Preserve 386 prior evidence. Production source and target unchanged, Apple SDK/device HOLD. See xprinter-app-runtime-closure-37.md.
+- [ ] Existing Build 6 read-only route/mode evidence; separate Owner approval before release/live send.

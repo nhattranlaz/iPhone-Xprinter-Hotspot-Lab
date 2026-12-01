@@ -1,0 +1,16 @@
+PASS mock release gate blocks
+PASS missing target blocks
+PASS missing mode blocks
+PASS mock start without prior scan
+PASS UDP owns session
+PASS closed ACK hands off exactly once
+PASS no duplicate handoff
+PASS handoff candidate not identity
+PASS no Discovery context does not block mock sender
+PASS missing LAN context blocks handoff
+PASS route drift closes without handoff
+PASS target evidence loss blocks handoff
+PASS background cancels without retry
+PASS uncertain UDP closure quarantines
+PASS UDP quarantine prevents all retries
+TOTAL 15/15

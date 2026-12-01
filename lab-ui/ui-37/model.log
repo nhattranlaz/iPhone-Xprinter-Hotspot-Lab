@@ -1,0 +1,39 @@
+PASS initial no I/O
+PASS no saved profile no startup probe
+PASS production provision locked
+PASS editing clears rejection
+PASS invalid SSID rejected
+PASS LAN search publishes busy
+PASS no duplicate probe or premature print
+PASS busy provision rejected
+PASS candidate not confirmed
+PASS explicit print starts
+PASS send alone no save or second probe
+PASS closed send permits paper only
+PASS paper saves and releases
+PASS ready reprint explicit
+PASS reprint keeps lease
+PASS expired lease no reprint
+PASS reject paper releases
+PASS rejected before open releases
+PASS closed failure releases
+PASS background owns until close
+PASS abandoned closure releases
+PASS inactive after close abandons paper
+PASS uncertain close quarantines
+PASS quarantine survives foreground
+PASS startup waits for verified local context
+PASS ambiguous no startup probe
+PASS startup one saved probe
+PASS saved IP remains candidate once
+PASS route event no cached retry
+PASS manual search available after drift
+PASS cancel waits for close
+PASS cancel close releases busy
+PASS startup deadline exact
+PASS background cancels startup window
+PASS manual provision cancels startup
+PASS manual search consumes startup
+PASS denial no retry
+PASS no local context is not busy
+TOTAL 38/38
