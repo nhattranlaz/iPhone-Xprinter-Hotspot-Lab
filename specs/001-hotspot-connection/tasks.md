@@ -132,3 +132,8 @@ Every next task proposal includes task ID, baseline, scope/gates/limits and acti
 - [ ] XPRINTER-HOTSPOT-ROUTE-EVIDENCE-RELEASE-31 (NEXT PROPOSAL; separate Owner approval): audit exact diagnostic candidate and release pipeline, prepare one TestFlight build of existing app, candidate build number 6 only if verified unused; verify no-fee limits and signing, retain IPA checks. Owner manually trigger once if connector cannot dispatch. Read-only Hotspot diagnostics on device, no provisioning traffic, no automatic retry, no printer changes, no WWT2/Codex/new resources or fees. If preflight/authorization incomplete HOLD. No release under task 30.
 
 - [ ] XPRINTER-HOTSPOT-ROUTE-EVIDENCE-RELEASE-31: workflow prepared and source/evidence verified; one-run approval conditional and unconsumed. Owner must verify ASC iOS 2.0 highest build 5, 6 unused, no pending uploads, existing membership/no added fees. Manual dispatch only once after gates; no retry. Read actual runner logs, IPA SHA-256 and Apple delivery before marking release complete. Device comparison after release. See xprinter-hotspot-route-evidence-release-31.md.
+
+
+- [x] XPRINTER-UI-RESTORE-32: source candidate; 12/12 isolated form tests, 20/20 static checks, 171/171 inherited. Build 6 Owner-reported release success, UI FAIL; no further release. See xprinter-ui-restore-32.md.
+- [ ] UI runtime acceptance (Apple SDK, device layout/keyboard/interactions) HOLD.
+- [ ] XPRINTER-UI-FUNCTION-CONTRACT-33 (next proposal, separate approval): independent actual full SSID/password action, verified route, preserve layout and engine safeguards; no real credentials or release without approval.

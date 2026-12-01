@@ -136,3 +136,7 @@ Existing screen includes collapsed manual-read native diagnostics next to old in
 
 ## ROUTE-EVIDENCE-RELEASE-31
 Manual workflow pins exact task-30 source and build 6, historical builds 4 and 5. Diagnostic-only release mode owner-route-diagnostic; previous credential-sender compile flags removed, no new transmission. Signed IPA provenance checks preserved, plus four standalone regression suites gated on 171/171; 40 release-preflight test methods retained. Static checks passed, actual build/signing/upload and ASC availability HOLD. See xprinter-hotspot-route-evidence-release-31.md.
+
+
+## UI-RESTORE-32 — 2026-12-01
+Owner reports Build 6 release success / UI FAIL. Approved two independent actions restored in source; editable SSID/password, reveal, advanced diagnostics, independent LAN search and explicit print confirmation. UI-only provisioning HOLD, no legacy sender call. 12/12 isolated Swift policy and 20/20 static checks; 171/171 inherited. Apple SDK/device UI and keyboard acceptance HOLD. No release/traffic/Actions. See xprinter-ui-restore-32.md.

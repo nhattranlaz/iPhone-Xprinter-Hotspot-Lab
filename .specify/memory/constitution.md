@@ -100,3 +100,7 @@ Owner approves adding only on-demand read-only interface diagnostics in existing
 
 ## ROUTE-EVIDENCE-RELEASE-31 — 2026-12-01
 Owner approves one conditional diagnostic-only TestFlight release, source e00921c8cbadc94c48f774b68a00ad279d08f9a2, candidate iOS 2.0 build 6. Standard public macos-26 runner free; account/Apple membership and current ASC uploads not independently observable. Historical build 5 signing/upload confirmed, not evidence of new IPA. Existing workflow updated; disable legacy ESP-Touch sender Swift/C compile flags in diagnostic package, preserve exact source and mode metadata, signing/Multicast/icon/SHA-256 checks; re-run 171 standalone tests on runner. No app/print/secret/workflow auto-trigger change beyond approved release workflow. Dispatch HOLD until Owner verifies build 6 unused and no pending delivery/no added fee; connector cannot initiate new dispatch. No retry. See xprinter-hotspot-route-evidence-release-31.md.
+
+
+## UI-RESTORE-32 — 2026-12-01
+Owner reports Build 6 release success / UI FAIL. Approved two independent actions restored in source; editable SSID/password, reveal, advanced diagnostics, independent LAN search and explicit print confirmation. UI-only provisioning HOLD, no legacy sender call. 12/12 isolated Swift policy and 20/20 static checks; 171/171 inherited. Apple SDK/device UI and keyboard acceptance HOLD. No release/traffic/Actions. See xprinter-ui-restore-32.md.

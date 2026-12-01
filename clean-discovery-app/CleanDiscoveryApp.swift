@@ -157,96 +157,123 @@ import UIKit
     }
 }
 
+// UI-32: form validation only, not transport readiness.
+enum ProvisionFormPolicy {
+    static func canSubmit(ssid: String, password: String, active: Bool, busy: Bool) -> Bool {
+        active && !busy && (1...32).contains(ssid.utf8.count) && (8...63).contains(password.utf8.count)
+    }
+}
+
 @MainActor struct DiscoveryScreen: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.openURL) private var openURL
     @StateObject private var model=LabScreenModel()
     @SwiftUI.State private var selected: Record?
     @SwiftUI.State private var manualIP=""
+    @SwiftUI.State private var wifiSSID=""
+    @SwiftUI.State private var showPassword=false
+    @SwiftUI.State private var provisionRejected=false
     @SwiftUI.State private var experimentPassword=""
     @SwiftUI.State private var pendingPrint: UInt32?
     @SwiftUI.State private var paperDialog=false
     private let timer=Timer.publish(every:0.4,on:.main,in:.common).autoconnect()
     private var scanning: Bool { model.experimentBusy || [.searching,.checkingPermission,.resolving].contains(model.machine.state) }
     private var eligible:[Record] { Array(Set(model.records.filter{$0.kind == .local && $0.bound})).sorted { ($0.index,$0.ip,$0.mask) < ($1.index,$1.ip,$1.mask) } }
+    private var busy: Bool { scanning || model.trial != nil }
+    private var canSubmit: Bool {
+        ProvisionFormPolicy.canSubmit(ssid:wifiSSID,password:experimentPassword,active:scenePhase == .active,busy:busy)
+    }
     var body: some View {
         NavigationStack {
             Form {
-                Section("1. Mạng máy in") {
-                    Text("Bật Điểm truy cập cá nhân và Tối đa hóa khả năng tương thích. App tìm máy in đã tham gia mạng trước; không cần nhập tên Wi-Fi, BSSID hoặc mật khẩu để dò.")
-                    Picker("Mạng cần dò",selection:$selected) {
-                        Text("Tự chọn nếu duy nhất").tag(nil as Record?)
-                        ForEach(eligible, id: \.self) { (record: Record) in
-                            let optionTitle = "\(record.ip) · \(record.mask)"
-                            Text(optionTitle).tag(Optional<Record>.some(record))
-                        }
-                    }.disabled(scanning || model.trial != nil)
-                    if eligible.isEmpty { Text("Chưa có interface cục bộ được xác minh.").foregroundStyle(.secondary) }
-                    DisclosureGroup("Chẩn đoán interface") {
-                        ForEach(Array(Set(model.records)),id:\.self) { r in
-                            Text("#\(r.index) · \(r.ip) · \(r.mask) · \(r.kind.rawValue) · \(r.bound ? "có đường ràng buộc" : "chưa ràng buộc")").font(.caption)
-                        }
-                    }
-                    NativeRouteDiagnosticView()
-                    Button("Cài đặt quyền Mạng cục bộ") { if let url=URL(string:UIApplication.openSettingsURLString) { openURL(url) } }
+                Section {
+                    VStack(spacing:8) {
+                        Image(systemName:"printer").font(.system(size:40)).foregroundStyle(.secondary)
+                        Label(model.readyIP == nil ? "Chưa kết nối máy in" : "Đã xác nhận máy in",systemImage:model.readyIP == nil ? "circle" : "checkmark.circle.fill")
+                        if let ready=model.readyIP { Text(ready).font(.caption).foregroundStyle(.secondary) }
+                    }.frame(maxWidth:.infinity).padding(.vertical,8)
                 }
-                Section("2. Tìm máy in") {
-                    Button("Kết nối máy in — tìm trước") { model.search(selection:selected) }.disabled(scanning || model.trial != nil || scenePhase != .active)
-                    Button("Hủy tìm kiếm",role:.cancel) { model.cancel() }.disabled(!scanning || model.experimentBusy || model.trial != nil)
-                    TextField("IP máy in (thủ công)",text:$manualIP).keyboardType(.numbersAndPunctuation).autocorrectionDisabled().disabled(scanning || model.trial != nil)
-                    Button("Kiểm tra IP này") { model.search(selection:selected,manualIP:manualIP) }.disabled(scanning || model.trial != nil || manualIP.isEmpty || scenePhase != .active)
-                    Text(statusText).font(.subheadline)
-                    if model.machine.state == .noCandidate && connectionDecision == .versionUnknown {
-                        Text("Chưa tìm thấy máy in. Có thể dùng chế độ cấp Wi-Fi thử nghiệm V2 sau khi được mở khóa phát hành.").font(.footnote).foregroundStyle(.secondary)
-                    }
-                    if model.machine.total>0 { ProgressView(value:Double(model.machine.examined),total:Double(model.machine.total)); Text("\(model.machine.examined)/\(model.machine.total) IP") }
-                    if let host=model.machine.profile?.host { Text("IP đã lưu (chỉ gợi ý): \(format(host))") }
-                }
-                Section("3. Cấp Wi-Fi thử nghiệm") {
-                    Text("ESP-Touch V2 thử nghiệm · Chỉ nhập mật khẩu. Bật Hotspot của chính iPhone, đưa máy in của bạn vào chế độ chờ. Nếu iOS hỏi quyền Mạng cục bộ, cho phép rồi nhấn lại. Có thể thử kết nối lần đầu ngay cả khi chưa có thiết bị nào trong mạng.")
-                    SecureField("Mật khẩu Hotspot", text: $experimentPassword)
+                Section("1. Cấp Wi-Fi cho máy in") {
+                    Text("Tên Wi-Fi (SSID)").font(.subheadline)
+                    TextField("Nhập tên Wi-Fi",text:$wifiSSID)
                         .textInputAutocapitalization(.never).autocorrectionDisabled()
-                        .disabled(!model.experimentCanStart || scenePhase != .active)
-                    Button("Thử cấp Wi-Fi cho máy in của tôi") {
-                        let password = experimentPassword
-                        experimentPassword = ""
-                        model.startExperiment(password: password, selection: selected)
-                    }.disabled(!model.experimentCanStart || experimentPassword.isEmpty || scenePhase != .active)
-                    Button("Hủy cấp Wi-Fi", role: .cancel) {
-                        experimentPassword = ""; model.cancelExperiment()
-                    }.disabled(!model.experimentBusy)
-                    if !model.experimentAvailable {
-                        Text("Đang khóa truyền thật. Không nhập mật khẩu cho đến khi bản thử nghiệm được phê duyệt.").font(.footnote).foregroundStyle(.secondary)
+                        .accessibilityIdentifier("wifiSSID")
+                    Text("Mật khẩu Wi-Fi").font(.subheadline)
+                    HStack {
+                        Group {
+                            if showPassword { TextField("Nhập mật khẩu",text:$experimentPassword) }
+                            else { SecureField("Nhập mật khẩu",text:$experimentPassword) }
+                        }.textInputAutocapitalization(.never).autocorrectionDisabled()
+                        .keyboardType(.default).accessibilityIdentifier("wifiPassword")
+                        Button { showPassword.toggle() } label: {
+                            Image(systemName:showPassword ? "eye.slash" : "eye")
+                        }.buttonStyle(.borderless)
+                        .accessibilityLabel(showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu")
+                    }
+                    Button("Cấp Wi-Fi và kết nối") {
+                        // UI-only HOLD: never invoke the legacy password-only sender.
+                        provisionRejected=true
+                        showPassword=false
+                    }.disabled(!canSubmit).accessibilityIdentifier("provisionAction")
+                    Text(provisionRejected ? "Chưa thể cấp Wi-Fi. Chức năng kết nối đang chờ hoàn thiện; chưa gửi dữ liệu." : "Chức năng cấp Wi-Fi chưa được mở.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                    if !experimentPassword.isEmpty {
+                        Button("Xóa mật khẩu",role:.cancel) { clearPassword() }
+                    }
+                    if model.experimentBusy {
+                        Button("Hủy cấp Wi-Fi",role:.cancel) { clearPassword(); model.cancelExperiment() }
                     }
                 }
-                Section("4. Xác nhận máy in") {
-                    if model.machine.candidates.isEmpty { Text("Chưa có IP ứng viên.").foregroundStyle(.secondary) }
-                    ForEach(model.machine.candidates,id:\.self) { ip in
-                        Button("In thử tại \(format(ip))") { pendingPrint=ip }.disabled(model.experimentBusy || model.machine.state != .candidates || model.trial != nil || scenePhase != .active)
+                Section("2. Tìm máy in trong mạng") {
+                    Text("Dành cho máy in đã kết nối Wi-Fi.").font(.footnote).foregroundStyle(.secondary)
+                    Button("Tìm máy in") { model.search(selection:selected) }
+                        .disabled(busy || scenePhase != .active).accessibilityIdentifier("searchAction")
+                    if scanning && !model.experimentBusy && model.trial == nil {
+                        Button("Hủy tìm kiếm",role:.cancel) { model.cancel() }
+                    }
+                    if model.machine.state == .searching && model.machine.total>0 {
+                        ProgressView(value:Double(model.machine.examined),total:Double(model.machine.total))
+                    }
+                }
+                Section {
+                    Text(friendlyStatus).font(.subheadline)
+                    if model.storageError { Text("Không lưu được cấu hình.").foregroundStyle(.red).font(.footnote) }
+                    if model.machine.state == .candidates {
+                        ForEach(model.machine.candidates,id:\.self) { ip in
+                            Button(model.machine.candidates.count == 1 ? "In thử" : "In thử tại \(format(ip))") { pendingPrint=ip }
+                                .disabled(busy || scenePhase != .active)
+                        }
+                    } else if model.trial == nil {
+                        Button("In thử") {}.disabled(true)
                     }
                     if let t=model.trial {
                         Text("IP đang in thử: \(format(t.ip))")
-                        Text(model.sent ? "Đã gửi lệnh in thử" : "Chờ kết quả gửi; chưa xác nhận in thành công.")
+                        Text(model.message).font(.footnote)
                         Button("Đã thấy giấy in đúng máy") { paperDialog=true }.disabled(!model.sent || scenePhase != .active)
-                        if !model.sent { Text("Nếu bị treo hoặc lỗi, thoát hẳn app trước khi thử lại. App không tự gửi lại.").font(.caption) }
                     }
-                    if let ready=model.readyIP { Label("Đã xác nhận: \(ready)",systemImage:"checkmark.circle") }
-                    if model.storageError { Text("Lỗi lưu cấu hình. Không cấp IP sẵn sàng.").foregroundStyle(.red) }
-                    Text(model.message).font(.footnote)
                 }
-            }.navigationTitle("Xprinter Hotspot Lab")
+                Section {
+                    NavigationLink {
+                        advancedSettings
+                    } label: {
+                        Label("Cài đặt nâng cao",systemImage:"gearshape")
+                    }
+                }
+            }.navigationTitle("Xprinter Hotspot Lab").navigationBarTitleDisplayMode(.inline)
         }
         .onAppear { if scenePhase == .active { model.foreground(true) }; model.refresh() }
+        .onChange(of:wifiSSID) { _ in provisionRejected=false }
+        .onChange(of:experimentPassword) { _ in provisionRejected=false }
         .onChange(of:scenePhase) { phase in
             if phase == .active { model.foreground(true) }
             else {
-                experimentPassword = ""; model.cancelExperiment()
+                clearPassword(); model.cancelExperiment()
                 if phase == .background { model.foreground(false); pendingPrint=nil; paperDialog=false }
             }
             // Discovery may keep waiting during a permission prompt; ESP-Touch is
             // intentionally cancelled on inactive, and requires a fresh explicit tap.
         }
-        .onDisappear { experimentPassword = ""; model.cancelExperiment() }
+        .onDisappear { clearPassword(); model.cancelExperiment() }
         .onReceive(timer) { _ in if scenePhase == .active { model.refresh(); if let selected,!eligible.contains(selected) { self.selected=nil } } }
         .onReceive(model.printer.$status) { model.printStatus($0) }
         .alert("Gửi một lệnh in thử?",isPresented:Binding(get:{pendingPrint != nil},set:{if !$0 { pendingPrint=nil }})) {
@@ -258,18 +285,61 @@ import UIKit
             Button("Chưa in",role:.cancel) {}
         } message: { Text("Xác nhận nếu đúng máy in đã thực sự in tờ giấy thử.") }
     }
-    private var connectionDecision: AutoConnectDecision {
-        // Actual hosted identity and firmware version are not yet verified on this device.
-        // The strict mode remains unchanged; the explicit experiment has independent gates.
-        let scan:AutoConnectScan
-        switch model.machine.state {
-        case .idle,.cancelled: scan = .notStarted
-        case .searching,.checkingPermission,.resolving: scan = .running
-        case .candidates,.ready: scan = .candidate
-        case .noCandidate: scan = .none
-        default: scan = .uncertain
+    private func clearPassword() {
+        experimentPassword=""; showPassword=false; provisionRejected=false
+    }
+    private var advancedSettings: some View {
+        Form {
+            Section("Mạng máy in") {
+                Picker("Mạng cần dò",selection:$selected) {
+                    Text("Tự chọn nếu duy nhất").tag(nil as Record?)
+                    ForEach(eligible,id:\.self) { (record: Record) in
+                        let optionTitle = "\(record.ip) · \(record.mask)"
+                        Text(optionTitle).tag(Optional<Record>.some(record))
+                    }
+                }.disabled(busy)
+                if eligible.isEmpty { Text("Chưa có interface cục bộ được xác minh.").foregroundStyle(.secondary) }
+                TextField("IP máy in (thủ công)",text:$manualIP)
+                    .keyboardType(.numbersAndPunctuation).autocorrectionDisabled().disabled(busy)
+                Button("Kiểm tra IP này") { model.search(selection:selected,manualIP:manualIP) }
+                    .disabled(busy || manualIP.isEmpty || scenePhase != .active)
+                if scanning && !model.experimentBusy && model.trial == nil {
+                    Button("Hủy tìm kiếm",role:.cancel) { model.cancel() }
+                }
+                if let host=model.machine.profile?.host { Text("IP đã lưu (chỉ gợi ý): \(format(host))") }
+                Button("Cài đặt quyền Mạng cục bộ") { if let url=URL(string:UIApplication.openSettingsURLString) { openURL(url) } }
+            }
+            Section("Chẩn đoán") {
+                DisclosureGroup("Chẩn đoán interface") {
+                    ForEach(Array(Set(model.records)),id:\.self) { r in
+                        Text("#\(r.index) · \(r.ip) · \(r.mask) · \(r.kind.rawValue) · \(r.bound ? "có đường ràng buộc" : "chưa ràng buộc")").font(.caption)
+                    }
+                }
+                NativeRouteDiagnosticView()
+                Text(model.message).font(.footnote)
+                Text(statusText).font(.footnote)
+                if model.machine.total>0 { Text("\(model.machine.examined)/\(model.machine.total) IP") }
+            }
+        }.navigationTitle("Cài đặt nâng cao").navigationBarTitleDisplayMode(.inline)
+    }
+    private var friendlyStatus:String {
+        if model.message.hasPrefix("Chưa xác minh được mạng:") && model.machine.state != .ready {
+            return "Chưa xác minh được mạng. Kiểm tra Hotspot và Cài đặt nâng cao."
         }
-        return autoConnectDecision(scan:scan,version:nil,identity:nil,host:nil)
+        switch model.machine.state {
+        case .idle,.cancelled: return "Sẵn sàng kết nối"
+        case .resolving: return "Đang kiểm tra lại mạng"
+        case .deferred: return "Đang bận, chưa dò"
+        case .checkingPermission: return "Đang kiểm tra quyền Mạng cục bộ"
+        case .searching: return "Đang tìm máy in"
+        case .candidates: return "Đã tìm thấy IP ứng viên. Cần in thử để xác nhận máy."
+        case .ready: return model.readyIP==nil ? "Cần tìm và xác nhận lại máy in" : "Đã xác nhận máy in"
+        case .permissionRequired: return "Cần quyền Mạng cục bộ; kiểm tra Cài đặt"
+        case .permissionUnknown: return "Chưa xác định quyền hoặc mạng"
+        case .routeUnverified: return "Chưa xác minh được mạng"
+        case .noCandidate: return "Chưa tìm thấy máy in"
+        case .incomplete: return "Hết thời gian tìm kiếm"
+        }
     }
     private var statusText:String {
         switch model.machine.state {
