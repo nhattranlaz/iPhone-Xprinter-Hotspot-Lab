@@ -64,3 +64,6 @@ Approved single release attempt consumed: Archive and Export IPA passed on actua
 
 ## IPA-ICON-VALIDATOR-FIX-21 — 2026-12-01
 Owner approves validator-only correction, no app, print, ESP-Touch, signing/secret, build, Actions, upload, retry, WWT2, Codex or fees. Use Apple nested primary icon metadata and exact matching named Icon Image rendition pairs 120x120, 180x180, 1024x1024; reject malformed/missing/conflicting metadata. Keep existing signature, profile, certificate, Multicast, source and SHA-256 gates. No claim of real assetutil/IPA validation from synthetic fixtures. Existing workflow source pin still old; separate release approval required before repin and dispatch. No bypass.
+
+## TESTFLIGHT-22 release checkpoint — 2026-12-01
+Owner approves one new conditional manual release from validator-corrected candidate 60e12ae1a43a132ecbf9a1e2db85b28d6b2b5d23. Repin existing workflow only; preserve 19/19 runner preflight, Archive/Export PASS and 21/21 isolated validator tests with their evidence scope. All signing, icon, Multicast, SHA-256, public runner, first-attempt and single confirmation gates retained. Fresh ASC inventory/no pending delivery and no added fees required. No retry, app/print/icon/ESP-Touch/secret/WWT2/Codex changes or resources. No actual release until gates satisfied; manual dispatch if connector lacks action.
