@@ -2,7 +2,7 @@
   "task": "XPRINTER-DEVICE-EVIDENCE-CLOSURE-38",
   "date": "2026-12-01",
   "baseline": "8553658a2d4ceb0790150a6afd3493288ee5d185",
-  "status": "RELEASE6_PASS_NATIVE_READ_PARTIAL_DEVICE_HOLD",
+  "status": "COMPACT_IPV4_MASK_REJECTION_CONFIRMED_ROUTE_AND_RELEASE_HOLD",
   "build6": {
     "run": 46606709825,
     "job": 142501241336,
@@ -94,6 +94,58 @@
       ],
       "individualIPv4Rows": "not visible",
       "meaning": "raw enumeration succeeded; no IPv4 row passed both address and mask decoding; exact rejected field/length/family unknown"
+    },
+    "detailSample": {
+      "displayTime": "20:53",
+      "statusBar": "Wi-Fi icon; actual Hotspot toggle and client count unconfirmed",
+      "sameSnapshotAs2029": "not established",
+      "rows": [
+        {
+          "name": "bridge100",
+          "index": 32,
+          "family": "IPv4",
+          "address": "172.20.10.1",
+          "maskDisplayed": null,
+          "addressLength": 16,
+          "maskLength": 8,
+          "maskFamily": 2,
+          "flags": "0x8a63"
+        },
+        {
+          "name": "lo0",
+          "index": 1,
+          "family": "IPv4",
+          "address": "127.0.0.1",
+          "maskDisplayed": null,
+          "addressLength": 16,
+          "maskLength": 5,
+          "maskFamily": 2,
+          "flags": "0x8049"
+        },
+        {
+          "name": "pdp_ip0",
+          "index": 8,
+          "family": "IPv4",
+          "address": "redacted cellular IPv4",
+          "maskDisplayed": null,
+          "addressLength": 16,
+          "maskLength": 8,
+          "maskFamily": 2,
+          "flags": "0x8251"
+        },
+        {
+          "name": "pdp_ip1",
+          "index": 2,
+          "family": "IPv4",
+          "address": "redacted cellular IPv4",
+          "maskDisplayed": null,
+          "addressLength": 16,
+          "maskLength": 8,
+          "maskFamily": 2,
+          "flags": "0x8051"
+        }
+      ],
+      "conclusion": "Build 6's full sockaddr_in length requirement rejects each observed mask. Apple Darwin XNU in_socktrim supports compact netmask lengths; actual mask bytes not displayed. bridge100 is a candidate, not verified AP route."
     }
   },
   "build7": {
@@ -128,5 +180,51 @@
       "sha256": "c3c6df12437fda62b62821ed70f558cba13ee5e24be28feff9ce3aad2c45bf31",
       "observed": "20:29, native result 56 rows, 4 IPv4, 0 complete pairs; first three full visible rows AF_18"
     }
-  ]
+  ],
+  "detailScreenshots": [
+    {
+      "name": "IMG_8259.png",
+      "sha256": "e1355481b2eace577cbb65c1d513dc1e4d1b9a17dfe4c0284ab207b61fd291c7",
+      "observed": "bridge100",
+      "width": 1320,
+      "height": 2868
+    },
+    {
+      "name": "IMG_8258.png",
+      "sha256": "a4b25432790ee7d1775bf9155dca92905a87e19b4af6e23ccdc927ba36b422d5",
+      "observed": "lo0",
+      "width": 1320,
+      "height": 2868
+    },
+    {
+      "name": "IMG_8257.png",
+      "sha256": "8a7adc40903e5b06ac25c9f49071a9fc321d7a6d8b2f3650f099958440d4aa1a",
+      "observed": "pdp_ip0 and pdp_ip1",
+      "width": 1320,
+      "height": 2868
+    },
+    {
+      "name": "IMG_8256.png",
+      "sha256": "cd94da3077dd19aa1313463289e54e63428372fe9e798f9747530fbbf66a463c",
+      "observed": "pdp_ip1 repeated",
+      "width": 1320,
+      "height": 2868
+    }
+  ],
+  "parserAudit": {
+    "confirmedSites": [
+      "lab-esptouch/route-30/NativeRouteDiagnostic.swift",
+      "lab-discovery/Sources/AppleDiscovery.swift",
+      "lab-esptouch/host-29/DarwinHostInventory.swift",
+      "lab-esptouch/host-28/DarwinHostUDP.swift",
+      "lab-esptouch/Preflight.c",
+      "lab-esptouch/HostTransport.c"
+    ],
+    "sources": [
+      "https://github.com/apple/darwin-xnu/blob/main/bsd/netinet/in.c",
+      "https://github.com/apple/darwin-xnu/blob/main/bsd/netinet/in.h"
+    ],
+    "nextProposal": "XPRINTER-DARWIN-NETMASK-FIX-39",
+    "approved": false
+  }
 }

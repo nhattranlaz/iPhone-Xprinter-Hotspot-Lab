@@ -134,3 +134,6 @@ Owner-approved evidence audit only from 8553658a2d4ceb0790150a6afd3493288ee5d185
 
 
 Task 38 continuation: actual one Build 6 native sample received (getifaddrs OK, 56 rows, 4 IPv4, 0 parsed IP/mask pairs). Enumeration PASS; parsing/route HOLD. Individual IPv4 rows, actual Hotspot switch/client count and opposite-state snapshot missing. Exact source gates reviewed; compact/missing/mismatched mask or address are hypotheses only. Preserve all 439 evidence and source. See task 38 report; no new build/traffic.
+
+
+Task 38 continuation (20:53 screenshots, 2026-12-01): four IPv4 rows with address length 16, AF_INET mask family 2, mask lengths 8/5/8/8, masks displayed blank. bridge100 #32 has 172.20.10.1 and UP/RUNNING/BROADCAST/MULTICAST. Confirmed full-length mask rejection in Build 6; equivalent checks in Darwin host inventory/UDP and C preflight/transport. Apple XNU in_socktrim supports shortened mask representation. Actual mask bytes/prefix and independently verified hotspot ownership, client count and RF still unknown. No hardcoded route or mask. Preserve all 439 recorded assertions; no new tests or source changes. Proposed XPRINTER-DARWIN-NETMASK-FIX-39, separately approved bounded decoding fix, safe byte reads and offline regression. No release or traffic.

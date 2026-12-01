@@ -167,3 +167,6 @@ Task 35 final review: retain original NWConnection.cancel() rather than forceCan
 
 - [x] Task 38 partial native device snapshot: 56 rows/4 IPv4/0 complete pairs; inventory read succeeds.
 - [ ] Task 38: inspect individual IPv4 lines and label OFF/ON and client count; route still HOLD, no new task or release.
+
+- [x] Task 38 IPv4 detail evidence: compact mask rejection confirmed in diagnostic/Discovery; 20:53 actual rows.
+- [ ] XPRINTER-DARWIN-NETMASK-FIX-39 (proposal; separate approval): shared bounded decoder, audit affected consumers, offline regressions, preserve locks/UI/print; no build/traffic.
