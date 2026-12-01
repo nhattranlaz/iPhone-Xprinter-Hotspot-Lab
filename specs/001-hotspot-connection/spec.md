@@ -115,3 +115,6 @@ Owner reports iPhone settings OK; actual build 5 screenshot shows empty interfac
 
 ## ESPTOUCH-SIMPLIFY-24 design correction
 Exact pinned upstream iOS V1/V2 sender inspected. Prior Discovery, printer IP, connected peer, /24–/30 restriction and duplicate bind-only gate not protocol prerequisites. Simplified independent SSID/password provisioning design and LAN discovery, minimal actual transport and iOS permission checks retained. Upstream SDK still derives local sender IP and requires BSSID in V2 contract; exact Q200 mode/identity/host RF unresolved. No runtime change or new test. See esptouch-simplify-24.md.
+
+## ESPTOUCH-MINIMAL-DESIGN-25
+Focused reference source audit: limited broadcast transport avoids prior Discovery/subnet scan but needs actual appropriate local route; Apple DTS recommends IP_BOUND_IF. BSSID omission third-party evidence scoped to ESP32 V2 encrypted case, not Q200. Separate ProvisionSession design and acceptance fixtures specified; no runtime changes. Exact receiver and hosted AP RF remain HOLD. See esptouch-minimal-design-25.md.
