@@ -67,3 +67,6 @@ Owner approves validator-only correction, no app, print, ESP-Touch, signing/secr
 
 ## TESTFLIGHT-22 release checkpoint — 2026-12-01
 Owner approves one new conditional manual release from validator-corrected candidate 60e12ae1a43a132ecbf9a1e2db85b28d6b2b5d23. Repin existing workflow only; preserve 19/19 runner preflight, Archive/Export PASS and 21/21 isolated validator tests with their evidence scope. All signing, icon, Multicast, SHA-256, public runner, first-attempt and single confirmation gates retained. Fresh ASC inventory/no pending delivery and no added fees required. No retry, app/print/icon/ESP-Touch/secret/WWT2/Codex changes or resources. No actual release until gates satisfied; manual dispatch if connector lacks action.
+
+## Owner device feedback — 2026-12-01
+Build 5 installed and opened per Owner. UI too complicated; password-only provisioning clears input and appears idle after tap. Owner requests explicit iPhone Hotspot SSID entry. No claim of automatic own-AP SSID or physical join. Prior password-only UI direction superseded for proposed manual SSID option, subject to Owner approval of implementation. Keep password local and transient, show precise progress/failure at action, preserve print, no fabricated BSSID or route, no automatic traffic/retry, new Apple permissions, fees, build or WWT2 without approval.
