@@ -1,0 +1,27 @@
+PASS discover acquired
+PASS print waits for TCP drain
+PASS print acquires after drain
+PASS one send
+PASS send requests close
+PASS no discovery before close
+PASS no UDP before close
+PASS confirmed closed
+PASS awaiting paper still owns
+PASS no new print before paper
+PASS paper decision releases
+PASS search again without restart
+PASS second print
+PASS old callback ignored
+PASS failure closes
+PASS failed closed operation releases
+PASS UDP acquired
+PASS print blocked by UDP
+PASS verified handoff once
+PASS third print
+PASS background retains print owner
+PASS cancel awaits closure
+PASS abandoned close
+PASS foreground permits fresh action
+PASS uncertain close
+PASS quarantine blocks all
+TOTAL 26/26

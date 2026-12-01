@@ -40,7 +40,7 @@ targets:
       - lab-discovery/Sources/AppleDiscovery.swift
       - lab-discovery/Platform/XPLInterface.c
       - lab-discovery/Platform/XPLInterface.h
-      - ios-clean/PrinterTCPClient.swift
+      - clean-discovery-app/PrinterTCPClient35.swift
       - ios-clean/Assets.xcassets
     settings:
       base:

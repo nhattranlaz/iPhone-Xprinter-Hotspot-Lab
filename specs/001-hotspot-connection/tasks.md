@@ -145,3 +145,7 @@ Every next task proposal includes task ID, baseline, scope/gates/limits and acti
 
 - [x] XPRINTER-RUNTIME-OWNERSHIP-34: source candidate and 42/42 ownership tests, 14/14 static checks; 44/44, 13/13 and 171/171 inherited. Live sender locked, real device and printer close callback HOLD. See xprinter-runtime-ownership-34.md.
 - [ ] XPRINTER-PRINT-CLOSURE-AND-RUNTIME-35 (separate approval): verify actual close callback, continuous operation and integration; no print bytes/layout change, live traffic or build without approval.
+
+
+- [x] XPRINTER-PRINT-CLOSURE-AND-RUNTIME-35: source candidate; 33/33 lifecycle, 26/26 composition, 42/42 exact regression rerun, 15/15 static checks; historical evidence retained. Normal confirmed closure releases owner; native app/device HOLD. See xprinter-print-closure-and-runtime-35.md.
+- [ ] XPRINTER-OFFLINE-INTEGRATION-CLOSURE-36 (next proposal, separate approval): verify actual model/driver/adapter integration with stubs and rerun outstanding regression suites, keep live route/mode/owner gates locked.

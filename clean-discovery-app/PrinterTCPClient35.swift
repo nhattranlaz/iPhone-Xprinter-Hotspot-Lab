@@ -1,0 +1,109 @@
+import Foundation
+
+// Pure transport lifecycle. A send result is not a close result.
+struct PrintLifecycle35 {
+    enum Outcome: Equatable { case sent, probe, failed, abandoned }
+    enum Action: Equatable { case none, send, cancel, closed(Outcome), uncertain }
+    private(set) var token: UInt64 = 0
+    private(set) var active = false
+    private(set) var quarantined = false
+    private var wantsPrint = false
+    private var startedSend = false
+    private var outcome: Outcome?
+    mutating func begin(print: Bool) -> UInt64? {
+        guard !active, !quarantined else { return nil }
+        token &+= 1; active=true; wantsPrint=print; startedSend=false; outcome=nil
+        return token
+    }
+    mutating func ready(_ id: UInt64) -> Action {
+        guard active, token == id, outcome == nil, !startedSend else { return .none }
+        if wantsPrint { startedSend=true; return .send }
+        outcome = .probe; return .cancel
+    }
+    mutating func sent(_ id: UInt64, success: Bool) -> Action {
+        guard active, token == id, startedSend, outcome == nil else { return .none }
+        outcome = success ? .sent : .failed; return .cancel
+    }
+    mutating func stop(_ id: UInt64, abandoned: Bool = false) -> Action {
+        guard active, token == id, outcome == nil else { return .none }
+        outcome = abandoned ? .abandoned : .failed; return .cancel
+    }
+    mutating func closed(_ id: UInt64) -> Action {
+        guard active, token == id else { return .none }
+        active=false; let result=outcome ?? .failed; outcome=nil; return .closed(result)
+    }
+    mutating func closeDeadline(_ id: UInt64) -> Action {
+        guard active, token == id, outcome != nil else { return .none }
+        active=false; quarantined=true; outcome=nil; return .uncertain
+    }
+}
+
+#if canImport(Network) && canImport(Combine)
+import Network
+import Combine
+
+// Only selected by clean-discovery-project.yml. The legacy ios-clean target stays intact.
+@MainActor final class PrinterTCPClient {
+    enum Event { case closed(PrintLifecycle35.Outcome), uncertain }
+    private var lifecycle=PrintLifecycle35()
+    private var connection: NWConnection?
+    private var deadline: Task<Void,Never>?
+    private var completion: ((Event) -> Void)?
+    @discardableResult func printTest(ip: String, completion: @escaping (Event) -> Void) -> Bool {
+        let bytes = Data([0x1B,0x40]) + Data("XPRINTER IOS CLEAN LAB\nTCP 9100 PASS\n\n\n".utf8)
+        guard !ip.isEmpty, let id=lifecycle.begin(print:true) else { return false }
+        self.completion=completion
+        let c=NWConnection(host:NWEndpoint.Host(ip),port:9100,using:.tcp)
+        connection=c
+        c.stateUpdateHandler={ [weak self] state in
+            Task { @MainActor in
+                guard let self, self.lifecycle.active, self.lifecycle.token == id else { return }
+                switch state {
+                case .ready:
+                    if self.lifecycle.ready(id) == .send {
+                        self.connection?.send(content:bytes,completion:.contentProcessed { [weak self] error in
+                            Task { @MainActor in
+                                guard let self else { return }
+                                self.apply(self.lifecycle.sent(id,success:error == nil),id:id)
+                            }
+                        })
+                    }
+                case .failed: self.apply(self.lifecycle.stop(id),id:id)
+                case .cancelled: self.apply(self.lifecycle.closed(id),id:id)
+                default: break
+                }
+            }
+        }
+        deadline=Task { @MainActor [weak self] in
+            do { try await Task.sleep(nanoseconds:15_000_000_000) } catch { return }
+            guard let self else { return }
+            self.apply(self.lifecycle.stop(id),id:id)
+        }
+        c.start(queue:.global(qos:.userInitiated)); return true
+    }
+    func cancel() {
+        let id=lifecycle.token
+        apply(lifecycle.stop(id,abandoned:true),id:id)
+    }
+    private func apply(_ action: PrintLifecycle35.Action,id: UInt64) {
+        switch action {
+        case .none,.send: return
+        case .cancel:
+            deadline?.cancel()
+            connection?.forceCancel()
+            deadline=Task { @MainActor [weak self] in
+                do { try await Task.sleep(nanoseconds:5_000_000_000) } catch { return }
+                guard let self else { return }
+                self.apply(self.lifecycle.closeDeadline(id),id:id)
+            }
+        case .closed(let result): finish(.closed(result))
+        case .uncertain: finish(.uncertain)
+        }
+    }
+    private func finish(_ event: Event) {
+        deadline?.cancel(); deadline=nil
+        connection?.stateUpdateHandler=nil; connection=nil
+        let done=completion; completion=nil; done?(event)
+    }
+}
+#endif

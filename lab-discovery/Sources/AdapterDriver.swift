@@ -95,7 +95,7 @@ import Foundation
         let ok=machine.confirm(epoch:epoch,ip,paper:paper,now:clock()); persistIfChanged(old); flush(); return ok && !storageError
     }
     // Explicit test print only after the search and all probe closures finish.
-    // The frozen printer has no close callback; never auto-resume or retry it.
+    // The current app calls finish/abort only after confirmed transport closure.
     func beginTrial(epoch: UInt64, ip: UInt32) -> Bool {
         guard foregrounded,!ownershipBlocked,!busy,trial==nil,running.isEmpty,consent != nil,current()==consent,
               machine.eligibleCandidate(epoch:epoch,ip:ip,now:clock()) else { return false }
@@ -104,10 +104,17 @@ import Foundation
     }
     func finishTrial(epoch: UInt64, ip: UInt32, sent: Bool, paper: Bool) -> Bool {
         guard let t=trial,t.epoch==epoch,t.ip==ip,sent,paper else { return false }
-        trial=nil; busy=false; machine.printBusy=false
+        trial=nil; busy=false; machine.printBusy=false; reconnect=false
         // Route/lifecycle drift invalidates proof, even if paper was produced.
         guard foregrounded,consent != nil,current()==consent,machine.epoch==epoch else { return false }
         return confirm(epoch:epoch,ip:ip,paper:true)
+    }
+    // Called only by the print owner after proven closure (or rejection before open).
+    // Never save a profile or resume a stale reconnect from an unconfirmed print.
+    func abortTrialAfterClose(epoch: UInt64, ip: UInt32) {
+        guard let t=trial,t.epoch==epoch,t.ip==ip else { return }
+        trial=nil; busy=false; machine.printBusy=false
+        consent=nil; reconnect=false; machine.cancel(); flush()
     }
     // No public vendor identity protocol wired in this phase.
     func handoff() -> UInt32? {
