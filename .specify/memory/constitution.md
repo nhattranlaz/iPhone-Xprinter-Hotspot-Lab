@@ -70,3 +70,6 @@ Owner approves one new conditional manual release from validator-corrected candi
 
 ## Owner device feedback — 2026-12-01
 Build 5 installed and opened per Owner. UI too complicated; password-only provisioning clears input and appears idle after tap. Owner requests explicit iPhone Hotspot SSID entry. No claim of automatic own-AP SSID or physical join. Prior password-only UI direction superseded for proposed manual SSID option, subject to Owner approval of implementation. Keep password local and transient, show precise progress/failure at action, preserve print, no fabricated BSSID or route, no automatic traffic/retry, new Apple permissions, fees, build or WWT2 without approval.
+
+## Owner technical prerequisite rule — REQUIREMENTS-23A (2026-12-01)
+Owner approves two independent main-screen actions (SSID/password provisioning and LAN discovery); implementation remains HOLD until exact hardware protocol/security, AP identity or supported omission, current host route, zero-client RF and receiver join evidence are established. No fabricated BSSID, private API, indiscriminate credential broadcast or permanent second-device requirement. Preserve signed build 5 and print. Collect nonsecret evidence first; no code/build/upload/Actions/WWT2/Codex/fees. See hotspot-requirements-23a.md.
