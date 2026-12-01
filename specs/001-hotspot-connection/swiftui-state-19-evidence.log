@@ -1,0 +1,55 @@
+XPRINTER-19 isolated actual evidence
+Swift version 6.2.1 (swift-6.2.1-RELEASE)
+Target: x86_64-unknown-linux-gnu
+git hash-object ProtocolTests.swift: 6e0a62c9527143db28297cac2b780bde9311f7a2
+git hash-object TouchProtocol.swift: 34f70a6350f1b919092b921a5cf7fb5cc30de36d
+Both equal GitHub baseline blob hashes; test executed with swiftc TouchProtocol.swift ProtocolTests.swift -o protocol-test && ./protocol-test
+PASS crc Dallas known vector
+PASS v1 guide
+PASS v1 count
+PASS v1 length marker
+PASS v1 reference first triple
+PASS v2 count
+PASS v2 synchronization
+PASS v2 port
+PASS dynamic broadcast
+PASS bad subnet
+PASS unknown BSSID blocked
+PASS zero BSSID blocked
+PASS multicast BSSID blocked
+PASS SSID UTF8 byte limit
+PASS short WPA2 blocked
+PASS port mark bounds
+PASS v1 ACK candidate
+PASS v1 wrong length
+PASS v1 wrong marker
+PASS v1 source mismatch
+PASS v2 ACK candidate
+PASS v2 too short
+PASS outside subnet
+PASS host not printer
+PASS guide first
+PASS not before interval
+PASS guide second
+PASS datum phase
+PASS after transmit wait
+PASS timeout discovery not failure
+PASS terminal once
+PASS route change stops
+PASS permission revoked stops
+PASS early ACK rejected
+PASS v2 ACK schedules discovery
+PASS ACK not print
+PASS V1 full independent vector
+PASS V2 full independent vector
+TOTAL 38/38
+Mock SwiftUI module: swiftc -emit-module -module-name SwiftUI SwiftUI.swift -emit-module-path SwiftUI.swiftmodule
+swiftc -typecheck -I . Collision.swift: RED_EXIT=1
+Collision.swift:5:5: error: enum 'State' cannot be used as an attribute
+Collision.swift:6:5: error: enum 'State' cannot be used as an attribute
+Collision.swift:7:5: error: enum 'State' cannot be used as an attribute
+Collision.swift:8:5: error: enum 'State' cannot be used as an attribute
+Collision.swift:9:5: error: enum 'State' cannot be used as an attribute
+sed 's/@State /@SwiftUI.State /g' Collision.swift > Qualified.swift
+swiftc -typecheck -I . Qualified.swift: GREEN_EXIT=0 (no diagnostics)
+Mock source shape: generic property wrapper with wrappedValue/projectedValue and local State enum; five properties and all projected references. Not Apple SwiftUI SDK. No application build or network I/O.

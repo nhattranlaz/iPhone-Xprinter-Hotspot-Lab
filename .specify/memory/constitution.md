@@ -52,3 +52,6 @@ Owner reports replacement of existing APPLE_PROVISIONING_PROFILE_BASE64 and expl
 
 ## TESTFLIGHT-18 actual failure checkpoint — 2026-12-01
 One approved new run 46562353301 consumed. Signing asset/profile preflight PASS after Owner secret update; actual signed IPA and Apple upload NOT_RUN because Archive failed. Preserve new profile and frozen print engine. Fix only evidenced compiler failures after separate Owner approval, validate actual SwiftUI target where available, update pinned source only under authorized release preparation. No retry or new run without separate release approval.
+
+## SWIFTUI-STATE-COMPILE-FIX-19 — 2026-12-01
+Owner authorizes narrow source correction and isolated compiler/regression checks, not application build, release or Actions. Preserve print engine, ESP-Touch, signing, profile and workflow. Qualify five SwiftUI.State properties; simplify exact Picker diagnostic without changing selection behavior. Linux Swift mock name-resolution checks and actual pure Swift protocol regression are not Apple SDK proof. Future release must pin corrected verified source (old workflow still pins failing f1607f1); separate approval required. No retry, secret, WWT2, Codex, resource or fee changes.

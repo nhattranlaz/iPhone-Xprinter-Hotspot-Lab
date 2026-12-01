@@ -161,11 +161,11 @@ import UIKit
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.openURL) private var openURL
     @StateObject private var model=LabScreenModel()
-    @State private var selected: Record?
-    @State private var manualIP=""
-    @State private var experimentPassword=""
-    @State private var pendingPrint: UInt32?
-    @State private var paperDialog=false
+    @SwiftUI.State private var selected: Record?
+    @SwiftUI.State private var manualIP=""
+    @SwiftUI.State private var experimentPassword=""
+    @SwiftUI.State private var pendingPrint: UInt32?
+    @SwiftUI.State private var paperDialog=false
     private let timer=Timer.publish(every:0.4,on:.main,in:.common).autoconnect()
     private var scanning: Bool { model.experimentBusy || [.searching,.checkingPermission,.resolving].contains(model.machine.state) }
     private var eligible:[Record] { Array(Set(model.records.filter{$0.kind == .local && $0.bound})).sorted { ($0.index,$0.ip,$0.mask) < ($1.index,$1.ip,$1.mask) } }
@@ -176,7 +176,10 @@ import UIKit
                     Text("Bật Điểm truy cập cá nhân và Tối đa hóa khả năng tương thích. App tìm máy in đã tham gia mạng trước; không cần nhập tên Wi-Fi, BSSID hoặc mật khẩu để dò.")
                     Picker("Mạng cần dò",selection:$selected) {
                         Text("Tự chọn nếu duy nhất").tag(nil as Record?)
-                        ForEach(eligible,id:\.self) { r in Text("\(r.ip) · \(r.mask)").tag(Optional(r)) }
+                        ForEach(eligible, id: \.self) { (record: Record) in
+                            let optionTitle = "\(record.ip) · \(record.mask)"
+                            Text(optionTitle).tag(Optional<Record>.some(record))
+                        }
                     }.disabled(scanning || model.trial != nil)
                     if eligible.isEmpty { Text("Chưa có interface cục bộ được xác minh.").foregroundStyle(.secondary) }
                     DisclosureGroup("Chẩn đoán interface") {
