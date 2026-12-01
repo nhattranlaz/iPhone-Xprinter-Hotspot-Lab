@@ -22,7 +22,7 @@ jobs:
     timeout-minutes: 30
     env:
       IOS_BUNDLE_ID: com.nhattranlaz.xprinterhotspotlab
-      APPROVED_SHA: 'f1607f1af35095388842724b325b1c5b4c1845c4'
+      APPROVED_SHA: '578fb96251041fb4ed9f57822f4b8b05a513a103'
       BUILD_NUMBER: '5'
       SEEN_BUILDS: '["4"]'
     steps:
