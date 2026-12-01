@@ -85,3 +85,6 @@ Keep SSID/password only in approved provisioning UI and separate credential-free
 
 ## TARGETED-VALIDATION-26 — Owner BSSID decision
 Owner confirms real XP-Q200 joins without requiring BSSID; no more own-host BSSID acquisition research or new rights. Preserve protocol fields, use evidence-backed omission representation; exact version/security still not proven. Use official packet framing/padding as priority; full arrays not only count. Offline source-model comparison 5/7 sequences differ from Dart for unaligned ASCII password despite same count. No app changes, physical join claim or live send. Separate offline candidate approval required. See esptouch-targeted-validation-26.md.
+
+## WIRE-CANDIDATE-27 — 2026-12-01
+Owner approves offline Swift candidate only. Keep full SSID/password, official V2 clear IPv4 framing, explicit zero BSSID omission candidate (not real AP identity nor receiver wildcard guarantee); V1 known-BSSID reference only until omission evidence. Independent offline test 70/70 actual Linux Swift PASS; no app integration or network traffic. Timing policy and ACK intents are not measured transmission. Retain build 5, approved independent UI actions, print, signing and all prior scoped evidence. Separate approval for transport candidate or any release. See esptouch-wire-candidate-27.md.

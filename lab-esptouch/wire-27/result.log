@@ -1,0 +1,71 @@
+PASS V2 golden header 8
+PASS V2 golden full sequence 8
+PASS V2 golden header 9
+PASS V2 golden full sequence 9
+PASS V2 golden header 11
+PASS V2 golden full sequence 11
+PASS V2 golden header 12
+PASS V2 golden full sequence 12
+PASS V2 golden header 13
+PASS V2 golden full sequence 13
+PASS V2 golden header 18
+PASS V2 golden full sequence 18
+PASS V2 golden header 63
+PASS V2 golden full sequence 63
+PASS CRC Dallas vector
+PASS omission CRC
+PASS destination port
+PASS V2 zero payload fill
+PASS header flags
+PASS V2 port mark 0
+PASS V2 port mark 1
+PASS V2 port mark 2
+PASS V2 port mark 3
+PASS UTF8 byte count and flag
+PASS UTF8 password flag
+PASS extended header utf8-ssid
+PASS extended sequence utf8-ssid
+PASS extended header utf8-password
+PASS extended sequence utf8-password
+PASS extended header both-utf8
+PASS extended sequence both-utf8
+PASS extended header max-ascii
+PASS extended sequence max-ascii
+PASS extended header min-ascii
+PASS extended sequence min-ascii
+PASS extended header max-utf8-ssid
+PASS extended sequence max-utf8-ssid
+PASS empty SSID rejected
+PASS 33-byte SSID rejected
+PASS UTF8 SSID overflow rejected
+PASS short password rejected
+PASS 64-byte password rejected
+PASS NUL rejected
+PASS padding high bit rejected
+PASS port overflow rejected
+PASS known zero MAC rejected
+PASS V1 omission rejected
+PASS V1 sender required
+PASS V1 guide
+PASS V1 ASCII one payload fill
+PASS V1 full known vector
+PASS V1 marker and port
+PASS V2 known full vector
+PASS V2 nominal initial and timeout
+PASS V2 no mid-cycle slow down
+PASS V2 cycle boundary slow down
+PASS V2 normal packet and cycle gaps
+PASS V1 nominal phase boundaries
+PASS V2 rejects pre-send response
+PASS V2 rejects off-route response
+PASS V2 rejects inactive response
+PASS V2 rejects invalid MAC
+PASS V2 rejects truncated response
+PASS V2 response two reply intents
+PASS V2 duplicate reply without duplicate result
+PASS V1 rejects wrong marker
+PASS V1 rejects wrong IP
+PASS V1 accepts known response
+PASS V1 duplicate result ignored
+PASS ACK reply bytes
+TOTAL 70/70

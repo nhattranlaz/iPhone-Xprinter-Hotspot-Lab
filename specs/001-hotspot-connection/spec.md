@@ -121,3 +121,6 @@ Focused reference source audit: limited broadcast transport avoids prior Discove
 
 ## TARGETED-VALIDATION-26
 Owner no-real-BSSID requirement accepted within actual device observation scope, no packet capture. Source-model comparison of official V2 ASCII padded vs Dart unaligned path found 5/7 differing sequences with equal counts; 5 comparison assertions PASS. Official framing preferred, exact receiver mode and zero-client transport HOLD. No app implementation. See esptouch-targeted-validation-26.md.
+
+## WIRE-CANDIDATE-27
+Independent Swift encoder and ACK/timing policy under lab-esptouch/wire-27, outside iOS target. Actual 70/70 checks on Linux, seven task-26 full ASCII vectors, six extended UTF8/boundary fixtures and V1/V2 known vectors, CRC/padding/ports/ACK. V2 zero BSSID representation explicitly experimental; V1 omission rejected, AES not implemented. Actual Q200 receiver version/security and zero-client Hotspot transport HOLD. See esptouch-wire-candidate-27.md.
