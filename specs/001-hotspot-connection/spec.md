@@ -112,3 +112,6 @@ Owner-approved read-only checklist in hotspot-device-evidence-23b.md. Current bu
 
 ## DEVICE-EVIDENCE-23B first observation
 Owner reports iPhone settings OK; actual build 5 screenshot shows empty interface diagnostics and no verified local interface; section 4 network verification failure reported. G06 fails UI-level verification; actual native inventory, error code, root cause and zero-client RF remain unknown. No code changes. Compare existing network states read-only if available and collect firmware evidence before provisioning implementation.
+
+## ESPTOUCH-SIMPLIFY-24 design correction
+Exact pinned upstream iOS V1/V2 sender inspected. Prior Discovery, printer IP, connected peer, /24–/30 restriction and duplicate bind-only gate not protocol prerequisites. Simplified independent SSID/password provisioning design and LAN discovery, minimal actual transport and iOS permission checks retained. Upstream SDK still derives local sender IP and requires BSSID in V2 contract; exact Q200 mode/identity/host RF unresolved. No runtime change or new test. See esptouch-simplify-24.md.

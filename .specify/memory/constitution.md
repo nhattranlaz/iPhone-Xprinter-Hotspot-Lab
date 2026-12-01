@@ -76,3 +76,6 @@ Owner approves two independent main-screen actions (SSID/password provisioning a
 
 ## DEVICE-EVIDENCE-23B — 2026-12-01
 Owner approved read-only device evidence collection using existing build 5 and XP-Q200. No application changes or provisioning traffic. UI remains approved but deferred pending required technical evidence. Record scoped observations separately from native/RF/receiver proof; no passwords, reset, purchase, new build, Actions, Codex, WWT2 or fees.
+
+## ESPTOUCH-SIMPLIFY-24 — Owner correction
+Use upstream ESP-Touch minimum requirements; no prior Discovery/IP/peer, arbitrary subnet limits or duplicate bind-only prerequisite for provisioning. User inputs SSID/password only, no optional custom data, default one target, AES conditional on receiver. Keep BSSID/protocol compatibility and valid local OS route/permissions as technical requirements; no invented identity or indiscriminate credential broadcast. Separate actual session ownership from Discovery. Engineering evidence gates are not extra user workflow gates. Two independent UI actions approved. No runtime edits until separate approval and sufficient design evidence; preserve print/signing/build 5. See esptouch-simplify-24.md.
