@@ -90,7 +90,7 @@ import Combine
         case .none,.send: return
         case .cancel:
             deadline?.cancel()
-            connection?.forceCancel()
+            connection?.cancel()
             deadline=Task { @MainActor [weak self] in
                 do { try await Task.sleep(nanoseconds:5_000_000_000) } catch { return }
                 guard let self else { return }

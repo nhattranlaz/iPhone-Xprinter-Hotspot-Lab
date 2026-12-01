@@ -149,3 +149,6 @@ Every next task proposal includes task ID, baseline, scope/gates/limits and acti
 
 - [x] XPRINTER-PRINT-CLOSURE-AND-RUNTIME-35: source candidate; 33/33 lifecycle, 26/26 composition, 42/42 exact regression rerun, 15/15 static checks; historical evidence retained. Normal confirmed closure releases owner; native app/device HOLD. See xprinter-print-closure-and-runtime-35.md.
 - [ ] XPRINTER-OFFLINE-INTEGRATION-CLOSURE-36 (next proposal, separate approval): verify actual model/driver/adapter integration with stubs and rerun outstanding regression suites, keep live route/mode/owner gates locked.
+
+
+Task 35 final review: retain original NWConnection.cancel() rather than forceCancel() after send or cancellation; wait for .cancelled and preserve close-deadline quarantine. Actual Linux rerun 33/33 and 26/26 unchanged logs. No Apple SDK or real network test. Source Git blob 0f399bcdb2326467f8c8140e9935a43ce898ea85; SHA-256 b7cb792fb3a0cf2c2944b59c520589475922cff4affeef1a3ddea486eeac2c48.

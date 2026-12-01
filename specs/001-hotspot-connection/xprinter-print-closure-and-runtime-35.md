@@ -10,3 +10,6 @@ swiftc -swift-version 5 clean-discovery-app/PrinterTCPClient35.swift clean-disco
 swiftc -swift-version 5 clean-discovery-app/RuntimeOwnership34.swift lab-ui/ui-34/OwnershipCases.swift -o /tmp/xpl35-reg && /tmp/xpl35-reg
 ## Remaining
 Verify full actual model/driver/adapter wiring offline using network stubs and re-run outstanding regressions; separately authorized Apple SDK/device acceptance and route/mode evidence before enabling sender. No release or credential traffic.
+
+
+Task 35 final review: retain original NWConnection.cancel() rather than forceCancel() after send or cancellation; wait for .cancelled and preserve close-deadline quarantine. Actual Linux rerun 33/33 and 26/26 unchanged logs. No Apple SDK or real network test. Source Git blob 0f399bcdb2326467f8c8140e9935a43ce898ea85; SHA-256 b7cb792fb3a0cf2c2944b59c520589475922cff4affeef1a3ddea486eeac2c48.
