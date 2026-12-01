@@ -182,3 +182,8 @@ Task 35 final review: retain original NWConnection.cancel() rather than forceCan
 
 - [x] XPRINTER-BUILD7-DIAGNOSTIC-RELEASE-41: workflow prepared, 90/90 local reruns, 468 historical preserved; exact pinned source and mandatory full Linux gate plus macOS SDK/signing/IPA checks. No dispatch.
 - [ ] Task 41 release HOLD: fresh Owner ASC inventory, 7 unused, no pending delivery, no added fee; single permitted workflow number 6 attempt 1 only. Verify runner results, IPA digest and Apple receipt before acceptance; no retry. See xprinter-build7-diagnostic-release-41.md.
+
+- [x] Build 7 Owner-reported installed; diagnostics pass, connection FAIL; release receipt/SHA not independently checked in task 42.
+- [ ] XPRINTER-ESPTOUCH-LIVE-TRANSMISSION-42: source candidate, 16/16 pure selector PASS, 468 historical preserved. Full integration/Apple SDK/reconnect and physical acceptance HOLD; no release. See xprinter-esptouch-live-transmission-42.md.
+
+Task 42 final source review: peer endpoint check added to native TCP success; saved-IP bounded startup probe rearmed on each genuine foreground entry (not repeated timer retry, not identity or auto-print). Exact RuntimeOwnership34.swift Git blob e2f6b31d6f50997c28eec91b5f71d65887965f4b independently matched local SHA256 7908222b0065576bffc55d2f1cac63a3bd0615f9fc542180fc2fe804638680c4; 13/13 new ownership assertions executed, including timeout handoff, close, cancellation and route drift. Total 29/29 actual isolated checks; 468 historical retained, not rerun. Native TCP and foreground rearm integration still untested. Reproduction fixtures and logs under release-preflight/task42. No app build or workflow dispatch.

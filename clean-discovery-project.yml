@@ -17,8 +17,10 @@ targets:
       - lab-esptouch/wire-27/WireCandidate.swift
       - lab-esptouch/host-28/HostSession.swift
       - lab-esptouch/host-29/HostRouteOwner.swift
+      - lab-esptouch/host-29/DarwinHostInventory.swift
+      - lab-esptouch/host-28/DarwinHostUDP.swift
+      - clean-discovery-app/AutoHotspotRoute42.swift
       - lab-esptouch/route-30/NativeRouteDiagnostic.swift
-      - lab-esptouch/route-30/NativeRouteDiagnosticView.swift
       - lab-esptouch/TouchProtocol.swift
       - lab-esptouch/AutoConnect.swift
       - lab-esptouch/TouchDriver.swift
@@ -37,7 +39,7 @@ targets:
         buildPhase: resources
       - lab-discovery/Sources/Discovery.swift
       - lab-discovery/Sources/AdapterDriver.swift
-      - lab-discovery/Sources/AppleDiscovery.swift
+      - clean-discovery-app/HotspotDiscovery42.swift
       - lab-discovery/Platform/XPLInterface.c
       - lab-discovery/Platform/XPLInterface.h
       - clean-discovery-app/PrinterTCPClient35.swift

@@ -3,7 +3,7 @@ import Foundation
 // Serialized by the main-actor caller. No network or credentials here.
 struct RuntimeOwnership34 {
     enum Phase: Equatable { case idle, udp(UInt64), handoff(UInt64), discovery, printing, quarantined }
-    enum Terminal { case acknowledged, stopped, closeUncertain }
+    enum Terminal { case acknowledged, sentWithoutAck, stopped, closeUncertain }
     private(set) var phase: Phase = .idle
     private(set) var foreground = false
     private var generation: UInt64 = 0
@@ -28,7 +28,7 @@ struct RuntimeOwnership34 {
     mutating func endProvision(_ token: UInt64, terminal: Terminal, closed: Bool) {
         guard phase == .udp(token) else { return }
         if !closed || terminal == .closeUncertain { phase = .quarantined }
-        else if terminal == .acknowledged && foreground && handoffAllowed { phase = .handoff(token) }
+        else if (terminal == .acknowledged || terminal == .sentWithoutAck) && foreground && handoffAllowed { phase = .handoff(token) }
         else { phase = .idle }
         handoffAllowed=false
     }

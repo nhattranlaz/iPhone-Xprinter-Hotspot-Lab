@@ -1,0 +1,24 @@
+var checks=0
+func check(_ result:Bool,_ label:String) { precondition(result,label); checks += 1; print("PASS \(label)") }
+func make() -> RuntimeOwnership34 { var o=RuntimeOwnership34(); o.setForeground(true); return o }
+var o=make(); let t=o.beginProvision(drained:true)!
+check(o.provisionBusy,"single UDP owner")
+check(!o.beginDiscovery(drained:true),"no simultaneous discovery")
+check(!o.beginPrint(drained:true),"no simultaneous print")
+o.endProvision(t,terminal:.sentWithoutAck,closed:true)
+check(o.phase == .handoff(t),"sent timeout authorizes bounded handoff")
+check(o.takeHandoff(t,routeVerified:true,drained:true),"valid timeout handoff")
+check(!o.takeHandoff(t,routeVerified:true,drained:true),"one-shot handoff")
+o.finishDiscovery(drained:false); check(o.phase == .discovery,"wait TCP close")
+o.finishDiscovery(drained:true); check(o.idle,"closed discovery releases owner")
+o=make(); let a=o.beginProvision(drained:true)!; o.endProvision(a,terminal:.acknowledged,closed:true)
+check(o.takeHandoff(a,routeVerified:true,drained:true),"ACK handoff unchanged")
+o=make(); let b=o.beginProvision(drained:true)!; o.endProvision(b,terminal:.sentWithoutAck,closed:false)
+check(o.phase == .quarantined,"uncertain close quarantined")
+o=make(); let c=o.beginProvision(drained:true)!; o.setForeground(false); o.endProvision(c,terminal:.sentWithoutAck,closed:true)
+check(o.idle && !o.takeHandoff(c,routeVerified:true,drained:true),"background suppresses handoff")
+o=make(); let d=o.beginProvision(drained:true)!; o.endProvision(d,terminal:.sentWithoutAck,closed:true)
+check(!o.takeHandoff(d,routeVerified:false,drained:true) && o.idle,"route drift suppresses handoff")
+o=make(); let e=o.beginProvision(drained:true)!; o.endProvision(e,terminal:.stopped,closed:true)
+check(o.idle && !o.takeHandoff(e,routeVerified:true,drained:true),"zero-send failure cannot handoff")
+print("\(checks)/\(checks) PASS; actual ownership source, no sockets")

@@ -1,0 +1,17 @@
+PASS runtime example
+PASS renamed/reindexed
+PASS duplicate rows
+PASS ambiguous
+PASS excluded cellular
+PASS no route
+PASS inventory failure
+PASS down
+PASS no broadcast
+PASS public
+PASS /32
+PASS network address
+PASS broadcast address
+PASS noncontiguous
+PASS index zero
+PASS /16 not rejected for provision
+16/16 PASS; pure selector with copied model definitions, no sockets

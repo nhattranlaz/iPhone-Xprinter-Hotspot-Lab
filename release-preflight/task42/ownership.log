@@ -1,0 +1,14 @@
+PASS single UDP owner
+PASS no simultaneous discovery
+PASS no simultaneous print
+PASS sent timeout authorizes bounded handoff
+PASS valid timeout handoff
+PASS one-shot handoff
+PASS wait TCP close
+PASS closed discovery releases owner
+PASS ACK handoff unchanged
+PASS uncertain close quarantined
+PASS background suppresses handoff
+PASS route drift suppresses handoff
+PASS zero-send failure cannot handoff
+13/13 PASS; actual ownership source, no sockets

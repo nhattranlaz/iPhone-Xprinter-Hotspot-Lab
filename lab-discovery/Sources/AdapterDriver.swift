@@ -45,6 +45,7 @@ import Foundation
     }
     private func current() -> Context? { try? resolve(snapshot(),selection:selected).get() }
     func foreground(_ value: Bool) {
+        if foregrounded && !value { startupResumeConsumed=false }
         foregrounded=value
         if !value { consent=nil; reconnect=false; selected=nil; machine.background(); flush() }
     }
