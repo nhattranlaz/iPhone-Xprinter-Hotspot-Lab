@@ -49,3 +49,6 @@ Owner approves lab-only OS-enforced first join without pretending permission is 
 
 ## TESTFLIGHT-18 release checkpoint — 2026-12-01
 Owner reports replacement of existing APPLE_PROVISIONING_PROFILE_BASE64 and explicitly authorizes exactly one new manual build/upload, conditional on current unused build, zero additional fees and actual signing/IPA gates. This is not permission to rerun the failed run, bypass workflow gates or trigger by push. Retain existing public standard runner and no artifact/cache upload. No new source, printer, WWT2, Codex or resources. If current ASC inventory cannot be read, Owner must check it before manual dispatch; signed profile/IPA and Apple processing remain NOT_RUN until actual evidence. Resume same approved task, no duplicate approval or automatic retry.
+
+## TESTFLIGHT-18 actual failure checkpoint — 2026-12-01
+One approved new run 46562353301 consumed. Signing asset/profile preflight PASS after Owner secret update; actual signed IPA and Apple upload NOT_RUN because Archive failed. Preserve new profile and frozen print engine. Fix only evidenced compiler failures after separate Owner approval, validate actual SwiftUI target where available, update pinned source only under authorized release preparation. No retry or new run without separate release approval.

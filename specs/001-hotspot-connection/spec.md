@@ -82,3 +82,6 @@ Actual regenerated profile contains true multicast, correct existing app/distrib
 
 ## TESTFLIGHT-18 checkpoint (2026-12-01)
 Owner confirmed replacement of existing provisioning secret and approved one new conditional release. Public repository and standard macos-26 runner verified; no retained artifact/cache in existing manual workflow. Candidate build 5, pinned app source f1607f1af35095388842724b325b1c5b4c1845c4. Live ASC inventory and secret content cannot be read via connector; Owner must verify build 5 unused/no pending delivery before one manual dispatch. Existing signing and exported IPA gates retained. No source/build/upload executed by this checkpoint. See esptouch-testflight-18.md.
+
+## TESTFLIGHT-18 actual result — 2026-12-01
+Run 46562353301/job 142352748910, dispatch HEAD 7998a828317714fce71bfacbf5c1a1a079ae4313, pinned app f1607f1af35095388842724b325b1c5b4c1845c4, build 5. Updated profile decoded 12353 bytes, signing preflight PASS and Xcode packaging entitlement multicast=1. Archive FAIL: module-local enum State conflicts with five SwiftUI @State properties; downstream projected bindings and type-check diagnostic. Export, IPA verification and Apple upload skipped. Actual signed IPA/device join not verified. Separate source fix approval required; no retry.
