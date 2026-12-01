@@ -2,7 +2,7 @@
   "task": "XPRINTER-DEVICE-EVIDENCE-CLOSURE-38",
   "date": "2026-12-01",
   "baseline": "8553658a2d4ceb0790150a6afd3493288ee5d185",
-  "status": "RELEASE6_EVIDENCE_PASS_DEVICE_HOLD",
+  "status": "RELEASE6_PASS_NATIVE_READ_PARTIAL_DEVICE_HOLD",
   "build6": {
     "run": 46606709825,
     "job": 142501241336,
@@ -53,12 +53,48 @@
     "zeroClientHostRF": "UNKNOWN"
   },
   "native": {
-    "offSnapshot": "NOT_RECEIVED",
-    "onZeroClientsSnapshot": "NOT_RECEIVED",
-    "getifaddrsErrno": "UNKNOWN",
+    "offSnapshot": "NOT_RECEIVED (no native read visible)",
+    "onZeroClientsSnapshot": "NOT_VERIFIED",
+    "getifaddrsErrno": "not reported; call succeeded in one capture",
     "interfaceIndex": "UNKNOWN",
     "route": "UNVERIFIED",
-    "iosVersion": "NOT_VERIFIED_FROM_BUILD6_IMAGES"
+    "iosVersion": "NOT_VERIFIED_FROM_BUILD6_IMAGES",
+    "partialSnapshot": {
+      "image": "IMG_8254.png",
+      "clock": "20:29",
+      "statusBar": "5G",
+      "result": "OK",
+      "rows": 56,
+      "ipv4Rows": 4,
+      "parsedIPv4WithAddressAndMask": 0,
+      "hotspotSetting": "UNKNOWN",
+      "clientCount": "UNKNOWN",
+      "visibleLinkRows": [
+        {
+          "name": "XHC0",
+          "index": 13,
+          "family": 18,
+          "saLen": 20,
+          "flags": "0x0"
+        },
+        {
+          "name": "anpi0",
+          "index": 22,
+          "family": 18,
+          "saLen": 20,
+          "flags": "0x8863"
+        },
+        {
+          "name": "ap1",
+          "index": 15,
+          "family": 18,
+          "saLen": 20,
+          "flags": "0x8b63"
+        }
+      ],
+      "individualIPv4Rows": "not visible",
+      "meaning": "raw enumeration succeeded; no IPv4 row passed both address and mask decoding; exact rejected field/length/family unknown"
+    }
   },
   "build7": {
     "status": "HOLD",
@@ -70,5 +106,27 @@
     "noNewReleaseAuthorization": true
   },
   "historicAssertions": 439,
-  "newTestExecution": 0
+  "newTestExecution": 0,
+  "additionalScreenshots": [
+    {
+      "name": "IMG_8251.png",
+      "sha256": "288fb00dc901281ebe3ba8b409246c763a75be5f9497ea41e2224eb5f4d59280",
+      "observed": "17:28, 5G, old provisioning controls locked, no candidate"
+    },
+    {
+      "name": "IMG_8252.png",
+      "sha256": "c05868890920f1e559ff40ec0a4045821c74d6af3b9248652eb4de84761c7c21",
+      "observed": "20:28, Wi-Fi status icon, Discovery expanded with no rows shown, native disclosure closed"
+    },
+    {
+      "name": "IMG_8253(1).png",
+      "sha256": "11c5e365a65e1f9cc443fdae8ab9538de2b91481da461f1cffe5e454f1b1cbd4",
+      "observed": "20:29, 5G, native disclosure open but Chưa đọc dữ liệu iOS"
+    },
+    {
+      "name": "IMG_8254.png",
+      "sha256": "c3c6df12437fda62b62821ed70f558cba13ee5e24be28feff9ce3aad2c45bf31",
+      "observed": "20:29, native result 56 rows, 4 IPv4, 0 complete pairs; first three full visible rows AF_18"
+    }
+  ]
 }

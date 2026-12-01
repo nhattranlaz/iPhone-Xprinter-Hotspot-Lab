@@ -164,3 +164,6 @@ Task 35 final review: retain original NWConnection.cancel() rather than forceCan
 
 - [x] XPRINTER-DEVICE-EVIDENCE-CLOSURE-38: historical Build 6 release audit PASS, screenshots/hash verified, compatibility evidence reviewed, no code changes.
 - [ ] XPRINTER-DEVICE-EVIDENCE-CLOSURE-38 device gate HOLD: await actual Build 6 read-only OFF/ON snapshots, client count and existing exact receiver evidence. Resume same task; no new speculative work or release. Build 7 HOLD. See xprinter-device-evidence-closure-38.md.
+
+- [x] Task 38 partial native device snapshot: 56 rows/4 IPv4/0 complete pairs; inventory read succeeds.
+- [ ] Task 38: inspect individual IPv4 lines and label OFF/ON and client count; route still HOLD, no new task or release.
