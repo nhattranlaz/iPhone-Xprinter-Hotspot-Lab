@@ -124,3 +124,6 @@ Owner no-real-BSSID requirement accepted within actual device observation scope,
 
 ## WIRE-CANDIDATE-27
 Independent Swift encoder and ACK/timing policy under lab-esptouch/wire-27, outside iOS target. Actual 70/70 checks on Linux, seven task-26 full ASCII vectors, six extended UTF8/boundary fixtures and V1/V2 known vectors, CRC/padding/ports/ACK. V2 zero BSSID representation explicitly experimental; V1 omission rejected, AES not implemented. Actual Q200 receiver version/security and zero-client Hotspot transport HOLD. See esptouch-wire-candidate-27.md.
+
+## HOST-TRANSPORT-28
+Standalone HostSession and candidate DarwinHostUDP under lab-esptouch/host-28; not in app target. Reuses WireEncoder, limited broadcast, explicit current route, one active session, protocol timing, bounded ACK drain, errno handling and cancellation. Actual Linux 70/70 wire rerun and 42/42 mock transport checks PASS. Darwin branch not compiled for iOS or executed; target hosted interface identification remains external and unverified. No actual packets or join evidence. See esptouch-host-transport-28.md.

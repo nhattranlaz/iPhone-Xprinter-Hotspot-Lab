@@ -1,0 +1,43 @@
+PASS no I/O at construction
+PASS invalid route rejected
+PASS wide subnet accepted without scan
+PASS cancel closes once
+PASS repeat cancel inert
+PASS start independent of discovery
+PASS duplicate start rejected
+PASS pre-send ACK ignored
+PASS initial 300ms delay
+PASS 15ms gap
+PASS next packet exact
+PASS full sequence matches wire27
+PASS inter-cycle gap
+PASS cycle restarts
+PASS delayed poll no catch-up burst
+PASS mid-cycle remains 15ms
+PASS cycle changes interval after 45s
+PASS slow cycle starts at 115ms
+PASS 100ms slow gap
+PASS ACK candidate and duplicate replies
+PASS ACK closes session
+PASS terminal poll inert
+PASS port fallback only address in use
+PASS fallback regenerates port flag sequence
+PASS fallback full sequence
+PASS route change stops
+PASS permission failure not retried
+PASS port exhaustion stops
+PASS send error closes
+PASS receive error closes
+PASS reply failure not acknowledged
+PASS close failure quarantined
+PASS quarantined session no reopen
+PASS timeout not confirmed join
+PASS clock reversal fails
+PASS missing current route stops
+PASS V1 route source matched
+PASS V1 guide and fill
+PASS V1 data phase
+PASS V1 receive-only phase
+PASS V1 timeout
+PASS V1 wrong sender fails before open
+TOTAL 42/42
