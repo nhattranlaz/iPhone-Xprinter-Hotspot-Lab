@@ -1,0 +1,22 @@
+PASS errno preserved
+PASS error no rows
+PASS empty success distinct
+PASS all rows retained
+PASS IPv4 missing mask counted separately
+PASS actual numeric index displayed
+PASS IPv4 shown
+PASS mask shown
+PASS missing mask visible
+PASS short mask length visible
+PASS mask family visible
+PASS flags decoded
+PASS flags hex visible
+PASS no flags explicit
+PASS IPv6 presence retained
+PASS missing address row retained
+PASS no inferred hosted AP
+PASS actual getifaddrs success
+PASS actual inventory includes IPv4
+PASS actual inventory includes loopback
+PASS actual non-IPv4 rows hide address
+TOTAL 21/21

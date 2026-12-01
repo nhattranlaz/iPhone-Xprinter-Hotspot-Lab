@@ -1,5 +1,6 @@
 #if os(iOS)
 import Darwin
+import XPLDarwinIPv4
 
 // Public BSD inventory only. No socket, no transmission, no hardcoded names.
 // Returns raw IPv4 rows including unsuitable interfaces for local diagnostics.
@@ -13,12 +14,10 @@ enum DarwinHostInventory {
         var rows: [HostInterfaceRow] = [], cursor: UnsafeMutablePointer<ifaddrs>? = start
         while let node = cursor {
             let item = node.pointee; cursor = item.ifa_next
-            guard let name = item.ifa_name, let ip = item.ifa_addr, let mask = item.ifa_netmask,
-                  ip.pointee.sa_family == sa_family_t(AF_INET), mask.pointee.sa_family == sa_family_t(AF_INET),
-                  Int(ip.pointee.sa_len) >= MemoryLayout<sockaddr_in>.size,
-                  Int(mask.pointee.sa_len) >= MemoryLayout<sockaddr_in>.size else { continue }
-            let addr = ip.withMemoryRebound(to: sockaddr_in.self, capacity: 1) { UInt32(bigEndian: $0.pointee.sin_addr.s_addr) }
-            let netmask = mask.withMemoryRebound(to: sockaddr_in.self, capacity: 1) { UInt32(bigEndian: $0.pointee.sin_addr.s_addr) }
+            guard let name = item.ifa_name, let ip = item.ifa_addr, let mask = item.ifa_netmask else { continue }
+            var addr: UInt32 = 0, netmask: UInt32 = 0
+            guard xpl_read_darwin_ipv4(ip, false, &addr),
+                  xpl_read_darwin_ipv4(mask, true, &netmask) else { continue }
             let flags = item.ifa_flags
             rows.append(HostInterfaceRow(route: HostRoute(index: if_nametoindex(name), address: addr, mask: netmask),
                                          name: String(cString: name), up: flags & UInt32(IFF_UP) != 0,

@@ -1,4 +1,5 @@
 #include "Preflight.h"
+#include "netmask-39/XPLDarwinIPv4.h"
 #include <errno.h>
 #if defined(__APPLE__) && defined(XPL_ENABLE_HOST_PREFLIGHT)
 #include <TargetConditionals.h>
@@ -46,11 +47,10 @@ int xpl_snapshot(XPLRow *rows,size_t capacity,size_t *count) {
     if (fd<0) {int e=errno;freeifaddrs(list);return e;}
     int error=0;size_t n=0;
     for (struct ifaddrs *p=list;p;p=p->ifa_next) {
-        if (!p->ifa_name || !p->ifa_addr || !p->ifa_netmask || p->ifa_addr->sa_family!=AF_INET || p->ifa_netmask->sa_family!=AF_INET || p->ifa_addr->sa_len<sizeof(struct sockaddr_in) || p->ifa_netmask->sa_len<sizeof(struct sockaddr_in)) continue;
+        if (!p->ifa_name) continue;
         XPLRow r={0};r.index=if_nametoindex(p->ifa_name);
-        if (!r.index) continue;
-        r.ip=ntohl(((struct sockaddr_in *)p->ifa_addr)->sin_addr.s_addr);
-        r.mask=ntohl(((struct sockaddr_in *)p->ifa_netmask)->sin_addr.s_addr);
+        if (!r.index || !xpl_read_darwin_ipv4(p->ifa_addr, false, &r.ip) ||
+            !xpl_read_darwin_ipv4(p->ifa_netmask, true, &r.mask)) continue;
         r.kind=classify(fd,p->ifa_name,p->ifa_flags);r.up=(p->ifa_flags&IFF_UP)!=0;r.broadcast=(p->ifa_flags&IFF_BROADCAST)!=0;
         if (n==capacity) {error=ENOSPC;break;}
         rows[n++]=r;

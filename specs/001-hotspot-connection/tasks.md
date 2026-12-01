@@ -170,3 +170,7 @@ Task 35 final review: retain original NWConnection.cancel() rather than forceCan
 
 - [x] Task 38 IPv4 detail evidence: compact mask rejection confirmed in diagnostic/Discovery; 20:53 actual rows.
 - [ ] XPRINTER-DARWIN-NETMASK-FIX-39 (proposal; separate approval): shared bounded decoder, audit affected consumers, offline regressions, preserve locks/UI/print; no build/traffic.
+
+
+- [x] XPRINTER-DARWIN-NETMASK-FIX-39: shared decoder, six source consumers, 29/29 new tests, 21/21 exact regression, 12/12 static assertions; 439 historical retained. See xprinter-darwin-netmask-fix-39.md.
+- [ ] Apple SDK/device mask and route acceptance; separate release-readiness approval. Build 7 HOLD; no real sender.

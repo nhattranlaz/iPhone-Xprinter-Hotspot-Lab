@@ -1,4 +1,5 @@
 #include "HostTransport.h"
+#include "netmask-39/XPLDarwinIPv4.h"
 #include <errno.h>
 #include <stddef.h>
 int xpl_host_broadcast(uint32_t ip, uint32_t mask, uint32_t *broadcast) {
@@ -26,9 +27,11 @@ int xpl_host_bind_check(uint32_t index, uint32_t source, int multicast, int *sta
     if (getifaddrs(&list) != 0) return errno;
     int found = 0;
     for (struct ifaddrs *p=list; p; p=p->ifa_next) {
-        if (!p->ifa_name || !p->ifa_addr || !p->ifa_netmask || p->ifa_addr->sa_family != AF_INET || p->ifa_netmask->sa_family != AF_INET || p->ifa_addr->sa_len < sizeof(struct sockaddr_in) || p->ifa_netmask->sa_len < sizeof(struct sockaddr_in)) continue;
+        if (!p->ifa_name) continue;
         if (!(p->ifa_flags & IFF_UP) || !(p->ifa_flags & IFF_BROADCAST) || (p->ifa_flags & (IFF_LOOPBACK | IFF_POINTOPOINT))) continue;
-        uint32_t actual=ntohl(((struct sockaddr_in *)p->ifa_addr)->sin_addr.s_addr), mask=ntohl(((struct sockaddr_in *)p->ifa_netmask)->sin_addr.s_addr), end;
+        uint32_t actual, mask, end;
+        if (!xpl_read_darwin_ipv4(p->ifa_addr, false, &actual) ||
+            !xpl_read_darwin_ipv4(p->ifa_netmask, true, &mask)) continue;
         if (if_nametoindex(p->ifa_name)==index && actual==source && xpl_host_broadcast(actual,mask,&end)==0) found=1;
     }
     freeifaddrs(list);

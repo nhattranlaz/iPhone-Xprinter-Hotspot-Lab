@@ -1,0 +1,8 @@
+PASS Swift imports shared C decoder
+PASS Swift compact /28 fixture
+PASS Swift full address
+PASS Swift refuses short address
+PASS Swift refuses noncontiguous mask
+PASS Swift refuses declared length mismatch
+PASS Swift refuses empty buffer
+TOTAL 7/7

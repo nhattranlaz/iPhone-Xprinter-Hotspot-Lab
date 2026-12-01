@@ -1,6 +1,7 @@
 #if os(iOS) && canImport(Network)
 import Foundation
 import Darwin
+import XPLDarwinIPv4
 import Network
 
 // Build on iOS with XPLInterface.h in the bridging header and XPLInterface.c
@@ -51,8 +52,8 @@ import Network
         var out:[Record]=[], cursor:UnsafeMutablePointer<ifaddrs>?=first
         while let p=cursor {
             let a=p.pointee; cursor=a.ifa_next
-            guard let namePtr=a.ifa_name, let address=a.ifa_addr, address.pointee.sa_family==sa_family_t(AF_INET),
-                  let mask=a.ifa_netmask, let ip=ipv4(address), let netmask=ipv4(mask) else { continue }
+            guard let namePtr=a.ifa_name, let address=a.ifa_addr, let mask=a.ifa_netmask,
+                  let ip=ipv4(address), let netmask=ipv4(mask, mask:true) else { continue }
             let name=String(cString:namePtr), index=Int(if_nametoindex(namePtr)), flags=a.ifa_flags
             let eligible = (flags & UInt32(IFF_UP)) != 0 && (flags & UInt32(IFF_BROADCAST)) != 0 && (flags & UInt32(IFF_LOOPBACK | IFF_POINTOPOINT)) == 0
             let function=eligible ? xpl_interface_kind(namePtr) : 2
@@ -63,9 +64,10 @@ import Network
         }
         return out
     }
-    private func ipv4(_ ptr:UnsafeMutablePointer<sockaddr>) -> String? {
-        guard ptr.pointee.sa_family==sa_family_t(AF_INET), Int(ptr.pointee.sa_len)>=MemoryLayout<sockaddr_in>.size else { return nil }
-        return ptr.withMemoryRebound(to:sockaddr_in.self,capacity:1) { format(UInt32(bigEndian:$0.pointee.sin_addr.s_addr)) }
+    private func ipv4(_ ptr:UnsafeMutablePointer<sockaddr>, mask:Bool = false) -> String? {
+        var value:UInt32=0
+        guard xpl_read_darwin_ipv4(ptr,mask,&value) else { return nil }
+        return format(value)
     }
     private func start(_ q: Request) {
         let matches=records().filter { $0.index==q.index && parse($0.ip)==q.source && $0.kind == .local && $0.bound }

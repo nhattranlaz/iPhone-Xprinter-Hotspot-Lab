@@ -1,6 +1,7 @@
 import Foundation
 #if canImport(Darwin)
 import Darwin
+import XPLDarwinIPv4
 #elseif canImport(Glibc)
 import Glibc
 #endif
@@ -48,12 +49,22 @@ enum RouteDiagnosticSnapshot: Equatable {
     }
 }
 enum NativeRouteDiagnostic {
-    private static func ipv4(_ pointer: UnsafeMutablePointer<sockaddr>?) -> String? {
-        guard let pointer, Int32(pointer.pointee.sa_family) == AF_INET else { return nil }
+    private static func familyOf(_ pointer: UnsafeMutablePointer<sockaddr>?) -> Int32? {
+        guard let pointer else { return nil }
         #if canImport(Darwin)
-        guard Int(pointer.pointee.sa_len) >= MemoryLayout<sockaddr_in>.size else { return nil }
+        guard Int(pointer.pointee.sa_len) >= 2 else { return nil }
         #endif
+        return Int32(pointer.pointee.sa_family)
+    }
+    private static func ipv4(_ pointer: UnsafeMutablePointer<sockaddr>?, mask: Bool = false) -> String? {
+        guard let pointer else { return nil }
+        #if canImport(Darwin)
+        var value: UInt32 = 0
+        guard xpl_read_darwin_ipv4(pointer, mask, &value) else { return nil }
+        #else
+        guard familyOf(pointer) == AF_INET else { return nil }
         let value = pointer.withMemoryRebound(to: sockaddr_in.self, capacity: 1) { UInt32(bigEndian: $0.pointee.sin_addr.s_addr) }
+        #endif
         return [24,16,8,0].map { String((value >> $0) & 255) }.joined(separator: ".")
     }
     private static func length(_ pointer: UnsafeMutablePointer<sockaddr>?) -> Int? {
@@ -74,7 +85,7 @@ enum NativeRouteDiagnostic {
             let name = item.ifa_name.map { String(cString: $0) } ?? "—"
             let index = item.ifa_name.map { if_nametoindex($0) } ?? 0
             let family: String
-            switch item.ifa_addr.map({ Int32($0.pointee.sa_family) }) {
+            switch familyOf(item.ifa_addr) {
             case .some(AF_INET): family = "IPv4"
             case .some(AF_INET6): family = "IPv6"
             case .some(let number): family = "AF_\(number)"
@@ -82,9 +93,9 @@ enum NativeRouteDiagnostic {
             }
             // Never read hardware MAC or IPv6 addresses. Keep every row, including missing IPv4 mask.
             rows.append(RouteDiagnosticRow(name: name, index: index, family: family,
-                                           address: ipv4(item.ifa_addr), mask: ipv4(item.ifa_netmask), flags: item.ifa_flags,
+                                           address: ipv4(item.ifa_addr), mask: family == "IPv4" ? ipv4(item.ifa_netmask, mask: true) : nil, flags: item.ifa_flags,
                                            addressLength: length(item.ifa_addr), maskLength: length(item.ifa_netmask),
-                                           maskFamily: item.ifa_netmask.map { Int32($0.pointee.sa_family) }))
+                                           maskFamily: familyOf(item.ifa_netmask)))
         }
         return .success(rows.sorted { ($0.name,$0.index,$0.family,$0.address ?? "",$0.mask ?? "",$0.flags) < ($1.name,$1.index,$1.family,$1.address ?? "",$1.mask ?? "",$1.flags) })
     }

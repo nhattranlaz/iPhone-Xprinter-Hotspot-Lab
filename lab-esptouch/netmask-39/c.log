@@ -1,0 +1,23 @@
+PASS observed length 5 synthetic /8
+PASS length 6 synthetic /16
+PASS length 7 synthetic /24
+PASS observed length 8 synthetic /28
+PASS length 8 synthetic /32
+PASS full length 16 mask
+PASS full length 16 ordinary address
+PASS null source
+PASS null output
+PASS zero available bytes
+PASS one byte allocation
+PASS reported size mismatch
+PASS oversize rejected
+PASS IPv6 family rejected
+PASS unknown family rejected
+PASS empty mask rejected
+PASS zero mask rejected
+PASS noncontiguous mask rejected
+PASS compact ordinary address rejected
+PASS failure leaves output untouched
+PASS all 32 nonzero prefixes compact and full
+PASS all supported mask lengths
+TOTAL 22/22

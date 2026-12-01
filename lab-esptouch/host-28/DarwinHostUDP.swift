@@ -1,5 +1,6 @@
 #if os(iOS)
 import Darwin
+import XPLDarwinIPv4
 import Foundation
 
 // Candidate only, not part of any app target. No socket opened until explicit open().
@@ -22,14 +23,12 @@ final class DarwinHostUDP: HostUDP {
         while let node = current {
             let item = node.pointee; current = item.ifa_next
             guard let name = item.ifa_name, let ip = item.ifa_addr, let mask = item.ifa_netmask,
-                  ip.pointee.sa_family == sa_family_t(AF_INET), mask.pointee.sa_family == sa_family_t(AF_INET),
-                  Int(ip.pointee.sa_len) >= MemoryLayout<sockaddr_in>.size,
-                  Int(mask.pointee.sa_len) >= MemoryLayout<sockaddr_in>.size,
                   if_nametoindex(name) == target.index,
                   item.ifa_flags & UInt32(IFF_UP | IFF_BROADCAST) == UInt32(IFF_UP | IFF_BROADCAST),
                   item.ifa_flags & UInt32(IFF_LOOPBACK | IFF_POINTOPOINT) == 0 else { continue }
-            let addr = ip.withMemoryRebound(to: sockaddr_in.self, capacity: 1) { UInt32(bigEndian: $0.pointee.sin_addr.s_addr) }
-            let netmask = mask.withMemoryRebound(to: sockaddr_in.self, capacity: 1) { UInt32(bigEndian: $0.pointee.sin_addr.s_addr) }
+            var addr: UInt32 = 0, netmask: UInt32 = 0
+            guard xpl_read_darwin_ipv4(ip, false, &addr),
+                  xpl_read_darwin_ipv4(mask, true, &netmask) else { continue }
             if addr == target.address && netmask == target.mask { return true }
         }
         return false
