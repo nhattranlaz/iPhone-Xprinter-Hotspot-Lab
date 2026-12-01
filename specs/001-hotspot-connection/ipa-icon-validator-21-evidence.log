@@ -1,0 +1,30 @@
+XPRINTER-21 actual isolated Python 3.13.5 unit test run
+Command: python -m unittest -v test_verify_icon.py
+test_bad_files ... ok
+test_bad_icons_type ... ok
+test_bad_json_shape ... ok
+test_bad_primary_type ... ok
+test_bad_root_type ... ok
+test_cli_binary_xml_and_fail_closed ... ok
+test_conflicting_root ... ok
+test_cross_row_dimensions ... ok
+test_dimension_types ... ok
+test_extra_metadata ... ok
+test_matching_root ... ok
+test_missing_dimension ... ok
+test_missing_each_size ... ok
+test_missing_files ... ok
+test_missing_name ... ok
+test_nested ... ok
+test_root_only ... ok
+test_unrelated_image ... ok
+test_valid_renditions ... ok
+test_wrong_asset_type ... ok
+test_wrong_name ... ok
+Ran 21 tests in 3.312s
+OK
+Git blob verify_icon.py 39700ad5c2b9594f9207d3d6a6ee50688a3dae40
+Git blob test_verify_icon.py 2112eeda6689f1f9c03447f98d53331fcb1e467e
+SHA256 verify_icon.py d91bfcd73f9d8ac62e865efc91dd777a083661c5655465f6765286638d408889
+SHA256 test_verify_icon.py 544e21f71350eca501da4b4242da80630c482b90aa5f1aa7575edb3cdaabbd0c
+Synthetic fixtures only. Prior 19/19 runner preflight retained, not rerun here. No actual Apple assetutil, signed IPA, archive or upload.

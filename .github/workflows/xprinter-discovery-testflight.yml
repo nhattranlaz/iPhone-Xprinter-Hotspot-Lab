@@ -37,7 +37,7 @@ jobs:
           test "$GITHUB_REF_NAME" = clean-connection
           printf '%s' "$SEEN_BUILDS" > "$RUNNER_TEMP/seen-builds.json"
           PYTHONPATH=release-preflight python3 -c 'import json, os; from verify_release import candidate_check; candidate_check(os.environ["BUILD_NUMBER"],json.load(open(os.environ["RUNNER_TEMP"]+"/seen-builds.json")))'
-          (cd release-preflight && python3 -m unittest -v test_verify_release.py test_experiment_metadata.py)
+          (cd release-preflight && python3 -m unittest -v test_verify_release.py test_experiment_metadata.py test_verify_icon.py)
           echo "BUILD_NUMBER=$BUILD_NUMBER" >> "$GITHUB_ENV"
           # Known highest build 4, not a live ASC inventory. Owner confirms build 5 unused and no pending delivery.
       - name: Verify required secrets
@@ -166,6 +166,7 @@ jobs:
         env:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
+          set -euo pipefail
           IPA=$(find "$RUNNER_TEMP/export" -name '*.ipa' -print -quit)
           test -s "$IPA"
           mkdir "$RUNNER_TEMP/ipa-check"
@@ -173,7 +174,7 @@ jobs:
           APP=$(find "$RUNNER_TEMP/ipa-check/Payload" -maxdepth 1 -name '*.app' -type d -print -quit)
           test -d "$APP"
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist")" = "com.nhattranlaz.xprinterhotspotlab"
-          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIconName' "$APP/Info.plist")" = "AppIcon"
+          python3 release-preflight/verify_icon.py --info "$APP/Info.plist"
           /usr/libexec/PlistBuddy -c 'Print :NSLocalNetworkUsageDescription' "$APP/Info.plist" >/dev/null
           test -x "$APP/XprinterDiscoveryLab"
           codesign --verify --deep --strict --verbose=2 "$APP"
@@ -186,11 +187,7 @@ jobs:
           cp "$IPA" verified-output/XprinterDiscoveryLab-verified.ipa
           test -s "$APP/Assets.car"
           xcrun --sdk iphoneos assetutil --info "$APP/Assets.car" > "$RUNNER_TEMP/assets-info.json"
-          grep -q '"Name" : "AppIcon"' "$RUNNER_TEMP/assets-info.json"
-          grep -q '"PixelWidth" : 120' "$RUNNER_TEMP/assets-info.json"
-          grep -q '"PixelHeight" : 120' "$RUNNER_TEMP/assets-info.json"
-          grep -q '"PixelWidth" : 180' "$RUNNER_TEMP/assets-info.json"
-          grep -q '"PixelWidth" : 1024' "$RUNNER_TEMP/assets-info.json"
+          python3 release-preflight/verify_icon.py --info "$APP/Info.plist" --assets "$RUNNER_TEMP/assets-info.json"
           echo "COMPILED APPICON RENDITIONS PASS"
           echo "CLEAN IPA PREFLIGHT PASS"
 

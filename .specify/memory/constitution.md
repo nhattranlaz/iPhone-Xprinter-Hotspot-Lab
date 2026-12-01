@@ -61,3 +61,6 @@ Owner approves one new conditional manual build/upload from corrected candidate 
 
 ## TESTFLIGHT-20 result — 2026-12-01
 Approved single release attempt consumed: Archive and Export IPA passed on actual Xcode 26.6; inspection failed on root CFBundleIconName lookup. Preserve source/signing/profile/print/ESP-Touch. Do not bypass icon validation or rerun. Correct validator only after separate approval, use official nested primary icon structure and fail-closed fixtures; audit remaining IPA checks for format assumptions. Actual signed entitlement and digest verification and Apple upload not reached.
+
+## IPA-ICON-VALIDATOR-FIX-21 — 2026-12-01
+Owner approves validator-only correction, no app, print, ESP-Touch, signing/secret, build, Actions, upload, retry, WWT2, Codex or fees. Use Apple nested primary icon metadata and exact matching named Icon Image rendition pairs 120x120, 180x180, 1024x1024; reject malformed/missing/conflicting metadata. Keep existing signature, profile, certificate, Multicast, source and SHA-256 gates. No claim of real assetutil/IPA validation from synthetic fixtures. Existing workflow source pin still old; separate release approval required before repin and dispatch. No bypass.

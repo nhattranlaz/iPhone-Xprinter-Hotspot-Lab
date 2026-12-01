@@ -94,3 +94,6 @@ Existing manual workflow APPROVED_SHA repinned to corrected candidate 578fb96251
 
 ## TESTFLIGHT-20 actual result
 Run 46565328384/job 142362721628: release preflight 19 tests OK; profile/signing preflight success, Xcode 26.6 Archive and Export IPA success. Export inspection failed because PlistBuddy root :CFBundleIconName absent. Apple documents nested CFBundleIcons/CFBundlePrimaryIcon/CFBundleIconName; actool selected AppIcon and emplaced AppIcon60x60@2x.png. Actual exported plist not retained, nested value/compiled renditions not independently verified. Upload skipped. See esptouch-testflight-20.md. No application edits or retry.
+
+## IPA-ICON-VALIDATOR-FIX-21
+Corrected root-only lookup to structured plist validation and independent grep dimensions to structured JSON matching same AppIcon Icon Image rendition, with all three required square sizes. Python 3.13.5 actual 21/21 new fixture tests PASS; prior 19/19 Xcode runner preflight, Archive and Export PASS retained. Workflow calls new validator and test suite, adds strict shell mode to IPA inspection; all other original workflow text unchanged including signing, digest and upload. No actual exported IPA available from prior run; real Xcode 26.6 CAR shape and signed gates remain unverified. Existing source pin needs update under next release approval. See ipa-icon-validator-fix-21.md.
