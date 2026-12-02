@@ -1,0 +1,18 @@
+PASS entered IP takes priority
+PASS empty draft falls back to saved
+PASS missing IP stays absent
+PASS invalid input not silently replaced
+PASS unique candidate prefill
+PASS ambiguous no auto choice
+PASS no candidate no prefill
+PASS selected candidate can print
+PASS unselected candidate cannot print
+PASS wrong address cannot print
+PASS ready IP explicit match
+PASS edited address cannot reuse ready
+PASS log bounded
+PASS levels retained
+PASS copy same bounded records
+PASS single line entries
+PASS message length bounded
+TOTAL 17/17
