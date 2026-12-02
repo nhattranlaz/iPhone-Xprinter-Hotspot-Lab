@@ -38,6 +38,14 @@ struct PrintLifecycle35 {
     }
 }
 
+// XP-Q200 partial cutter: GS V 66 0 feeds to the cut position then cuts.
+// Preserve the complete previously accepted receipt prefix and use one TCP send.
+enum TestPrintPayload49 {
+    static var bytes: Data {
+        Data([0x1B,0x40]) + Data("XPRINTER IOS CLEAN LAB\nTCP 9100 PASS\n\n\n".utf8) + Data([0x1D,0x56,0x42,0x00])
+    }
+}
+
 #if canImport(Network) && canImport(Combine)
 import Network
 import Combine
@@ -50,7 +58,7 @@ import Combine
     private var deadline: Task<Void,Never>?
     private var completion: ((Event) -> Void)?
     @discardableResult func printTest(ip: String, completion: @escaping (Event) -> Void) -> Bool {
-        let bytes = Data([0x1B,0x40]) + Data("XPRINTER IOS CLEAN LAB\nTCP 9100 PASS\n\n\n".utf8)
+        let bytes = TestPrintPayload49.bytes
         guard !ip.isEmpty, let id=lifecycle.begin(print:true) else { return false }
         self.completion=completion
         let c=NWConnection(host:NWEndpoint.Host(ip),port:9100,using:.tcp)

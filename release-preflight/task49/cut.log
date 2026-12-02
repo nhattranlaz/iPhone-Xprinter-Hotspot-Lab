@@ -1,0 +1,7 @@
+PASS entire accepted prefix unchanged
+PASS only four extra bytes
+PASS feed and partial cut exact suffix
+PASS cut starts on new line
+PASS one cut command
+PASS repeat construction identical
+TOTAL CUT49 6/6
