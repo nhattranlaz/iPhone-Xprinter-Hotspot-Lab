@@ -1,0 +1,15 @@
+PASS full match
+PASS missing local
+PASS missing remote
+PASS missing endpoints
+PASS missing path
+PASS unsatisfied path
+PASS unsatisfied missing endpoints
+PASS wrong source
+PASS wrong target
+PASS wrong port
+PASS invalid local
+PASS invalid remote
+PASS missing local wrong remote
+PASS wrong local missing remote
+TOTAL READY56 14/14

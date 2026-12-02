@@ -42,6 +42,26 @@ struct TCPProbeLifecycle54 {
     }
 }
 
+// A ready connection proves TCP reachability, not printer identity or interface binding.
+// Missing optional metadata is not a contradiction. Explicit mismatches still fail closed.
+enum TCPReadyEvidence56 {
+    enum Endpoint: Equatable { case missing, invalid, ipv4(UInt32, UInt16) }
+    static func accepts(pathSatisfied: Bool?, local: Endpoint, remote: Endpoint,
+                        source: UInt32, target: UInt32, port: UInt16) -> Bool {
+        guard pathSatisfied != false else { return false }
+        switch local {
+        case .missing: break
+        case .invalid: return false
+        case .ipv4(let ip, _): guard ip == source else { return false }
+        }
+        switch remote {
+        case .missing: return true
+        case .invalid: return false
+        case .ipv4(let ip, let actualPort): return ip == target && actualPort == port
+        }
+    }
+}
+
 #if os(iOS)
 import Network
 import Darwin
@@ -132,6 +152,26 @@ import Darwin
         guard case let .hostPort(host,port)?=endpoint,case let .ipv4(address)=host,address.rawValue.count==4 else {return nil}
         return (address.rawValue.reduce(UInt32(0)){($0<<8)|UInt32($1)},port.rawValue)
     }
+    // Interpret only actual IPv4 or canonical numeric host metadata.
+    private func readyEndpoint(_ endpoint:NWEndpoint?)->TCPReadyEvidence56.Endpoint {
+        guard let endpoint else {return .missing}
+        if let value=ipv4Endpoint(endpoint) {return .ipv4(value.0,value.1)}
+        if case let .hostPort(host,port)=endpoint,case let .name(name,_)=host,
+           let ip=parse(name) {return .ipv4(ip,port.rawValue)}
+        return .invalid
+    }
+    private func readyReachable(_ slot:Slot)->Bool {
+        guard let connection=slot.connection else {return false}
+        let path=connection.currentPath
+        let local=readyEndpoint(path?.localEndpoint), remote=readyEndpoint(path?.remoteEndpoint)
+        let ok=TCPReadyEvidence56.accepts(pathSatisfied:path.map{$0.status == .satisfied},
+            local:local,remote:remote,source:slot.request.source,target:slot.request.ip,
+            port:UInt16(slot.request.port))
+        if ok && (local == .missing || remote == .missing) {
+            journal.add(.info,"TCP ready; thiếu metadata endpoint, chỉ ghi nhận ứng viên trong phạm vi đã xác minh")
+        }
+        return ok
+    }
     private func endpointsMatch(_ slot:Slot)->Bool {
         guard let path=slot.connection?.currentPath,path.status == .satisfied,
               let local=ipv4Endpoint(path.localEndpoint),let remote=ipv4Endpoint(path.remoteEndpoint) else {return false}
@@ -149,8 +189,10 @@ import Darwin
         guard !closureUncertain,current(slot.request)==slot.pinnedRoute else {apply(slot.lifecycle.stop(.routeUnverified),slot);return}
         switch state {
         case .ready:
-            let match=endpointsMatch(slot)
-            if !match {journal.add(.failure,"TCP NWConnection endpoint không khớp hoặc chưa xác minh")}
+            // Same .ready reachability signal as the accepted print transport.
+            // current(request) was checked above and is checked again after close.
+            let match=readyReachable(slot)
+            if !match {journal.add(.failure,"TCP ready nhưng metadata đường truyền mâu thuẫn")}
             apply(slot.lifecycle.result(match ? .open : .routeUnverified,verified:match),slot)
         case .waiting(let error):
             // Network.framework may recover waiting routes within the same deadline.
