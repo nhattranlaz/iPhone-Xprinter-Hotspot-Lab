@@ -1,0 +1,41 @@
+import Foundation
+@main struct LifecycleCases54 {
+    static func main() {
+        var count=0
+        func check(_ label:String,_ ok:Bool){precondition(ok,label);count+=1;print("PASS \(label)")}
+        var p=TCPProbeLifecycle54(started:0,deadline:15000)
+        check("initial begin",p.begin(now:0) && p.attempts==1 && p.phase == .connecting)
+        check("overlap blocked",!p.begin(now:1))
+        check("ready requests cancel not report",p.result(.open,verified:true) == .cancel && p.phase == .closing)
+        check("duplicate ready ignored",p.result(.open,verified:true) == .none)
+        check("only closed releases candidate",p.closed(now:1) == .report(.open,true) && p.phase == .finished)
+        check("duplicate close ignored",p.closed(now:2) == .none && !p.begin(now:2))
+        var r=TCPProbeLifecycle54(started:0,deadline:15000)
+        _=r.begin(now:0)
+        check("unreachable closes first",r.result(.unreachable,verified:false,code:EHOSTUNREACH) == .cancel && !r.begin(now:1))
+        check("closed allows bounded retry",r.closed(now:2) == .retry(2500) && r.phase == .backoff)
+        check("retry opens second attempt",r.begin(now:2502) && r.attempts==2)
+        _=r.result(.open,verified:true)
+        check("recovered candidate after close",r.closed(now:2503) == .report(.open,true))
+        var d=TCPProbeLifecycle54(started:0,deadline:15000);_=d.begin(now:0);_=d.result(.denied,verified:false,code:EACCES)
+        check("denial never retries",d.closed(now:1) == .report(.denied,false))
+        var f=TCPProbeLifecycle54(started:0,deadline:15000);_=f.begin(now:0);_=f.result(.refused,verified:true,code:ECONNREFUSED)
+        check("refused never retries",f.closed(now:1) == .report(.refused,true))
+        var c=TCPProbeLifecycle54(started:0,deadline:15000);_=c.begin(now:0);_=c.result(.unreachable,verified:false,code:EHOSTDOWN)
+        check("cancel while closing suppresses retry",c.stop() == .none && c.closed(now:1) == .report(.timeout,false))
+        var b=TCPProbeLifecycle54(started:0,deadline:15000);_=b.begin(now:0);_=b.result(.unreachable,verified:false,code:EHOSTDOWN);_=b.closed(now:1)
+        check("cancel during backoff terminal",b.stop() == .report(.timeout,false) && !b.begin(now:3000))
+        var late=TCPProbeLifecycle54(started:0,deadline:15000);_=late.begin(now:0);_=late.result(.open,verified:true)
+        check("late close cannot confirm candidate",late.closed(now:15000) == .report(.timeout,false))
+        var q=TCPProbeLifecycle54(started:0,deadline:15000);_=q.begin(now:0);_=q.result(.open,verified:true)
+        check("uncertain close quarantine",q.closeExpired() == .quarantine && q.phase == .quarantined)
+        check("late callback cannot release quarantine",q.closed(now:3) == .none && !q.begin(now:4))
+        var lost=TCPProbeLifecycle54(started:0,deadline:15000);_=lost.begin(now:0)
+        check("route loss cancels",lost.stop(.routeUnverified) == .cancel && lost.closed(now:1) == .report(.routeUnverified,false))
+        var unsolicited=TCPProbeLifecycle54(started:0,deadline:15000);_=unsolicited.begin(now:0)
+        check("unsolicited cancel is not success",unsolicited.closed(now:1) == .report(.timeout,false))
+        var expired=TCPProbeLifecycle54(started:0,deadline:10)
+        check("deadline prevents new connection",!expired.begin(now:10) && expired.stop() == .report(.timeout,false))
+        print("TOTAL LIFECYCLE54 \(count)/20");precondition(count==20)
+    }
+}

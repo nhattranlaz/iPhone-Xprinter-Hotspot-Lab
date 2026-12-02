@@ -1,0 +1,21 @@
+PASS initial begin
+PASS overlap blocked
+PASS ready requests cancel not report
+PASS duplicate ready ignored
+PASS only closed releases candidate
+PASS duplicate close ignored
+PASS unreachable closes first
+PASS closed allows bounded retry
+PASS retry opens second attempt
+PASS recovered candidate after close
+PASS denial never retries
+PASS refused never retries
+PASS cancel while closing suppresses retry
+PASS cancel during backoff terminal
+PASS late close cannot confirm candidate
+PASS uncertain close quarantine
+PASS late callback cannot release quarantine
+PASS route loss cancels
+PASS unsolicited cancel is not success
+PASS deadline prevents new connection
+TOTAL LIFECYCLE54 20/20

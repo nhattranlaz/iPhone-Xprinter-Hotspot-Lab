@@ -1,0 +1,32 @@
+{
+  "baseline": "8c55bff69331f9fb4c6e762d9c916e41e45af097",
+  "wwt2_read_only": {
+    "release_source": "ea8d19c26d295ce74de865b9e327e2a6aaec4b04",
+    "v756_head": "384764bdb488c43b0d6b37a502ee3e57fcb78866",
+    "transport_blob": "70df8f238e21f6be325cdbb55c964c2ff017c259",
+    "app_blob": "a868b0a7fc3e5637b8d77f2eb776c89642fc832b",
+    "config_blob": "d59988779f4c6fed1d02edaaa1a7292613466e28",
+    "changed": false
+  },
+  "actual": {
+    "v1_replay": 134,
+    "recovery_replay": 93,
+    "new_lifecycle": 20,
+    "total": 247
+  },
+  "source_blob": "20e546fdf1fa9cb1602cf844a3d6465a1b1367ee",
+  "source_sha256": "242458a9000d56b91b2f864f4f01e077594f106e6d84428656b15a00aa4791ca",
+  "test_blob": "8b4354a304020fa909bd3b20a65ed9e3bcc1a2b8",
+  "log_blob": "3a40ab6f1279f95ab5cf735ba4a7ff23c22214c1",
+  "log_sha256": "a6624ae3623ba1dfb897e35fa3aefea482659a8c49b36d52dac65f34d3c121f0",
+  "model_raw_sha1": "1f53674ac9666a0c33b0d5a0c39dc93df30ed2aa",
+  "model_raw_bytes": 22885,
+  "local_source_test_blobs": 25,
+  "log_hash_matches": 10,
+  "prior_evidence_unchanged": 72,
+  "native_syntax": "PASS",
+  "native_sdk": "NOT RUN",
+  "native_tcp": "NOT RUN",
+  "device": "NOT RUN",
+  "release_authorized": false
+}
