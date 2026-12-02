@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-02 ICT",
+  "source": "Owner report",
+  "reference_provisioning_same_iphone_hotspot": "PASS",
+  "app_test_print": "PASS",
+  "app_own_provisioning": "FAIL (prior log)",
+  "cut_paper": "missing",
+  "manual_reconnect_vs_search": "unspecified",
+  "profile_persistence": "not independently confirmed",
+  "wireless_link_wire_protocol": "unknown",
+  "printer_source_blob": "0f399bcdb2326467f8c8140e9935a43ce898ea85",
+  "source_changed": false
+}
