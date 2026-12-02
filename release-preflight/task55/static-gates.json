@@ -1,0 +1,112 @@
+{
+  "source": "1d164cdea26dffb35dfedabdc790497dcf52e2c9",
+  "workflow": ".github/workflows/xprinter-v1-build11.yml",
+  "previous_workflow": ".github/workflows/xprinter-v1-build10.yml",
+  "previous_run": 46809368534,
+  "checks": [
+    {
+      "name": "manual only",
+      "pass": true
+    },
+    {
+      "name": "source pin",
+      "pass": true
+    },
+    {
+      "name": "build 11",
+      "pass": true
+    },
+    {
+      "name": "first run both jobs",
+      "pass": true
+    },
+    {
+      "name": "first attempt both jobs",
+      "pass": true
+    },
+    {
+      "name": "public only",
+      "pass": true
+    },
+    {
+      "name": "explicit confirmation",
+      "pass": true
+    },
+    {
+      "name": "inventory includes prior builds",
+      "pass": true
+    },
+    {
+      "name": "standard runners",
+      "pass": true
+    },
+    {
+      "name": "current regression gate",
+      "pass": true
+    },
+    {
+      "name": "all component totals",
+      "pass": true
+    },
+    {
+      "name": "current native gate",
+      "pass": true
+    },
+    {
+      "name": "source protected",
+      "pass": true
+    },
+    {
+      "name": "18 Swift paths",
+      "pass": true
+    },
+    {
+      "name": "release verifier",
+      "pass": true
+    },
+    {
+      "name": "signing and entitlement",
+      "pass": true
+    },
+    {
+      "name": "metadata",
+      "pass": true
+    },
+    {
+      "name": "same-job SHA",
+      "pass": true
+    },
+    {
+      "name": "one upload",
+      "pass": true
+    },
+    {
+      "name": "no artifact/cache",
+      "pass": true
+    },
+    {
+      "name": "no obsolete source",
+      "pass": true
+    },
+    {
+      "name": "ordered gates",
+      "pass": true
+    },
+    {
+      "name": "private key cleanup",
+      "pass": true
+    },
+    {
+      "name": "upload first-run guard",
+      "pass": true
+    }
+  ],
+  "local_replay": 247,
+  "source_test_blob_matches": 25,
+  "log_matches": 10,
+  "model_sha1": "1f53674ac9666a0c33b0d5a0c39dc93df30ed2aa",
+  "native": "syntax only; Apple SDK pending",
+  "asc_inventory": "pending Owner attestation",
+  "release": "not started",
+  "ipa_sha256": null
+}

@@ -1,10 +1,10 @@
-# Task 52: sole V1 source; one manual dispatch, no automatic retry.
-name: Xprinter V1 Build 10 TestFlight
+# Task 55: V1 + WWT2 TCP parity; one manual dispatch, no automatic retry.
+name: Xprinter V1 Build 11 TestFlight
 on:
   workflow_dispatch:
     inputs:
       confirm_release:
-        description: "ASC 2.0: Build 10 chưa dùng, không delivery chờ, xác nhận miễn phí và chỉ chạy một lần"
+        description: "ASC 2.0: Build 11 chưa dùng, không delivery chờ, xác nhận miễn phí và chỉ chạy một lần"
         required: true
         type: boolean
         default: false
@@ -19,8 +19,8 @@ concurrency:
   cancel-in-progress: false
 env:
   IOS_BUNDLE_ID: com.nhattranlaz.xprinterhotspotlab
-  APPROVED_SHA: 'f0f131eaa26f68f2f7a5d0817a6b240ffe244d40'
-  BUILD_NUMBER: '10'
+  APPROVED_SHA: '1d164cdea26dffb35dfedabdc790497dcf52e2c9'
+  BUILD_NUMBER: '11'
   SEEN_BUILDS: ${{ inputs.seen_builds }}
 jobs:
   linux_regression:
@@ -44,7 +44,7 @@ jobs:
           from verify_release import candidate_check
           seen=json.loads(os.environ['SEEN_BUILDS'])
           candidate_check(os.environ['BUILD_NUMBER'],seen)
-          if not set(map(str,range(4,10))).issubset(seen):
+          if not set(map(str,range(4,11))).issubset(seen):
               raise SystemExit('BLOCKED: incomplete historical build inventory')
           print('PASS Owner-attested inventory; not independent ASC API verification')
           PY
@@ -54,28 +54,22 @@ jobs:
           test "$(git hash-object clean-discovery-app/CleanDiscoveryApp.swift)" = f426306c7b4e8001bafb72541d6ddf501aa74a90
           test "$(git hash-object clean-discovery-app/V1DarwinUDP.swift)" = 716af46e54dc09f70d3639b13d9bddbd40ce8639
           test "$(git hash-object clean-discovery-app/PrinterTCPClient35.swift)" = 161b788a3259725b65937ab89267f52f67e76835
-          test "$(git hash-object clean-discovery-app/HotspotDiscovery46.swift)" = cb0578bbf6f8e45bc9189349474f2c3711c8108e
+          test "$(git hash-object clean-discovery-app/HotspotDiscovery46.swift)" = 20e546fdf1fa9cb1602cf844a3d6465a1b1367ee
+          test "$(git hash-object lab-discovery/Sources/Discovery.swift)" = 3f9bc65c5c12992e6646ec96b4b8c8dc3a5c2da3
+          test "$(git hash-object lab-discovery/Sources/AdapterDriver.swift)" = 475306a3ac671bd90ff5b642084813c0a62f48f9
+          test "$(git hash-object clean-discovery-app/ESPTouchV1.swift)" = b4b4319d5fe72e1b1e747d02cd98b74ee4843575
+          test "$(git hash-object clean-discovery-app/WiFiKeychain44.swift)" = d4201fd96185a6475b4a30b257ed2fd70b0ed272
           test "$(git hash-object clean-discovery-project.yml)" = 093a7b667ecfb391857d8cefcbf897e39840450f
           test "$(grep -Ec '^      - [^ ]+\.swift$' clean-discovery-project.yml)" = 18
-      - name: Re-run all 134 V1 worker model and printer cases
+      - name: Re-run all 247 current V1 recovery model and TCP lifecycle assertions
         run: |
           set -euo pipefail
           swiftc --version
-          bash release-preflight/task51/replay.sh | tee "$RUNNER_TEMP/current134.log"
-          grep -Fx 'TOTAL TASK51 134/134' "$RUNNER_TEMP/current134.log"
-      - name: Re-run retained connection and Discovery regression
-        run: |
-          set -euo pipefail
-          A=clean-discovery-app
-          L=lab-discovery/Sources
-          swiftc -swift-version 5 "$A/ConnectionSupport46.swift" release-preflight/task44/main.swift -o "$RUNNER_TEMP/policy"
-          "$RUNNER_TEMP/policy" | tee "$RUNNER_TEMP/policy.log"
-          cmp "$RUNNER_TEMP/policy.log" release-preflight/task44/result.log
-          swiftc -swift-version 5 -parse-as-library "$L/Discovery.swift" "$L/AdapterDriver.swift" "$A/RuntimeOwnership34.swift" "$A/ConnectionSupport46.swift" release-preflight/task45/CoreCases.swift -o "$RUNNER_TEMP/core"
-          "$RUNNER_TEMP/core" | tee "$RUNNER_TEMP/core.log"
-          cmp "$RUNNER_TEMP/core.log" release-preflight/task45/core.log
-          grep -Fx 'TOTAL CORE45 39/39' "$RUNNER_TEMP/core.log"
-          echo 'CURRENT RETAINED CONNECTION AND DISCOVERY PASS'
+          bash release-preflight/task54/replay.sh | tee "$RUNNER_TEMP/current247.log"
+          grep -Fx 'TOTAL TASK51 134/134' "$RUNNER_TEMP/current247.log"
+          grep -Fx 'TOTAL TASK53 RECOVERY 93/93' "$RUNNER_TEMP/current247.log"
+          grep -Fx 'TOTAL LIFECYCLE54 20/20' "$RUNNER_TEMP/current247.log"
+          grep -Fx 'TOTAL TASK54 247/247; native syntax only' "$RUNNER_TEMP/current247.log"
   package:
     needs: linux_regression
     if: success() && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/clean-connection' && github.event.repository.private == false && github.run_number == '1' && github.run_attempt == '1' && inputs.confirm_release == true
@@ -121,8 +115,9 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
           test "$(grep -Ec '^      - [^ ]+\.swift$' clean-discovery-project.yml)" = 18
-          bash release-preflight/task51/native-sdk-gate.sh | tee "$RUNNER_TEMP/native-sdk.log"
+          bash release-preflight/task54/native-sdk-gate.sh | tee "$RUNNER_TEMP/native-sdk.log"
           grep -Fx 'APPLE SDK V1 TYPECHECK PASS' "$RUNNER_TEMP/native-sdk.log"
+          grep -Fx 'APPLE SDK TCP54 TYPECHECK PASS' "$RUNNER_TEMP/native-sdk.log"
       - name: Install XcodeGen
         run: brew install xcodegen
       - name: Generate clean app icons
@@ -152,7 +147,7 @@ jobs:
           from pathlib import Path
           p = Path('clean-discovery-app/Info.plist')
           info = plistlib.loads(p.read_bytes())
-          info['XPLReleaseMode'] = 'owner-v1-only'
+          info['XPLReleaseMode'] = 'owner-v1-nw-tcp'
           info['XPLApprovedSource'] = os.environ['APPROVED_SHA']
           p.write_bytes(plistlib.dumps(info))
           PY
@@ -202,7 +197,7 @@ jobs:
           cp "$RUNNER_TEMP/profile.mobileprovision" "$HOME/Library/MobileDevice/Provisioning Profiles/$UUID.mobileprovision"
           echo "PROFILE_UUID=$UUID" >> "$GITHUB_ENV"
           echo "PROFILE_NAME=$PROFILE_NAME" >> "$GITHUB_ENV"
-      - name: Archive ESP-Touch V1 app
+      - name: Archive ESP-Touch V1 and TCP reconnect app
         env:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
@@ -244,7 +239,7 @@ jobs:
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist")" = "com.nhattranlaz.xprinterhotspotlab"
           python3 release-preflight/verify_icon.py --info "$APP/Info.plist"
           /usr/libexec/PlistBuddy -c 'Print :NSLocalNetworkUsageDescription' "$APP/Info.plist" >/dev/null
-          test "$(/usr/libexec/PlistBuddy -c 'Print :XPLReleaseMode' "$APP/Info.plist")" = 'owner-v1-only'
+          test "$(/usr/libexec/PlistBuddy -c 'Print :XPLReleaseMode' "$APP/Info.plist")" = 'owner-v1-nw-tcp'
           test "$(/usr/libexec/PlistBuddy -c 'Print :XPLApprovedSource' "$APP/Info.plist")" = "$APPROVED_SHA"
           test -x "$APP/XprinterDiscoveryLab"
           codesign --verify --deep --strict --verbose=2 "$APP"
