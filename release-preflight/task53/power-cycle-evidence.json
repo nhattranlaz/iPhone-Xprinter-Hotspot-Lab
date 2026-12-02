@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-02 ICT",
+  "source": "Owner report",
+  "printer_and_hotspot_power_cycle": "PASS",
+  "wwt2_print_after_restart": "PASS",
+  "automatic_rejoin": "PASS (Owner observation, no new provisioning reported)",
+  "exact_ip": "not supplied",
+  "lab_reconnect_latest": "not retested in latest report",
+  "lab_search_latest": "not retested in latest report",
+  "source_change": false,
+  "next": "XPRINTER-RECONNECT-INTEGRATION-54; read-only WWT2 transport comparison"
+}
