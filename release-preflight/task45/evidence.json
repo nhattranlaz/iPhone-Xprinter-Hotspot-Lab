@@ -1,0 +1,25 @@
+{
+  "baseline": "99d8b8eb5b408460c413671eb234d56396564f6e",
+  "swift": "6.2.1 Linux",
+  "actual": {
+    "rerun": 17,
+    "new_core": 39,
+    "total": 56
+  },
+  "exact_sources": {
+    "Discovery.swift": "cb8c6bd86f1535a32fe4285190ceab23657607ee",
+    "AdapterDriver.swift": "475306a3ac671bd90ff5b642084813c0a62f48f9",
+    "RuntimeOwnership34.swift": "e2f6b31d6f50997c28eec91b5f71d65887965f4b",
+    "ConnectionSupport44.swift": "e3c7de1051dbfb8b17be1b81f3020a7806094311"
+  },
+  "core_log_sha256": "d681e21acd4c48af18b2b101033a4c359c28f641ddc5a31132d42c7d21070389",
+  "prior_evidence_files_unchanged": 53,
+  "swift_target_paths": 25,
+  "model_gate": "24 expected, NOT RUN",
+  "apple_sdk": "NOT RUN",
+  "keychain_device": "NOT RUN",
+  "physical": "Build8 FAIL, no new test",
+  "app_code_changed": false,
+  "workflow_changed": false,
+  "release_authorized": false
+}

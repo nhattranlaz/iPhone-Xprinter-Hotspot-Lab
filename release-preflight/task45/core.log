@@ -1,0 +1,40 @@
+PASS empty profile no startup probe
+PASS missing IP prompts search
+PASS manual IP overrides saved
+PASS reject nonlocal manual IP
+PASS manual reconnect owns TCP
+PASS exact manual target no payload
+PASS TCP blocks UDP and print
+PASS TCP open is only candidate
+PASS unique IP prefill
+PASS print requires selected candidate
+PASS explicit trial starts
+PASS no save before paper
+PASS paper saves first IP
+PASS live lease distinct from profile
+PASS new driver restores saved IP not ready
+PASS restored IP fallback
+PASS saved probe one target
+PASS failed probe preserves saved IP
+PASS no same foreground repeat
+PASS genuine return rearms saved probe
+PASS return candidate not automatic print
+PASS independent search starts without password
+PASS scan stays within dynamic subnet
+PASS multiple candidates require selection
+PASS chosen candidate eligible
+PASS second trial can start
+PASS aborted confirmation preserves old IP
+PASS reconnect new candidate explicitly
+PASS new candidate not saved before print
+PASS confirmed new IP replaces old
+PASS restart restores new IP
+PASS ambiguous routes fail closed
+PASS permission denial test starts
+PASS denial preserves profile
+PASS provision owns exclusively
+PASS sent timeout allows one discovery handoff
+PASS uncertain UDP closure blocks TCP
+PASS log distinguishes acceptance and timeout
+PASS bounded log copy
+TOTAL CORE45 39/39
