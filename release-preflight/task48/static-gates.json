@@ -1,0 +1,116 @@
+{
+  "source": "684985cdba4e3c144ee539732bb60c2308264e9d",
+  "checks": [
+    {
+      "name": "manual only",
+      "pass": true
+    },
+    {
+      "name": "source pin",
+      "pass": true
+    },
+    {
+      "name": "build 9",
+      "pass": true
+    },
+    {
+      "name": "run 8 both jobs",
+      "pass": true
+    },
+    {
+      "name": "attempt 1 both jobs",
+      "pass": true
+    },
+    {
+      "name": "public only",
+      "pass": true
+    },
+    {
+      "name": "owner confirmation",
+      "pass": true
+    },
+    {
+      "name": "ASC inventory",
+      "pass": true
+    },
+    {
+      "name": "standard runners",
+      "pass": true
+    },
+    {
+      "name": "dependency",
+      "pass": true
+    },
+    {
+      "name": "historical 468",
+      "pass": true
+    },
+    {
+      "name": "historical 459",
+      "pass": true
+    },
+    {
+      "name": "current 415",
+      "pass": true
+    },
+    {
+      "name": "current 79",
+      "pass": true
+    },
+    {
+      "name": "current 37",
+      "pass": true
+    },
+    {
+      "name": "native SDK",
+      "pass": true
+    },
+    {
+      "name": "171 macOS",
+      "pass": true
+    },
+    {
+      "name": "release tests",
+      "pass": true
+    },
+    {
+      "name": "signed multicast",
+      "pass": true
+    },
+    {
+      "name": "metadata",
+      "pass": true
+    },
+    {
+      "name": "same digest",
+      "pass": true
+    },
+    {
+      "name": "single upload",
+      "pass": true
+    },
+    {
+      "name": "no artifact cache",
+      "pass": true
+    },
+    {
+      "name": "legacy flags off",
+      "pass": true
+    },
+    {
+      "name": "signing fail closed",
+      "pass": true
+    },
+    {
+      "name": "source stage order",
+      "pass": true
+    }
+  ],
+  "actual_new_runtime_tests": 0,
+  "apple_sdk": "pending runner",
+  "signing": "pending runner",
+  "ipa_sha256": null,
+  "asc_inventory": "pending fresh owner attestation",
+  "dispatch": "not available",
+  "release": "not started"
+}
