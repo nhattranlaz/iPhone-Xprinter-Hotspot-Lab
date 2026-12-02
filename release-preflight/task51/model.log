@@ -1,0 +1,35 @@
+PASS initial no transport
+PASS missing IP hint
+PASS invalid IP blocked
+PASS manual TCP only
+PASS candidate prefill not identity
+PASS paper required
+PASS profile really persisted
+PASS foreground IP prefill
+PASS search independent
+PASS search fills IP
+PASS invalid fields no writes
+PASS V1 tap saves mock keychain and opens
+PASS credential retained
+PASS UDP excludes discovery and print
+PASS worker sends
+PASS V1 and RF uncertainty logged
+PASS worker ACK closure
+PASS ACK one targeted TCP probe
+PASS no duplicate handoff
+PASS ACK not proof of printer
+PASS log excludes credentials
+PASS timeout fixture sent
+PASS V1 timeout
+PASS timeout handoff and keychain error
+PASS saved IP startup
+PASS saved probe only
+PASS denial preserves IP
+PASS restore once no UDP
+PASS worker denial
+PASS permission hint no handoff
+PASS background no automatic replay
+PASS route loss
+PASS route loss no discovery
+PASS quarantine blocks all
+TOTAL MODEL51 34/34

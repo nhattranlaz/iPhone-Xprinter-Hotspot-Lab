@@ -1,0 +1,244 @@
+{
+  "baseline": "31c0c095662d7ce55ab84b30c2a20f21d81bfedf",
+  "actual": {
+    "rerun": 83,
+    "new_worker": 17,
+    "new_model": 34,
+    "total": 134,
+    "repeat_runs_not_counted": 2
+  },
+  "model_raw_sha1": "1f53674ac9666a0c33b0d5a0c39dc93df30ed2aa",
+  "model_raw_bytes": 22885,
+  "native_source": "716af46e54dc09f70d3639b13d9bddbd40ce8639",
+  "native_syntax": "PASS",
+  "native_sdk": "NOT RUN",
+  "native_socket": "NOT RUN",
+  "device": "NOT RUN",
+  "prior_evidence_files_unchanged": 65,
+  "audited_source_files": [
+    {
+      "path": "ExportOptions.plist",
+      "blob": "5db554572a99a3fb0ed608161c67b2903e57a85a"
+    },
+    {
+      "path": "clean-discovery-app/AutoHotspotRoute42.swift",
+      "blob": "41c5e98a38a60fd04eac9eae8e5f3a626289b823"
+    },
+    {
+      "path": "clean-discovery-app/CleanDiscovery-Bridging-Header.h",
+      "blob": "482367519e666a73c741abcbf3791ae7c1b5a947"
+    },
+    {
+      "path": "clean-discovery-app/CleanDiscoveryApp.swift",
+      "blob": "f426306c7b4e8001bafb72541d6ddf501aa74a90"
+    },
+    {
+      "path": "clean-discovery-app/ConnectionSupport46.swift",
+      "blob": "866198944b40bda9f6fed4ec531cf2ac52c5b2e8"
+    },
+    {
+      "path": "clean-discovery-app/ESPTouchV1.swift",
+      "blob": "b4b4319d5fe72e1b1e747d02cd98b74ee4843575"
+    },
+    {
+      "path": "clean-discovery-app/HotspotDiscovery46.swift",
+      "blob": "cb0578bbf6f8e45bc9189349474f2c3711c8108e"
+    },
+    {
+      "path": "clean-discovery-app/Info.plist",
+      "blob": "66d7de5270d036f2640d00828d9142ec82211f9c"
+    },
+    {
+      "path": "clean-discovery-app/PrinterTCPClient35.swift",
+      "blob": "161b788a3259725b65937ab89267f52f67e76835"
+    },
+    {
+      "path": "clean-discovery-app/ProtocolParity46.swift",
+      "blob": "6803def4102e3cc5c17dfc413df7dddf02039564"
+    },
+    {
+      "path": "clean-discovery-app/ProvisionContract33.swift",
+      "blob": "5de3ac9374d04ce2b4748e61f1e447845a5f9889"
+    },
+    {
+      "path": "clean-discovery-app/RuntimeOwnership34.swift",
+      "blob": "e2f6b31d6f50997c28eec91b5f71d65887965f4b"
+    },
+    {
+      "path": "clean-discovery-app/V1DarwinUDP.swift",
+      "blob": "d620c727824bdb46cb3d2a8a6ff366f3b6d78193"
+    },
+    {
+      "path": "clean-discovery-app/V1HostOwner.swift",
+      "blob": "f312970c35a755ee8685522fdc963dc556ed35ec"
+    },
+    {
+      "path": "clean-discovery-app/V1HostSession.swift",
+      "blob": "92f664ee9cce62c1f14cb330d3f27309b2acf860"
+    },
+    {
+      "path": "clean-discovery-app/V1ProvisionEngine.swift",
+      "blob": "fe58c6f50ed3ef4499eab4db5806706dd29ce917"
+    },
+    {
+      "path": "clean-discovery-app/V1RouteResolver.swift",
+      "blob": "82c9ba03b2746afcf7439aeeed920dc3854fc503"
+    },
+    {
+      "path": "clean-discovery-app/WiFiKeychain44.swift",
+      "blob": "d4201fd96185a6475b4a30b257ed2fd70b0ed272"
+    },
+    {
+      "path": "clean-discovery-project.yml",
+      "blob": "093a7b667ecfb391857d8cefcbf897e39840450f"
+    },
+    {
+      "path": "lab-discovery/AdapterTests/main.swift",
+      "blob": "d0223f470aeed346fac5d92b9e189c2a3d671990"
+    },
+    {
+      "path": "lab-discovery/AppTests/main.swift",
+      "blob": "831ec1e6d35c6782e350f94e46a8ea4be4d5fb44"
+    },
+    {
+      "path": "lab-discovery/Platform/XPLInterface.c",
+      "blob": "d1b4b0d9535d89959d2deb390daa0a0841895497"
+    },
+    {
+      "path": "lab-discovery/Platform/XPLInterface.h",
+      "blob": "74e9e1b55584265d86e3f1196ecdf650a5fb4ed3"
+    },
+    {
+      "path": "lab-discovery/Sources/AdapterDriver.swift",
+      "blob": "475306a3ac671bd90ff5b642084813c0a62f48f9"
+    },
+    {
+      "path": "lab-discovery/Sources/Discovery.swift",
+      "blob": "cb8c6bd86f1535a32fe4285190ceab23657607ee"
+    },
+    {
+      "path": "lab-discovery/Tests/main.swift",
+      "blob": "158bdf73935dcc59a9920859f4adbfcf6c8cd3e9"
+    },
+    {
+      "path": "lab-esptouch/host-29/DarwinHostInventory.swift",
+      "blob": "4942183787ed85ce902e09e3e392aec66c2c542f"
+    },
+    {
+      "path": "lab-esptouch/netmask-39/DecoderTests.c",
+      "blob": "ff0976f5a832af66ae04e8bc8a6aaadcc6464a1d"
+    },
+    {
+      "path": "lab-esptouch/netmask-39/SwiftDecoderTests.swift",
+      "blob": "3604c1e844233c324854ba98ca341d2d0f07865d"
+    },
+    {
+      "path": "lab-esptouch/netmask-39/XPLDarwinIPv4.h",
+      "blob": "a84e39f68add2228908f1ef9a08fcfc6b943a73c"
+    },
+    {
+      "path": "lab-esptouch/netmask-39/module.modulemap",
+      "blob": "5db40b256cb39ac07ad35afe3237bf5ae1b37c87"
+    },
+    {
+      "path": "lab-ui/ui-32/PolicyCases.swift",
+      "blob": "7b00c31b7dc062e2171ce8355b218b84525cc794"
+    },
+    {
+      "path": "lab-ui/ui-34/OwnershipCases.swift",
+      "blob": "fd466442b4c3940a38932c0e1d4cc11c1c189491"
+    },
+    {
+      "path": "lab-ui/ui-35/IntegrationCases.swift",
+      "blob": "b45b84bc3ad376549cd2bc8c9f32f2b2c3a543f2"
+    },
+    {
+      "path": "lab-ui/ui-35/PrintCases.swift",
+      "blob": "7bf42d0e0e06a81a5a03d20b32e02b290b90edc2"
+    },
+    {
+      "path": "lab-ui/ui-36/DriverIntegrationCases.swift",
+      "blob": "bec04d236bbc775bb94fd0076f2c7f78079dc234"
+    },
+    {
+      "path": "release-preflight/Multicast.entitlements",
+      "blob": "9e7ecc9f771bb910d438ee42c0e9581958dac458"
+    },
+    {
+      "path": "release-preflight/Update-MulticastProfile.ps1",
+      "blob": "f3994d29e1e7298e905858fb23fdb08368ece2bd"
+    },
+    {
+      "path": "release-preflight/task44/main.swift",
+      "blob": "0df45c400c34e0baeba0b94cc6a9e067a00111ae"
+    },
+    {
+      "path": "release-preflight/task45/CoreCases.swift",
+      "blob": "9c07fd3df2460e4aadb16d2a043a59aa2483ca77"
+    },
+    {
+      "path": "release-preflight/task45/apple-sdk-gate.sh",
+      "blob": "af94ef802c36659a19ba57892756bc005c795798"
+    },
+    {
+      "path": "release-preflight/task49/CutCases.swift",
+      "blob": "618e669764103c67ec5764de5754793a6661ae61"
+    },
+    {
+      "path": "release-preflight/task49/replay.sh",
+      "blob": "1b89591e3b21f897b12267ce16b0c52b24431737"
+    },
+    {
+      "path": "release-preflight/task50/SessionCases.swift",
+      "blob": "d18f2c57e3bc28ec9d5b438062e84acaf81b098d"
+    },
+    {
+      "path": "release-preflight/task50/main.swift",
+      "blob": "c8a24acbc370fb211ec1fb451b7475d5c658a5da"
+    },
+    {
+      "path": "release-preflight/task50/replay.sh",
+      "blob": "e936205da279d82865b3f149bb9f4e371c05c214"
+    },
+    {
+      "path": "release-preflight/test_verify_icon.py",
+      "blob": "2112eeda6689f1f9c03447f98d53331fcb1e467e"
+    },
+    {
+      "path": "release-preflight/test_verify_release.py",
+      "blob": "9b0e658458d72c0b1545cc3a3d59c5ea1df6389d"
+    },
+    {
+      "path": "release-preflight/verify_icon.py",
+      "blob": "39700ad5c2b9594f9207d3d6a6ee50688a3dae40"
+    },
+    {
+      "path": "release-preflight/verify_release.py",
+      "blob": "47c1836614e32403b4db17d7cd4db00a6b876715"
+    }
+  ],
+  "asset_manifests_read": 2,
+  "active_swift_paths": [
+    "clean-discovery-app/CleanDiscoveryApp.swift",
+    "clean-discovery-app/ProvisionContract33.swift",
+    "clean-discovery-app/ESPTouchV1.swift",
+    "clean-discovery-app/V1HostSession.swift",
+    "clean-discovery-app/V1RouteResolver.swift",
+    "clean-discovery-app/V1HostOwner.swift",
+    "clean-discovery-app/V1ProvisionEngine.swift",
+    "clean-discovery-app/V1DarwinUDP.swift",
+    "clean-discovery-app/RuntimeOwnership34.swift",
+    "lab-esptouch/host-29/DarwinHostInventory.swift",
+    "clean-discovery-app/ConnectionSupport46.swift",
+    "clean-discovery-app/ProtocolParity46.swift",
+    "clean-discovery-app/WiFiKeychain44.swift",
+    "clean-discovery-app/AutoHotspotRoute42.swift",
+    "lab-discovery/Sources/Discovery.swift",
+    "lab-discovery/Sources/AdapterDriver.swift",
+    "clean-discovery-app/HotspotDiscovery46.swift",
+    "clean-discovery-app/PrinterTCPClient35.swift"
+  ],
+  "worker_log": "ba306abe85ca0cdd111e882187545d7bd9c92afe",
+  "model_log": "8481ef4f03d0dfcb62b2190a65b104b7b4f34ede",
+  "release_authorized": false
+}

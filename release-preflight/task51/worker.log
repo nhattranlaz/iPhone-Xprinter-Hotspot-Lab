@@ -1,0 +1,18 @@
+PASS inactive rejected
+PASS invalid credentials rejected
+PASS start through actual engine
+PASS duplicate blocked
+PASS real serial timer sends
+PASS off UI thread
+PASS guide lengths exact
+PASS one address per guide group
+PASS no catch-up burst
+PASS valid ACK closes
+PASS ACK source passed to model
+PASS no sends after ACK
+PASS background cancels
+PASS no automatic resend
+PASS route loss closes
+PASS permission-related send failure
+PASS close uncertainty preserved
+TOTAL WORKER51 17/17
