@@ -1,0 +1,21 @@
+{
+  "baseline": "54ec5339423d773f595260483f3c7550f7429040",
+  "actual": {
+    "new": 23,
+    "rerun": 56,
+    "total": 79
+  },
+  "test_blob": "e7e39cd1e4c7aee5c72f8bfe5a1f0b2a20d981af",
+  "log_blob": "8b0da0ab6b570dc2f4b580d7b9a73893b5833b1f",
+  "log_sha256": "50e55511207f4236235670718944e31b6f640bd8eaf7debcd62369267b8e5bcd",
+  "prior_evidence_files": 55,
+  "source_checks": 10,
+  "target_swift_paths": 27,
+  "ui_unchanged": true,
+  "print_unchanged": true,
+  "workflow_unchanged": true,
+  "full_model": "NOT RUN; previous gate stale",
+  "native_sdk": "NOT RUN",
+  "device": "NOT RUN; Build8 physical FAIL",
+  "release_authorized": false
+}

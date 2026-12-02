@@ -13,7 +13,7 @@ import Security
     private let discovery: AppleDiscovery?
     private let profileStore: ProfileStore?
     // Owner task 42 authorizes one explicit user-triggered live V2 candidate.
-    private var hostOwner: HostRouteOwner?
+    private var hostOwner: HostRouteOwner46?
     private let journal=ConnectionLog44()
     @Published private(set) var logEntries: [ConnectionLog44.Entry] = []
     @Published var ipDraft=""
@@ -131,7 +131,7 @@ import Security
             }
         }
         if target != nil && hostOwner == nil {
-            hostOwner=HostRouteOwner(udp:DarwinHostUDP(journal:journal),inventory:DarwinHostInventory.read)
+            hostOwner=HostRouteOwner46(udp:DarwinHostUDP(journal:journal),inventory:DarwinHostInventory.read)
             hostOwner?.setForeground(foregrounded)
         }
         let decision=ProvisionDecision33.evaluate(ssid:ssid,password:password,active:foregrounded,busy:false,
@@ -159,18 +159,26 @@ import Security
         }
         publishOwnership()
     }
-    private func completeProvision(_ update: HostUpdate, owner: HostRouteOwner, allowHandoff: Bool) {
+    private func completeProvision(_ update: HostUpdate, owner: HostRouteOwner46, allowHandoff: Bool) {
         guard let token=runtimeToken else { return }
         let elapsed=max(0,AppleDiscovery.now()-provisionStarted)
         if !owner.active || (update.sentCount != lastSent && (lastSent < 0 || elapsed-lastSendLog >= 1000)) {
             lastSent=update.sentCount; lastSendLog=elapsed
             record(.info,"UDP gói gửi được hệ thống chấp nhận: \(update.sentCount); \(elapsed) ms; RF chưa xác minh")
         }
-        if owner.active && (update.status == .waiting || update.status == .sending) { return }
+        // A worker may reach terminal state between snapshot and UI polling.
+        // Never consume a still-active snapshot as a terminal handoff.
+        if update.status == .waiting || update.status == .sending { return }
         switch update.status {
         case .acknowledged: message="Đã nhận phản hồi; đang xác minh máy in."; record(.success,"Đã nhận ACK ESP-Touch; chưa xác nhận danh tính máy in")
         case .timeout: message="Hết thời gian cấp Wi-Fi. Xem nhật ký."; record(.failure,"Hết thời gian ESP-Touch, không nhận ACK")
-        case .failed(let error): message="Không thể cấp Wi-Fi. Xem nhật ký."; record(.failure,"ESP-Touch lỗi: \(error)")
+        case .failed(let error):
+            message="Không thể cấp Wi-Fi. Xem nhật ký."
+            record(.failure,"ESP-Touch lỗi: \(error)")
+            if case .os(_,let code)=error, LocalAccess46.permissionRelated(code) {
+                message="Kiểm tra quyền Mạng cục bộ, sau đó nhấn kết nối lại."
+                record(.failure,message)
+            }
         case .cancelled: message="Đã hủy cấp Wi-Fi."; record(.info,"Đã hủy phiên ESP-Touch")
         default: record(.info,"Phiên ESP-Touch kết thúc: \(update.status)")
         }

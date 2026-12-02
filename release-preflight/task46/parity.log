@@ -1,0 +1,24 @@
+PASS Hotspot /28 broadcast
+PASS Wi-Fi /24 broadcast
+PASS /23 crosses octet
+PASS /16 broadcast
+PASS /31 and /32 invalid
+PASS noncontiguous mask rejected
+PASS network and broadcast source rejected
+PASS zero mask rejected
+PASS permission hint not timeout
+PASS reentrant exact serial context
+PASS measured accepted intervals
+PASS concurrent journal bounded and ordered
+PASS copy snapshot consistent
+PASS inactive cannot open
+PASS route required before socket
+PASS V2 starts and falls back on occupied port
+PASS single session excludes second start
+PASS real timer sends without main actor
+PASS actual timer preserves encoder sequence
+PASS no catch-up packet bursts
+PASS ACK replies twice then closes
+PASS no packets after terminal close
+PASS background cancellation closes before sending
+TOTAL PARITY46 23/23
