@@ -1,0 +1,34 @@
+{
+  "baseline": "599c857657e6840846b1586232bc0aa729b8ca95",
+  "actual": {
+    "new_recovery": 27,
+    "adapter_regression": 27,
+    "core_regression": 39,
+    "total": 93
+  },
+  "source": {
+    "discovery": "3f9bc65c5c12992e6646ec96b4b8c8dc3a5c2da3",
+    "native": "f05549b8168a43b11169e35800e1030d3efa2a48"
+  },
+  "test_blob": "ce36119f8433bd4c51def75f59e4beca17cc6601",
+  "recovery_log": {
+    "blob": "69fb5be0f0b921205750367e9195c6c1a2a8bc1e",
+    "sha256": "044eac40a58cf054f4fd58dc5927671a6b5f85b2b14f35eba6c698727ba5a3c7"
+  },
+  "adapter_log": {
+    "blob": "efdac7d21d0439d953dc75feb3908a81f6aa8628",
+    "sha256": "57bc64dda1b3ea345cc0b25a4979e64848ca3735f2c23559942e84aa3818a105"
+  },
+  "core_log": {
+    "blob": "453c30f759118d6aa6804fa790fabace766d81a4",
+    "sha256": "d681e21acd4c48af18b2b101033a4c359c28f641ddc5a31132d42c7d21070389"
+  },
+  "prior_evidence": 70,
+  "protected_paths": 19,
+  "full_v1_134": "historical Build10 PASS; not rerun against changed Discovery",
+  "native_syntax": "PASS",
+  "native_sdk": "NOT RUN",
+  "native_tcp": "NOT RUN",
+  "device_rejoin": "unknown",
+  "release_authorized": false
+}

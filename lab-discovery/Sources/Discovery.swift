@@ -59,7 +59,37 @@ struct ProfileStore: Sendable {
     }
 }
 enum State: Equatable, Sendable { case idle, resolving, deferred, checkingPermission, searching, candidates, ready, permissionRequired, permissionUnknown, routeUnverified, noCandidate, incomplete, cancelled }
-enum ProbeResult: Sendable { case open, refused, timeout, denied, routeUnverified }
+enum ProbeResult: Sendable { case open, refused, timeout, unreachable, denied, routeUnverified }
+// Bounded TCP recovery; no Wi-Fi provisioning or printer payload.
+enum ReconnectPolicy53 {
+    static func window(permissionSweep: Bool, checking: Bool, total: Int, examined: Int, cached: Bool) -> Int {
+        if permissionSweep {
+            if total == 1 { return 15000 }
+            if checking && examined == 0 { return 5000 }
+            if total <= 13 { return 2000 }
+        }
+        return checking ? (permissionSweep ? 750 : 30000) : (cached && examined == 0 ? 1500 : 750)
+    }
+    static func classify(_ code: Int32) -> ProbeResult {
+        switch code {
+        case 0: return .open
+        case ECONNREFUSED: return .refused
+        case EACCES, EPERM: return .denied
+        case EHOSTDOWN, EHOSTUNREACH, ENETDOWN, ENETUNREACH: return .unreachable
+        default: return .timeout
+        }
+    }
+    // Delay is bounded by the original request deadline, never extends it.
+    // At most 6 attempts for a saved/manual target, 4 for initial search,
+    // and 3 for the remaining short probes. Never retry denied/refused.
+    static func retryDelay(result: ProbeResult, code: Int32, attempts: Int, window: Int, now: Int, deadline: Int) -> Int? {
+        guard result == .unreachable || (result == .timeout && code == ETIMEDOUT), attempts > 0 else { return nil }
+        let limit = window >= 10000 ? 6 : (window >= 4000 ? 4 : 3)
+        let delay = window >= 10000 ? 2500 : (window >= 4000 ? 1000 : 500)
+        guard attempts < limit, now < deadline, deadline-now > delay else { return nil }
+        return delay
+    }
+}
 struct Request: Equatable, Sendable {
     let epoch: UInt64; let ip: UInt32; let source: UInt32; let index: Int; let deadline: Int
     let port = 9100; let payload = Data()
@@ -98,7 +128,9 @@ struct Machine: Sendable {
         if now >= cutoff { end(state == .checkingPermission ? .permissionUnknown : .incomplete); return }
         let limit = state == .checkingPermission || cachedFirst ? 1 : 16
         while active.count < limit, !queue.isEmpty {
-            let ip=queue.removeFirst(), endTime=min(cutoff,now+(state == .checkingPermission ? (permissionSweep ? (examined == 0 ? 5000 : 750) : 30000) : (ip == profile?.host && examined == 0 ? 1500 : 750)))
+            let ip=queue.removeFirst()
+            let window=ReconnectPolicy53.window(permissionSweep:permissionSweep,checking:state == .checkingPermission,total:total,examined:examined,cached:ip == profile?.host)
+            let endTime=min(cutoff,now+window)
             active.insert(ip); deadlines[ip]=endTime
             requests.append(Request(epoch:epoch,ip:ip,source:c.source,index:c.index,deadline:endTime))
         }
@@ -115,7 +147,7 @@ struct Machine: Sendable {
         }
         let effective: ProbeResult = now >= deadline ? .timeout : result
         if state == .checkingPermission {
-            if effective == .timeout && permissionSweep && !queue.isEmpty { pump(now); return }
+            if (effective == .timeout || effective == .unreachable) && permissionSweep && !queue.isEmpty { pump(now); return }
             guard effective == .open || effective == .refused else { end(.permissionUnknown); return }
             state = .searching; cutoff=now+15000
         }

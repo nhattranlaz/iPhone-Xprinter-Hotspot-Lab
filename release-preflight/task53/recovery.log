@@ -1,0 +1,28 @@
+PASS subnet thirteen peers
+PASS host down distinguished
+PASS host unreachable distinguished
+PASS network down distinguished
+PASS access error distinguished
+PASS refused and timeout distinguished
+PASS manual recovery delay
+PASS manual six attempt cap
+PASS search short bounded delay
+PASS first search bounded delay
+PASS no extension beyond deadline
+PASS no retry access or refusal
+PASS unknown errors not retried
+PASS early timeout may retry
+PASS saved or manual request fifteen seconds
+PASS unreachable is not permission denial
+PASS full search cached IP first
+PASS unreachable advances search
+PASS small subnet longer probe
+PASS changed IP found as candidate
+PASS candidate not auto-confirmed
+PASS confirmed paper updates IP
+PASS denial stops all probes
+PASS cancel rejects late response
+PASS deadline rejects late candidate
+PASS large subnet keeps bounded short probes
+PASS direct authorized legacy gate unchanged
+TOTAL RECOVERY53 27/27

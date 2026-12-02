@@ -2,7 +2,7 @@
 import Darwin
 import Foundation
 
-// Task 46 replacement only for the current clean-discovery target. Use the same dynamic
+// Task 53: bounded TCP recovery on the current clean-discovery target. Use the same dynamic
 // BSD route candidate as provisioning; never require NWPath.availableInterfaces
 // to list the hosted bridge. TCP probes contain no printer payload.
 @MainActor final class AppleDiscovery {
@@ -13,7 +13,11 @@ import Foundation
         let request: Request
         var fd: Int32 = -1
         var cancelled = false
-        init(_ request: Request) { self.request = request }
+        let started: Int
+        var attempts = 0
+        var pinnedRoute: HostRoute?
+        var retryTask: Task<Void,Never>?
+        init(_ request: Request, now: Int) { self.request = request; started = now }
     }
     private var slots: [Slot] = []
     private(set) var closureUncertain = false
@@ -85,7 +89,7 @@ import Foundation
         } else { finish(slot,fallback,false) }
     }
     private func start(_ q: Request) {
-        let slot=Slot(q); slots.append(slot)
+        let slot=Slot(q,now:Self.now()); slots.append(slot)
         Task { @MainActor [weak self, weak slot] in
             guard let self, let slot else { return }
             await self.run(slot)
@@ -93,8 +97,11 @@ import Foundation
     }
     private func run(_ slot: Slot) async {
         let q=slot.request
+        guard slots.contains(where:{$0===slot}) else { return }
         guard !slot.cancelled, Self.now()<q.deadline else { finish(slot,.timeout,false); return }
-        guard !closureUncertain, let route=current(q) else { finish(slot,.routeUnverified,false); return }
+        guard !closureUncertain, slot.fd<0, let route=current(q),
+              slot.pinnedRoute == nil || slot.pinnedRoute == route else { finish(slot,.routeUnverified,false); return }
+        slot.pinnedRoute=route; slot.attempts+=1
         let fd=Darwin.socket(AF_INET,SOCK_STREAM,0)
         guard fd>=0 else { let code=errno; failure(slot,"socket",code,.timeout); return }
         slot.fd=fd
@@ -139,31 +146,67 @@ import Foundation
     }
     private func result(_ slot: Slot, _ code: Int32) {
         guard !slot.cancelled, Self.now()<slot.request.deadline else { finish(slot,.timeout,false); return }
-        guard current(slot.request) != nil, sourceMatches(slot) else { finish(slot,.routeUnverified,false); return }
-        if code != 0 && code != ECONNREFUSED { journal.add(.failure,"TCP \(format(slot.request.ip)): errno=\(code)") }
-        switch code {
-        case 0: finish(slot,peerMatches(slot) ? .open : .routeUnverified,peerMatches(slot))
-        case ECONNREFUSED: finish(slot,.refused,true)
-        case EACCES, EPERM: failure(slot,"connect",code,.timeout)
+        guard let route=current(slot.request), route==slot.pinnedRoute, sourceMatches(slot) else { finish(slot,.routeUnverified,false); return }
+        let outcome=ReconnectPolicy53.classify(code)
+        if code != 0 && code != ECONNREFUSED {
+            journal.add(.failure,"TCP \(format(slot.request.ip)): errno=\(code), \(outcome), lần \(slot.attempts)")
+        }
+        if let delay=ReconnectPolicy53.retryDelay(result:outcome,code:code,attempts:slot.attempts,
+            window:slot.request.deadline-slot.started,now:Self.now(),deadline:slot.request.deadline) {
+            guard closeDescriptor(slot) else { return }
+            journal.add(.info,"TCP \(format(slot.request.ip)): thử lại sau \(delay) ms trong cùng yêu cầu")
+            slot.retryTask=Task { @MainActor [weak self, weak slot] in
+                do { try await Task.sleep(nanoseconds:UInt64(delay)*1_000_000) } catch { }
+                guard let self,let slot else { return }
+                slot.retryTask=nil
+                await self.run(slot)
+            }
+            return
+        }
+        switch outcome {
+        case .open:
+            let verified=peerMatches(slot)
+            finish(slot,verified ? .open : .routeUnverified,verified)
+        case .refused: finish(slot,.refused,true)
+        case .denied: failure(slot,"connect",code,.timeout)
+        case .unreachable:
+            journal.add(.info,"TCP chưa tới được thiết bị; kiểm tra nguồn, kết nối Wi-Fi và IP hiện tại. Chưa xác định quyền mạng.")
+            finish(slot,.unreachable,false)
         default: finish(slot,.timeout,false)
         }
     }
+    // A new attempt must never overlap a previous descriptor or an uncertain close.
+    private func closeDescriptor(_ slot: Slot) -> Bool {
+        guard !closureUncertain else { return false }
+        guard slot.fd>=0 else { return true }
+        let fd=slot.fd; slot.fd = -1
+        guard Darwin.close(fd)==0 else {
+            let code=errno; journal.add(.failure,"TCP close errno=\(code)")
+            closureUncertain=true; driver.suspendNewOperations()
+            for other in slots { other.cancelled=true; other.retryTask?.cancel() }
+            return false
+        }
+        return true
+    }
     private func finish(_ slot: Slot, _ outcome: ProbeResult, _ verified: Bool) {
         guard slots.contains(where:{$0===slot}) else { return }
-        if slot.fd>=0 {
-            let fd=slot.fd; slot.fd = -1
-            guard Darwin.close(fd)==0 else {
-                let code=errno; journal.add(.failure,"TCP close errno=\(code)")
-                closureUncertain=true; driver.suspendNewOperations()
-                for other in slots { other.cancelled=true }
-                return // never fabricate a confirmed closure
+        slot.retryTask?.cancel(); slot.retryTask=nil
+        // Close other owned descriptors even after a different slot failed to close.
+        if closureUncertain {
+            if slot.fd>=0 {
+                let fd=slot.fd; slot.fd = -1
+                if Darwin.close(fd) != 0 { journal.add(.failure,"TCP close errno=\(errno)") }
             }
+            return // no false completion after uncertain closure
         }
+        guard closeDescriptor(slot) else { return }
         slots.removeAll{$0===slot}
         journal.add(outcome == .open ? .success : .info,"TCP \(format(slot.request.ip)): \(outcome); route=\(verified)")
         driver.finished(slot.request,result:outcome,route:verified)
     }
-    private func stop(_ q: Request) { slots.first(where:{$0.request==q})?.cancelled=true }
+    private func stop(_ q: Request) {
+        if let slot=slots.first(where:{$0.request==q}) { slot.cancelled=true; slot.retryTask?.cancel() }
+    }
     func shutdown() { foreground(false) }
 }
 #endif
