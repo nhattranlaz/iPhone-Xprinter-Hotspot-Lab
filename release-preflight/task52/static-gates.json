@@ -1,0 +1,109 @@
+{
+  "source": "f0f131eaa26f68f2f7a5d0817a6b240ffe244d40",
+  "workflow": ".github/workflows/xprinter-v1-build10.yml",
+  "checks": [
+    {
+      "name": "new manual-only workflow",
+      "pass": true
+    },
+    {
+      "name": "source pin",
+      "pass": true
+    },
+    {
+      "name": "build 10",
+      "pass": true
+    },
+    {
+      "name": "first run both jobs",
+      "pass": true
+    },
+    {
+      "name": "first attempt both jobs",
+      "pass": true
+    },
+    {
+      "name": "public only",
+      "pass": true
+    },
+    {
+      "name": "explicit confirm",
+      "pass": true
+    },
+    {
+      "name": "inventory 4 through 9",
+      "pass": true
+    },
+    {
+      "name": "standard runners",
+      "pass": true
+    },
+    {
+      "name": "current 134",
+      "pass": true
+    },
+    {
+      "name": "retained policy and core",
+      "pass": true
+    },
+    {
+      "name": "native 18",
+      "pass": true
+    },
+    {
+      "name": "current verifier",
+      "pass": true
+    },
+    {
+      "name": "signing",
+      "pass": true
+    },
+    {
+      "name": "multicast",
+      "pass": true
+    },
+    {
+      "name": "metadata",
+      "pass": true
+    },
+    {
+      "name": "same-job digest",
+      "pass": true
+    },
+    {
+      "name": "one upload command",
+      "pass": true
+    },
+    {
+      "name": "no artifacts or cache",
+      "pass": true
+    },
+    {
+      "name": "no obsolete protocol code",
+      "pass": true
+    },
+    {
+      "name": "guard order",
+      "pass": true
+    },
+    {
+      "name": "private signing files",
+      "pass": true
+    },
+    {
+      "name": "current protected print",
+      "pass": true
+    },
+    {
+      "name": "run gate at upload",
+      "pass": true
+    }
+  ],
+  "local_replay": 134,
+  "local_blob_matches": 21,
+  "model_sha1": "1f53674ac9666a0c33b0d5a0c39dc93df30ed2aa",
+  "native": "syntax only; Apple SDK pending",
+  "asc_inventory": "pending Owner attestation",
+  "release": "not started",
+  "ipa_sha256": null
+}
