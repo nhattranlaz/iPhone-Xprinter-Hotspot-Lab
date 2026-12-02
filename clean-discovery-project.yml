@@ -12,35 +12,18 @@ targets:
     sources:
       - clean-discovery-app/CleanDiscoveryApp.swift
       - clean-discovery-app/ProvisionContract33.swift
-      - clean-discovery-app/ProvisionEngine46.swift
+      - clean-discovery-app/ESPTouchV1.swift
+      - clean-discovery-app/V1HostSession.swift
+      - clean-discovery-app/V1RouteResolver.swift
+      - clean-discovery-app/V1HostOwner.swift
+      - clean-discovery-app/V1ProvisionEngine.swift
+      - clean-discovery-app/V1DarwinUDP.swift
       - clean-discovery-app/RuntimeOwnership34.swift
-      - lab-esptouch/wire-27/WireCandidate.swift
-      - lab-esptouch/host-28/HostSession.swift
-      - lab-esptouch/host-29/HostRouteOwner.swift
       - lab-esptouch/host-29/DarwinHostInventory.swift
-      - clean-discovery-app/DarwinHostUDP46.swift
       - clean-discovery-app/ConnectionSupport46.swift
       - clean-discovery-app/ProtocolParity46.swift
-      - clean-discovery-app/HostRouteOwner46.swift
       - clean-discovery-app/WiFiKeychain44.swift
       - clean-discovery-app/AutoHotspotRoute42.swift
-      - lab-esptouch/route-30/NativeRouteDiagnostic.swift
-      - lab-esptouch/TouchProtocol.swift
-      - lab-esptouch/AutoConnect.swift
-      - lab-esptouch/TouchDriver.swift
-      - lab-esptouch/AutoConnectFlow.swift
-      - lab-esptouch/PasswordExperiment.swift
-      - lab-esptouch/TouchNativeChannel.swift
-      - lab-esptouch/TouchHandoff.swift
-      - lab-esptouch/Preflight.swift
-      - lab-esptouch/HostTransport.c
-      - lab-esptouch/HostTransport.h
-      - lab-esptouch/Preflight.c
-      - lab-esptouch/Preflight.h
-      - lab-esptouch/TouchNative.c
-      - lab-esptouch/TouchNative.h
-      - path: lab-esptouch/reference-12/LICENSE-esp-smartconfig-dart.txt
-        buildPhase: resources
       - lab-discovery/Sources/Discovery.swift
       - lab-discovery/Sources/AdapterDriver.swift
       - clean-discovery-app/HotspotDiscovery46.swift

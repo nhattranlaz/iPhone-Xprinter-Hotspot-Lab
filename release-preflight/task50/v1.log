@@ -1,0 +1,28 @@
+PASS guide
+PASS full SSID marker
+PASS no indexed BSSID
+PASS CRC known vector
+PASS all datum triples decode
+PASS SSID CRC
+PASS empty AP identity CRC
+PASS total XOR
+PASS sender IP
+PASS password then SSID
+PASS max lengths
+PASS invalid field
+PASS group sequence
+PASS first guide
+PASS eight ms pacing
+PASS guide group stays same
+PASS datum begins
+PASS datum triple stays same
+PASS no catch up
+PASS guide repeats
+PASS receive only at 45 s
+PASS timeout at 60 s
+PASS clock regression
+PASS valid ACK
+PASS wrong marker
+PASS wrong source
+PASS short ACK
+TOTAL V1 27/27

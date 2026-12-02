@@ -61,12 +61,6 @@ def signed_check(profile, ent, info, cert, team, build, now):
     require(bool(str(info.get('NSLocalNetworkUsageDescription', '')).strip()), 'missing network usage text')
 
 
-def experiment_metadata_check(info, source_sha):
-    require(isinstance(source_sha, str) and re.fullmatch(r'[a-f0-9]{40}', source_sha), 'invalid source SHA')
-    require(info.get('XPLReleaseMode') == 'owner-lab-v2', 'wrong experiment release mode')
-    require(info.get('XPLApprovedSource') == source_sha, 'wrong approved source')
-
-
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--profile', required=True, type=Path)
@@ -78,7 +72,6 @@ def main():
     parser.add_argument('--cert', type=Path)
     parser.add_argument('--ipa', type=Path)
     parser.add_argument('--source-sha')
-    parser.add_argument('--lab-experiment', action='store_true')
     args = parser.parse_args()
     try:
         now = dt.datetime.now(dt.timezone.utc)
@@ -86,17 +79,14 @@ def main():
         candidate_check(args.build, json.loads(args.seen_builds.read_text()))
         profile_check(profile, args.team, now)
         post = [args.entitlements, args.info, args.cert, args.ipa, args.source_sha]
-        require(not args.lab_experiment or all(post), 'experiment requires signed artifact evidence')
         if any(post):
             require(all(post), 'incomplete signed artifact evidence')
             require(re.fullmatch(r'[a-f0-9]{40}', args.source_sha) is not None, 'invalid source SHA')
             signed_check(profile, plistlib.loads(args.entitlements.read_bytes()), plistlib.loads(args.info.read_bytes()), args.cert.read_bytes(), args.team, args.build, now)
-            if args.lab_experiment:
-                experiment_metadata_check(plistlib.loads(args.info.read_bytes()), args.source_sha)
             require(args.ipa.is_file() and args.ipa.stat().st_size > 0, 'missing IPA')
             with args.ipa.open('rb') as f:
                 digest = hashlib.file_digest(f, 'sha256').hexdigest()
-            print(json.dumps({'source': args.source_sha, 'bundle': BUNDLE, 'target': TARGET, 'version': VERSION, 'build': args.build, 'ipa_sha256': digest, 'profile_and_signed_entitlements': 'PASS', 'experiment_mode': 'owner-lab-v2' if args.lab_experiment else 'not_requested'}))
+            print(json.dumps({'source': args.source_sha, 'bundle': BUNDLE, 'target': TARGET, 'version': VERSION, 'build': args.build, 'ipa_sha256': digest, 'profile_and_signed_entitlements': 'PASS'}))
         else:
             print('PASS decoded profile and supplied build list; actual signing not checked')
     except (ValueError, OSError, TypeError, KeyError, plistlib.InvalidFileException) as exc:

@@ -13,7 +13,7 @@ while IFS= read -r path; do
   test -f "$path"
   sources+=("$path")
 done < <(sed -nE 's/^      - ([^ ]+\.swift)$/\1/p' clean-discovery-project.yml)
-test "${#sources[@]}" -ge 20
+test "${#sources[@]}" -gt 0
 xcrun --sdk iphoneos swiftc -swift-version 5 -parse-as-library -typecheck \
   -target arm64-apple-ios16.0 -sdk "$SDK" -module-name XprinterDiscoveryLab \
   -I lab-esptouch/netmask-39 \

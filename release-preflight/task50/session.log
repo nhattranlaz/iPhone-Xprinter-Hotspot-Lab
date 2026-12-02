@@ -1,0 +1,18 @@
+PASS one fixed listener
+PASS duplicate start blocked
+PASS pre-send ACK ignored
+PASS guide sent to first group
+PASS no early send
+PASS wrong source ACK ignored
+PASS valid ACK closes once
+PASS no post terminal send
+PASS fresh session permitted
+PASS receive only after send window
+PASS timeout closes
+PASS route drift closes
+PASS send error closes
+PASS port collision no alternate
+PASS cancel closes
+PASS uncertain close quarantines
+PASS quarantine blocks restart
+TOTAL SESSION50 17/17

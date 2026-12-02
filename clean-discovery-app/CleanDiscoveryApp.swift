@@ -12,7 +12,7 @@ import Security
     let printer = PrinterTCPClient() // identical print bytes; explicit closure callback
     private let discovery: AppleDiscovery?
     private let profileStore: ProfileStore?
-    // Owner task 42 authorizes one explicit user-triggered live V2 candidate.
+    // Owner task 50 authorizes one explicit V1 provisioning attempt.
     private var hostOwner: HostRouteOwner46?
     private let journal=ConnectionLog44()
     @Published private(set) var logEntries: [ConnectionLog44.Entry] = []
@@ -81,11 +81,6 @@ import Security
     private var discoveryDrained: Bool { discovery?.driver.provisioningIdle ?? true }
     private var releaseAuthorized: Bool { true } // source authorization only; not a release
     private func verifiedTarget() -> HostRoute? { AutoHotspotRoute42.select(DarwinHostInventory.read()) }
-    private func verifiedMode() -> VerifiedProvisionMode33? {
-        // V2 zero-BSSID candidate; V1 requires real BSSID. Never fabricate V1 identity.
-        VerifiedProvisionMode33(version:.v2,identity:.omittedV2Candidate)
-    }
-
     private func publishOwnership() {
         experimentBusy=ownership.provisionBusy
         if ownership.phase == .quarantined {
@@ -122,7 +117,7 @@ import Security
         let keyStatus=WiFiKeychain44.save(ssid:ssid,password:password)
         if keyStatus==errSecSuccess { record(.success,"Đã lưu cấu hình vào Keychain") }
         else { record(.failure,"Keychain lưu: mã \(keyStatus)") }
-        let target=verifiedTarget(), mode=verifiedMode()
+        let target=verifiedTarget()
         if let target { logRoute(target) }
         else {
             switch DarwinHostInventory.read() {
@@ -136,8 +131,8 @@ import Security
         }
         let decision=ProvisionDecision33.evaluate(ssid:ssid,password:password,active:foregrounded,busy:false,
             releaseAuthorized:releaseAuthorized,targetVerified:target?.valid == true,
-            modeVerified:mode != nil,ownerAvailable:hostOwner != nil)
-        guard decision == .ready, let target, let mode, let hostOwner else {
+            ownerAvailable:hostOwner != nil)
+        guard decision == .ready, let target, let hostOwner else {
             provisionResult = .rejected(decision); message=provisionResult?.message ?? "Không thể cấp Wi-Fi"; record(.failure,"Từ chối cấp Wi-Fi: \(decision)"); return
         }
         // Only clear old Discovery consent after all provision evidence gates pass.
@@ -148,9 +143,9 @@ import Security
         }
         runtimeToken=token; runtimeTarget=target; pendingSSID=nil
         lastSent = -1; lastSendLog=0; provisionStarted=AppleDiscovery.now()
-        record(.info,"ESP-Touch V2, không nhập BSSID; bắt đầu mở UDP")
+        record(.info,"ESP-Touch V1, Multicast, không nhập BSSID; bắt đầu mở UDP")
         let result=ProvisionEngine33.submit(ssid:ssid,password:password,active:foregrounded,busy:false,
-            releaseAuthorized:releaseAuthorized,verifiedTarget:target,mode:mode,owner:hostOwner)
+            releaseAuthorized:releaseAuthorized,verifiedTarget:target,owner:hostOwner)
         provisionResult=result
         if result.accepted { pendingSSID=ssid; record(.info,"Bộ phát đã nhận yêu cầu, đang chờ gửi") }
         if !result.accepted {
