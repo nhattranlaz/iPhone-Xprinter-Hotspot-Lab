@@ -1,0 +1,313 @@
+# Task 58 draft only; separate release approval required; one manual dispatch, no automatic retry.
+name: Xprinter V1 Build 12 TestFlight
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_release:
+        description: "ASC 2.0: Build 12 chưa dùng, không delivery chờ, xác nhận miễn phí và chỉ chạy một lần"
+        required: true
+        type: boolean
+        default: false
+      seen_builds:
+        description: "Danh sách đầy đủ build iOS 2.0 vừa xác minh trên ASC (JSON chuỗi số)"
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: xprinter-discovery-package
+  cancel-in-progress: false
+env:
+  IOS_BUNDLE_ID: com.nhattranlaz.xprinterhotspotlab
+  APPROVED_SHA: '1cb42b84239e86046e4646f937b2203b4223ebcf'
+  BUILD_NUMBER: '12'
+  SEEN_BUILDS: ${{ inputs.seen_builds }}
+jobs:
+  linux_regression:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/clean-connection' && github.event.repository.private == false && github.run_number == '1' && github.run_attempt == '1' && inputs.confirm_release == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.APPROVED_SHA }}
+          persist-credentials: false
+      - name: Validate pinned source and fresh Owner-attested build inventory
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
+          test "$GITHUB_REF_NAME" = clean-connection
+          test "$GITHUB_RUN_NUMBER" = 1
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          PYTHONPATH=release-preflight python3 - <<'PY'
+          import json,os
+          from verify_release import candidate_check
+          seen=json.loads(os.environ['SEEN_BUILDS'])
+          candidate_check(os.environ['BUILD_NUMBER'],seen)
+          if not set(map(str,range(4,12))).issubset(seen):
+              raise SystemExit('BLOCKED: incomplete historical build inventory')
+          print('PASS Owner-attested inventory; not independent ASC API verification')
+          PY
+      - name: Verify sole current application source and protected paths
+        run: |
+          set -euo pipefail
+          test "$(git hash-object clean-discovery-app/CleanDiscoveryApp.swift)" = f426306c7b4e8001bafb72541d6ddf501aa74a90
+          test "$(git hash-object clean-discovery-app/V1DarwinUDP.swift)" = 716af46e54dc09f70d3639b13d9bddbd40ce8639
+          test "$(git hash-object clean-discovery-app/PrinterTCPClient35.swift)" = 161b788a3259725b65937ab89267f52f67e76835
+          test "$(git hash-object clean-discovery-app/HotspotDiscovery46.swift)" = 11ac4e7e8399738542e1da4cd95e7a6e9df92dbf
+          test "$(git hash-object lab-discovery/Sources/Discovery.swift)" = 3f9bc65c5c12992e6646ec96b4b8c8dc3a5c2da3
+          test "$(git hash-object lab-discovery/Sources/AdapterDriver.swift)" = 475306a3ac671bd90ff5b642084813c0a62f48f9
+          test "$(git hash-object clean-discovery-app/ESPTouchV1.swift)" = b4b4319d5fe72e1b1e747d02cd98b74ee4843575
+          test "$(git hash-object clean-discovery-app/WiFiKeychain44.swift)" = d4201fd96185a6475b4a30b257ed2fd70b0ed272
+          test "$(git hash-object clean-discovery-project.yml)" = 093a7b667ecfb391857d8cefcbf897e39840450f
+          test "$(git hash-object clean-discovery-app/ProvisionContract33.swift)" = 5de3ac9374d04ce2b4748e61f1e447845a5f9889
+          test "$(git hash-object clean-discovery-app/V1HostSession.swift)" = 92f664ee9cce62c1f14cb330d3f27309b2acf860
+          test "$(git hash-object clean-discovery-app/V1RouteResolver.swift)" = 82c9ba03b2746afcf7439aeeed920dc3854fc503
+          test "$(git hash-object clean-discovery-app/V1HostOwner.swift)" = f312970c35a755ee8685522fdc963dc556ed35ec
+          test "$(git hash-object clean-discovery-app/V1ProvisionEngine.swift)" = fe58c6f50ed3ef4499eab4db5806706dd29ce917
+          test "$(git hash-object clean-discovery-app/RuntimeOwnership34.swift)" = e2f6b31d6f50997c28eec91b5f71d65887965f4b
+          test "$(git hash-object lab-esptouch/host-29/DarwinHostInventory.swift)" = 4942183787ed85ce902e09e3e392aec66c2c542f
+          test "$(git hash-object clean-discovery-app/ConnectionSupport46.swift)" = 866198944b40bda9f6fed4ec531cf2ac52c5b2e8
+          test "$(git hash-object clean-discovery-app/ProtocolParity46.swift)" = 6803def4102e3cc5c17dfc413df7dddf02039564
+          test "$(git hash-object clean-discovery-app/AutoHotspotRoute42.swift)" = 41c5e98a38a60fd04eac9eae8e5f3a626289b823
+          test "$(git hash-object clean-discovery-app/Info.plist)" = 66d7de5270d036f2640d00828d9142ec82211f9c
+          test "$(git hash-object clean-discovery-app/CleanDiscovery-Bridging-Header.h)" = 482367519e666a73c741abcbf3791ae7c1b5a947
+          test "$(git hash-object lab-discovery/Platform/XPLInterface.c)" = d1b4b0d9535d89959d2deb390daa0a0841895497
+          test "$(git hash-object lab-discovery/Platform/XPLInterface.h)" = 74e9e1b55584265d86e3f1196ecdf650a5fb4ed3
+          test "$(git hash-object release-preflight/Multicast.entitlements)" = 9e7ecc9f771bb910d438ee42c0e9581958dac458
+          test "$(git hash-object release-preflight/task56/replay.sh)" = be5e1471e9b0aa9cf80f30729f32cddcd41752d7
+          test "$(git hash-object release-preflight/task56/native-sdk-gate.sh)" = 368f090ab41abbdec325c57e689ed633de1a89c3
+          test "$(git hash-object release-preflight/task57/evidence.json)" = 7dc0f453214dc7afc1c80ea9d1127dd9fc41dfe2
+          test "$(git hash-object release-preflight/verify_release.py)" = 47c1836614e32403b4db17d7cd4db00a6b876715
+          test "$(git hash-object release-preflight/verify_icon.py)" = 39700ad5c2b9594f9207d3d6a6ee50688a3dae40
+          test "$(git hash-object ExportOptions.plist)" = 5db554572a99a3fb0ed608161c67b2903e57a85a
+          test "$(grep -Ec '^      - [^ ]+\.swift$' clean-discovery-project.yml)" = 18
+      - name: Re-run all 261 current V1 recovery model and rediscovery assertions
+        run: |
+          set -euo pipefail
+          swiftc --version
+          bash release-preflight/task56/replay.sh | tee "$RUNNER_TEMP/current261.log"
+          grep -Fx 'TOTAL TASK51 134/134' "$RUNNER_TEMP/current261.log"
+          grep -Fx 'TOTAL TASK53 RECOVERY 93/93' "$RUNNER_TEMP/current261.log"
+          grep -Fx 'TOTAL LIFECYCLE54 20/20' "$RUNNER_TEMP/current261.log"
+          grep -Fx 'TOTAL TASK54 247/247; native syntax only' "$RUNNER_TEMP/current261.log"
+          grep -Fx 'TOTAL READY56 14/14' "$RUNNER_TEMP/current261.log"
+          grep -Fx 'TOTAL TASK56 261/261; native syntax only' "$RUNNER_TEMP/current261.log"
+  package:
+    needs: linux_regression
+    if: success() && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/clean-connection' && github.event.repository.private == false && github.run_number == '1' && github.run_attempt == '1' && inputs.confirm_release == true
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.APPROVED_SHA }}
+          persist-credentials: false
+      - name: Verify pinned source and Owner-confirmed highest build
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
+          test "$GITHUB_REF_NAME" = clean-connection
+          printf '%s' "$SEEN_BUILDS" > "$RUNNER_TEMP/seen-builds.json"
+          PYTHONPATH=release-preflight python3 -c 'import json, os; from verify_release import candidate_check; candidate_check(os.environ["BUILD_NUMBER"],json.load(open(os.environ["RUNNER_TEMP"]+"/seen-builds.json")))'
+          (cd release-preflight && python3 -m unittest -v test_verify_release.py test_verify_icon.py)
+          echo "BUILD_NUMBER=$BUILD_NUMBER" >> "$GITHUB_ENV"
+          # The supplied inventory is Owner-attested, not live ASC API evidence.
+      - name: Verify required secrets
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          API_KEY: ${{ secrets.APP_STORE_CONNECT_API_KEY_P8 }}
+          CERT: ${{ secrets.APPLE_DISTRIBUTION_P12_BASE64 }}
+          CERT_PASSWORD: ${{ secrets.APPLE_DISTRIBUTION_P12_PASSWORD }}
+          PROFILE: ${{ secrets.APPLE_PROVISIONING_PROFILE_BASE64 }}
+        run: |
+          for v in APPLE_TEAM_ID KEY_ID ISSUER_ID API_KEY CERT CERT_PASSWORD PROFILE; do
+            [ -n "${!v}" ] || { echo "::error::Missing required secret: $v"; exit 1; }
+          done
+      - name: Verify supported Xcode and iOS SDK
+        run: |
+          set -euo pipefail
+          xcodebuild -version | tee "$RUNNER_TEMP/xcode-version.log"
+          grep -E '^Xcode (26|27)(\.|$)' "$RUNNER_TEMP/xcode-version.log"
+          xcrun --sdk iphoneos --show-sdk-version | tee "$RUNNER_TEMP/sdk-version.log"
+          grep -E '^(26|27)(\.|$)' "$RUNNER_TEMP/sdk-version.log"
+      - name: Typecheck all current target Swift files including Keychain and native adapters
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
+          test "$(grep -Ec '^      - [^ ]+\.swift$' clean-discovery-project.yml)" = 18
+          bash release-preflight/task56/native-sdk-gate.sh | tee "$RUNNER_TEMP/native-sdk.log"
+          grep -Fx 'APPLE SDK V1 TYPECHECK PASS' "$RUNNER_TEMP/native-sdk.log"
+          grep -Fx 'APPLE SDK TASK56 TYPECHECK PASS' "$RUNNER_TEMP/native-sdk.log"
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate clean app icons
+        run: |
+          python3 - <<'PY'
+          import struct,zlib,pathlib
+          out=pathlib.Path('ios-clean/Assets.xcassets/AppIcon.appiconset')
+          def png(path,size):
+            rows=[]
+            for y in range(size):
+              row=bytearray([0])
+              for x in range(size):
+                on=size*.20<x<size*.80 and size*.30<y<size*.72
+                paper=size*.32<x<size*.68 and size*.16<y<size*.42
+                row+=bytes((245,245,245,255) if on or paper else (25,32,42,255))
+              rows.append(bytes(row))
+            raw=b''.join(rows)
+            def ch(t,d): return struct.pack('>I',len(d))+t+d+struct.pack('>I',zlib.crc32(t+d)&0xffffffff)
+            path.write_bytes(b'\x89PNG\r\n\x1a\n'+ch(b'IHDR',struct.pack('>IIBBBBB',size,size,8,6,0,0,0))+ch(b'IDAT',zlib.compress(raw,9))+ch(b'IEND',b''))
+          png(out/'Icon-60@2x.png',120);png(out/'Icon-60@3x.png',180);png(out/'Icon-1024.png',1024)
+          PY
+      - name: Generate exact current project
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, plistlib
+          from pathlib import Path
+          p = Path('clean-discovery-app/Info.plist')
+          info = plistlib.loads(p.read_bytes())
+          info['XPLReleaseMode'] = 'owner-v1-nw-tcp'
+          info['XPLApprovedSource'] = os.environ['APPROVED_SHA']
+          p.write_bytes(plistlib.dumps(info))
+          PY
+          xcodegen generate --spec clean-discovery-project.yml
+      - name: Install and verify signing assets
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          CERT: ${{ secrets.APPLE_DISTRIBUTION_P12_BASE64 }}
+          CERT_PASSWORD: ${{ secrets.APPLE_DISTRIBUTION_P12_PASSWORD }}
+          PROFILE: ${{ secrets.APPLE_PROVISIONING_PROFILE_BASE64 }}
+        run: |
+          set -euo pipefail
+          umask 077
+          KEYCHAIN="$RUNNER_TEMP/lab-signing.keychain-db"
+          python3 - <<'PY'
+          import base64, os, pathlib
+          temp = pathlib.Path(os.environ["RUNNER_TEMP"])
+          for env_name, filename in [("CERT", "cert.p12"), ("PROFILE", "profile.mobileprovision")]:
+              raw = "".join(os.environ[env_name].split())
+              try:
+                  data = base64.b64decode(raw, validate=True)
+              except Exception as exc:
+                  raise SystemExit(f"{env_name} base64 decode failed: {exc}")
+              if not data:
+                  raise SystemExit(f"{env_name} decoded to empty data")
+              (temp / filename).write_bytes(data)
+              print(f"{env_name} decoded bytes: {len(data)}")
+          PY
+          test -s "$RUNNER_TEMP/cert.p12"
+          test -s "$RUNNER_TEMP/profile.mobileprovision"
+          security create-keychain -p lab "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p lab "$KEYCHAIN"
+          security import "$RUNNER_TEMP/cert.p12" -P "$CERT_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN"
+          security set-key-partition-list -S apple-tool:,apple: -s -k lab "$KEYCHAIN"
+          security list-keychains -d user -s "$KEYCHAIN"
+          security find-identity -v -p codesigning "$KEYCHAIN"
+          security cms -D -i "$RUNNER_TEMP/profile.mobileprovision" > "$RUNNER_TEMP/profile.plist"
+          UUID=$(/usr/libexec/PlistBuddy -c 'Print :UUID' "$RUNNER_TEMP/profile.plist")
+          PROFILE_NAME=$(/usr/libexec/PlistBuddy -c 'Print :Name' "$RUNNER_TEMP/profile.plist")
+          PROFILE_TEAM=$(/usr/libexec/PlistBuddy -c 'Print :TeamIdentifier:0' "$RUNNER_TEMP/profile.plist")
+          APP_IDENTIFIER=$(/usr/libexec/PlistBuddy -c 'Print :Entitlements:application-identifier' "$RUNNER_TEMP/profile.plist")
+          test "$PROFILE_TEAM" = "$APPLE_TEAM_ID"
+          test "$APP_IDENTIFIER" = "$APPLE_TEAM_ID.$IOS_BUNDLE_ID"
+          python3 release-preflight/verify_release.py --profile "$RUNNER_TEMP/profile.plist" --team "$APPLE_TEAM_ID" --build "$BUILD_NUMBER" --seen-builds "$RUNNER_TEMP/seen-builds.json"
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          cp "$RUNNER_TEMP/profile.mobileprovision" "$HOME/Library/MobileDevice/Provisioning Profiles/$UUID.mobileprovision"
+          echo "PROFILE_UUID=$UUID" >> "$GITHUB_ENV"
+          echo "PROFILE_NAME=$PROFILE_NAME" >> "$GITHUB_ENV"
+      - name: Archive ESP-Touch V1 and TCP reconnect app
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          xcodebuild -project XprinterDiscoveryLab.xcodeproj \
+            -scheme XprinterDiscoveryLab \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/XprinterDiscoveryLab.xcarchive" \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
+            PRODUCT_BUNDLE_IDENTIFIER="$IOS_BUNDLE_ID" \
+            CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+            SWIFT_ACTIVE_COMPILATION_CONDITIONS='' \
+            GCC_PREPROCESSOR_DEFINITIONS='' \
+            CODE_SIGN_STYLE=Manual \
+            CODE_SIGN_ENTITLEMENTS="$GITHUB_WORKSPACE/release-preflight/Multicast.entitlements" \
+            CODE_SIGN_IDENTITY="Apple Distribution" \
+            PROVISIONING_PROFILE_SPECIFIER="$PROFILE_NAME" \
+            archive
+      - name: Export IPA
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          sed -e "s/__TEAM_ID__/$APPLE_TEAM_ID/g" -e "s/__PROFILE_NAME__/$PROFILE_NAME/g" ExportOptions.plist > "$RUNNER_TEMP/ExportOptions.plist"
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/XprinterDiscoveryLab.xcarchive" \
+            -exportPath "$RUNNER_TEMP/export" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist"
+      - name: Inspect exported IPA exactly as Apple receives it
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          set -euo pipefail
+          IPA=$(find "$RUNNER_TEMP/export" -name '*.ipa' -print -quit)
+          test -s "$IPA"
+          mkdir "$RUNNER_TEMP/ipa-check"
+          ditto -x -k "$IPA" "$RUNNER_TEMP/ipa-check"
+          APP=$(find "$RUNNER_TEMP/ipa-check/Payload" -maxdepth 1 -name '*.app' -type d -print -quit)
+          test -d "$APP"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist")" = "com.nhattranlaz.xprinterhotspotlab"
+          python3 release-preflight/verify_icon.py --info "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c 'Print :NSLocalNetworkUsageDescription' "$APP/Info.plist" >/dev/null
+          test "$(/usr/libexec/PlistBuddy -c 'Print :XPLReleaseMode' "$APP/Info.plist")" = 'owner-v1-nw-tcp'
+          test "$(/usr/libexec/PlistBuddy -c 'Print :XPLApprovedSource' "$APP/Info.plist")" = "$APPROVED_SHA"
+          test -x "$APP/XprinterDiscoveryLab"
+          codesign --verify --deep --strict --verbose=2 "$APP"
+          security cms -D -i "$APP/embedded.mobileprovision" > "$RUNNER_TEMP/embedded-profile.plist"
+          codesign -d --entitlements :- "$APP" > "$RUNNER_TEMP/app-entitlements.plist"
+          (cd "$RUNNER_TEMP" && codesign -d --extract-certificates "$APP")
+          test -s "$RUNNER_TEMP/codesign0"
+          mkdir -p verified-output
+          python3 release-preflight/verify_release.py --profile "$RUNNER_TEMP/embedded-profile.plist" --team "$APPLE_TEAM_ID" --build "$BUILD_NUMBER" --seen-builds "$RUNNER_TEMP/seen-builds.json" --entitlements "$RUNNER_TEMP/app-entitlements.plist" --info "$APP/Info.plist" --cert "$RUNNER_TEMP/codesign0" --ipa "$IPA" --source-sha "$APPROVED_SHA" > verified-output/manifest.json
+          cp "$IPA" verified-output/XprinterDiscoveryLab-verified.ipa
+          test -s "$APP/Assets.car"
+          xcrun --sdk iphoneos assetutil --info "$APP/Assets.car" > "$RUNNER_TEMP/assets-info.json"
+          python3 release-preflight/verify_icon.py --info "$APP/Info.plist" --assets "$RUNNER_TEMP/assets-info.json"
+          echo "COMPILED APPICON RENDITIONS PASS"
+          echo "CLEAN IPA PREFLIGHT PASS"
+
+      - name: Verify same-job IPA and upload once (no artifact)
+        if: success() && inputs.confirm_release == true
+        env:
+          KEY: ${{ secrets.APP_STORE_CONNECT_API_KEY_P8 }}
+          KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+        run: |
+          set -euo pipefail
+          test -n "$KEY" && test -n "$ISSUER_ID"
+          [[ "$KEY_ID" =~ ^[A-Z0-9]+$ ]]
+          IPA=verified-output/XprinterDiscoveryLab-verified.ipa
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          p = Path('verified-output/XprinterDiscoveryLab-verified.ipa')
+          m = json.loads(Path('verified-output/manifest.json').read_text())
+          with p.open('rb') as f:
+              digest = hashlib.file_digest(f, 'sha256').hexdigest()
+          if not (m['source'] == os.environ['APPROVED_SHA'] and m['build'] == os.environ['BUILD_NUMBER'] and m['profile_and_signed_entitlements'] == 'PASS' and digest == m['ipa_sha256']):
+              raise SystemExit('BLOCKED: package provenance mismatch')
+          print('PASS exact package SHA-256 and approved source/build')
+          print(json.dumps({'source': m['source'], 'build': m['build'], 'ipa_sha256': digest}))
+          PY
+          umask 077
+          mkdir -p "$HOME/.appstoreconnect/private_keys"
+          KEY_FILE="$HOME/.appstoreconnect/private_keys/AuthKey_$KEY_ID.p8"
+          test ! -e "$KEY_FILE"
+          trap 'rm -f "$KEY_FILE"' EXIT
+          printf '%s' "$KEY" > "$KEY_FILE"
+          test "$GITHUB_RUN_NUMBER" = 1
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          xcrun altool --upload-app -f "$IPA" -t ios --apiKey "$KEY_ID" --apiIssuer "$ISSUER_ID"

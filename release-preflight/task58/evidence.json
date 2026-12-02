@@ -1,0 +1,110 @@
+{
+  "task": "XPRINTER-BUILD12-RELEASE-PREFLIGHT-58",
+  "baseline": "1cb42b84239e86046e4646f937b2203b4223ebcf",
+  "priorLogicEvidence": 261,
+  "rerun": false,
+  "build11Run": 46822202058,
+  "build11Status": "success",
+  "build12DraftOnly": true,
+  "staticChecks": {
+    "manualOnly": true,
+    "linuxGuard": true,
+    "packageGuard": true,
+    "uploadGuard": true,
+    "runner": true,
+    "source": true,
+    "inventory": true,
+    "hashes": true,
+    "regression": true,
+    "native": true,
+    "signing": true,
+    "multicast": true,
+    "sameIpa": true,
+    "upload": true,
+    "noArtifact": true,
+    "noObsolete": true
+  },
+  "sourceFiles": [
+    {
+      "path": "clean-discovery-app/CleanDiscoveryApp.swift",
+      "sha": "f426306c7b4e8001bafb72541d6ddf501aa74a90"
+    },
+    {
+      "path": "clean-discovery-app/ProvisionContract33.swift",
+      "sha": "5de3ac9374d04ce2b4748e61f1e447845a5f9889"
+    },
+    {
+      "path": "clean-discovery-app/ESPTouchV1.swift",
+      "sha": "b4b4319d5fe72e1b1e747d02cd98b74ee4843575"
+    },
+    {
+      "path": "clean-discovery-app/V1HostSession.swift",
+      "sha": "92f664ee9cce62c1f14cb330d3f27309b2acf860"
+    },
+    {
+      "path": "clean-discovery-app/V1RouteResolver.swift",
+      "sha": "82c9ba03b2746afcf7439aeeed920dc3854fc503"
+    },
+    {
+      "path": "clean-discovery-app/V1HostOwner.swift",
+      "sha": "f312970c35a755ee8685522fdc963dc556ed35ec"
+    },
+    {
+      "path": "clean-discovery-app/V1ProvisionEngine.swift",
+      "sha": "fe58c6f50ed3ef4499eab4db5806706dd29ce917"
+    },
+    {
+      "path": "clean-discovery-app/V1DarwinUDP.swift",
+      "sha": "716af46e54dc09f70d3639b13d9bddbd40ce8639"
+    },
+    {
+      "path": "clean-discovery-app/RuntimeOwnership34.swift",
+      "sha": "e2f6b31d6f50997c28eec91b5f71d65887965f4b"
+    },
+    {
+      "path": "lab-esptouch/host-29/DarwinHostInventory.swift",
+      "sha": "4942183787ed85ce902e09e3e392aec66c2c542f"
+    },
+    {
+      "path": "clean-discovery-app/ConnectionSupport46.swift",
+      "sha": "866198944b40bda9f6fed4ec531cf2ac52c5b2e8"
+    },
+    {
+      "path": "clean-discovery-app/ProtocolParity46.swift",
+      "sha": "6803def4102e3cc5c17dfc413df7dddf02039564"
+    },
+    {
+      "path": "clean-discovery-app/WiFiKeychain44.swift",
+      "sha": "d4201fd96185a6475b4a30b257ed2fd70b0ed272"
+    },
+    {
+      "path": "clean-discovery-app/AutoHotspotRoute42.swift",
+      "sha": "41c5e98a38a60fd04eac9eae8e5f3a626289b823"
+    },
+    {
+      "path": "lab-discovery/Sources/Discovery.swift",
+      "sha": "3f9bc65c5c12992e6646ec96b4b8c8dc3a5c2da3"
+    },
+    {
+      "path": "lab-discovery/Sources/AdapterDriver.swift",
+      "sha": "475306a3ac671bd90ff5b642084813c0a62f48f9"
+    },
+    {
+      "path": "clean-discovery-app/HotspotDiscovery46.swift",
+      "sha": "11ac4e7e8399738542e1da4cd95e7a6e9df92dbf"
+    },
+    {
+      "path": "clean-discovery-app/PrinterTCPClient35.swift",
+      "sha": "161b788a3259725b65937ab89267f52f67e76835"
+    }
+  ],
+  "runtimeWorkflowValidated": false,
+  "currentSDKVerified": false,
+  "currentSigningVerified": false,
+  "currentMulticastSignedVerified": false,
+  "ascInventoryVerified": false,
+  "billingVerified": false,
+  "releaseAuthorized": false,
+  "actionsDispatched": false,
+  "uploadPerformed": false
+}
