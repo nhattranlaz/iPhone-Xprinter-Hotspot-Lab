@@ -1,0 +1,41 @@
+{
+  "source": "f0f131eaa26f68f2f7a5d0817a6b240ffe244d40",
+  "run": 46809368534,
+  "attempt": 1,
+  "linux_job": 143215399637,
+  "macos_job": 143215651015,
+  "current_tests": "134/134",
+  "retained": [
+    "17/17",
+    "39/39"
+  ],
+  "release_tests": "35 PASS",
+  "xcode": "26.6",
+  "sdk": "26.5",
+  "native_typecheck": "PASS",
+  "signed_multicast": "PASS",
+  "ipa_sha256": "6d51a9fc4ab39dff798f9f1edc66ce885182b78388a537c3786e7d2a59a172d5",
+  "apple_delivery": "6f1ad8dd-6bb4-4b32-8ec0-6b25a3a6f03f",
+  "apple_upload": "success; 0 errors, 1 warning 90725",
+  "authorization": "consumed",
+  "owner_device": {
+    "v1_provision": "PASS (Owner report)",
+    "wwt2_direct_print": "PASS (Owner report)",
+    "keychain_read": "PASS",
+    "reconnect": "FAIL",
+    "search": "FAIL",
+    "log_time": "11:46:24–11:46:58 ICT",
+    "saved_ip": "172.20.10.4",
+    "interface": "bridge100 #32",
+    "subnet": "172.20.10.1/28",
+    "errno": [
+      65,
+      64
+    ],
+    "tcp_scan": "13/13 timeout",
+    "power_on_and_join_at_failure": "unknown",
+    "ack": "unknown",
+    "lab_cut": "unknown"
+  },
+  "no_retry": true
+}
