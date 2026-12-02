@@ -1,0 +1,46 @@
+{
+  "source": "684985cdba4e3c144ee539732bb60c2308264e9d",
+  "run": 46797289825,
+  "attempt": 1,
+  "linux_job": 143174444133,
+  "macos_job": 143175075594,
+  "historical": [
+    "468/468",
+    "459/459"
+  ],
+  "current": [
+    "415/415",
+    "116/116"
+  ],
+  "macos": "171/171",
+  "release_tests": "40/40",
+  "sdk": "26.5",
+  "xcode": "26.6",
+  "native_typecheck": "PASS",
+  "signed_multicast": "PASS",
+  "ipa_sha256": "109a9d03b5235d87fb208adaee763de718fa66244ff89f461c74d50c91879058",
+  "apple_delivery": "675c1273-2a4e-4c16-bcf4-8e0bf33a2dbc",
+  "apple_upload": "success; 0 errors, 1 warning 90725",
+  "owner_log": {
+    "time": "2026-12-02 10:06:53–10:08:38 ICT",
+    "interface": "bridge100",
+    "index": 32,
+    "ipv4": "172.20.10.1/28",
+    "broadcast": "172.20.10.15",
+    "udp_port": 7001,
+    "listen_port": 18266,
+    "os_accepted": 3272,
+    "send_failures": 0,
+    "ack_replies": 0,
+    "accepted_ack": 0,
+    "gap_min_ms": 13,
+    "gap_max_ms": 201,
+    "tcp_attempted": 13,
+    "tcp_timeouts": 13,
+    "terminal": "permissionUnknown",
+    "physical_acceptance": "FAIL",
+    "rf_join_permission": "unknown"
+  },
+  "authorization": "consumed",
+  "no_retry": true
+}
