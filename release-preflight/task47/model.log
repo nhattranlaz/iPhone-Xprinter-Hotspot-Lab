@@ -1,0 +1,38 @@
+PASS initial model no transport
+PASS missing IP instructs search
+PASS invalid IP not sent
+PASS manual reconnect uses only TCP
+PASS unique candidate fills IP
+PASS before paper no profile
+PASS paper saves confirmed IP
+PASS foreground prefill
+PASS independent search does not construct UDP
+PASS search fills candidate
+PASS invalid fields no Keychain or UDP
+PASS valid tap stores mock credentials and opens UDP
+PASS mock Keychain values retained
+PASS provision blocks simultaneous search
+PASS real serial timer sends mock datagram
+PASS accepted count logged not RF
+PASS worker receives ACK and closes
+PASS ACK hands off to TCP
+PASS no duplicate handoff
+PASS ACK and TCP not identity
+PASS copied log excludes synthetic credentials
+PASS timeout fixture sends once
+PASS worker reaches timeout
+PASS mock keychain error and ACK timeout recorded
+PASS saved profile prefilled without UDP
+PASS startup probes cached address only
+PASS failed cached probe preserves saved profile
+PASS mock credential restore once
+PASS restore does not start UDP or log credentials
+PASS worker reports permission-related error
+PASS permission hint no discovery or auto resend
+PASS background closes and does not replay
+PASS route drift fixture sent
+PASS worker detects lost route
+PASS route drift blocks handoff
+PASS uncertain UDP closure quarantines
+PASS TCP denial logged and saved IP retained
+TOTAL MODEL47 37/37

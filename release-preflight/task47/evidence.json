@@ -1,0 +1,24 @@
+{
+  "baseline": "ef724290d9ebd34e88301c86ce6c91d5960ce469",
+  "swift": "6.2.1 Linux",
+  "actual": {
+    "rerun": 79,
+    "model": 37,
+    "total": 116,
+    "additional_model_replays": 2
+  },
+  "model_raw_sha1": "0b70fef9e21add2f0e458e3019d271cbbd363900",
+  "model_raw_bytes": 23181,
+  "app_blob": "1651a5d4afc4f0518c6446d4f41e617d0b011ef6",
+  "test_blob": "f632a09e1021d25f931684b465c89e9a751773a9",
+  "log_blob": "ee89c63e542a187e2bf71c253be4919b3f73baf1",
+  "log_sha256": "e8fcf3d1bf6bb7b3f47848dee2ef0915af42e90431ce8eac3f8bc91f738dd1a9",
+  "previous_evidence_files_unchanged": 57,
+  "swift_paths": 27,
+  "apple_sdk": "NOT RUN",
+  "native_network": "NOT RUN",
+  "device": "Build8 FAIL; no new physical test",
+  "app_changed": false,
+  "workflow_changed": false,
+  "release_authorized": false
+}
