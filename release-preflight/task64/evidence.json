@@ -1,0 +1,142 @@
+{
+  "task": "XPRINTER-NATIVE-IDENTITY-RESEARCH-64",
+  "sourceHead": "aafb80ff2549300a0e3b1db60f15e68bf04dfe34",
+  "environment": "Swift 6.2.1 x86_64 Linux",
+  "historicalEvidence": "PRESERVED",
+  "rerun": {
+    "passed": 323,
+    "failed": 0,
+    "method": "rerun retained standalone executables; no recompilation",
+    "logs": [
+      {
+        "suite": "AuthorizationCases63",
+        "passed": 13,
+        "gitBlob": "7eef461c245c1d40be002abccf4cf2e6244e39c0"
+      },
+      {
+        "suite": "IdentityGate62",
+        "passed": 3,
+        "gitBlob": "1eb7936c36e0cd3d8dc59be2cef1a18c4b3ff54a"
+      },
+      {
+        "suite": "ModelCases63",
+        "passed": 40,
+        "gitBlob": "069ca115f1277cd403881fbf842f2f624c440af6"
+      },
+      {
+        "suite": "adapter53",
+        "passed": 27,
+        "gitBlob": "efdac7d21d0439d953dc75feb3908a81f6aa8628"
+      },
+      {
+        "suite": "adapter61",
+        "passed": 15,
+        "gitBlob": "f71f38b8635ebe29d259b8c7f533b5e6d53b9a04"
+      },
+      {
+        "suite": "core45",
+        "passed": 39,
+        "gitBlob": "453c30f759118d6aa6804fa790fabace766d81a4"
+      },
+      {
+        "suite": "core61",
+        "passed": 25,
+        "gitBlob": "d65ad87fda7f9ab42bed8521e09db2322089e74c"
+      },
+      {
+        "suite": "cut",
+        "passed": 6,
+        "gitBlob": "29a1aee99f60424b77168ef95f804e99c5d00308"
+      },
+      {
+        "suite": "lifecycle54",
+        "passed": 20,
+        "gitBlob": "3a40ab6f1279f95ab5cf735ba4a7ff23c22214c1"
+      },
+      {
+        "suite": "print",
+        "passed": 33,
+        "gitBlob": "6c44d8fdd1bb6c3b67992fed3f90156f1e62ae2d"
+      },
+      {
+        "suite": "ready56",
+        "passed": 14,
+        "gitBlob": "dec5bfa99c8f6928d05f16893e808cddfd4afa64"
+      },
+      {
+        "suite": "recovery53",
+        "passed": 27,
+        "gitBlob": "69fb5be0f0b921205750367e9195c6c1a2a8bc1e"
+      },
+      {
+        "suite": "session",
+        "passed": 17,
+        "gitBlob": "c2163472fde42f9bdd54cb84cd9b92b8a00f49"
+      },
+      {
+        "suite": "v1",
+        "passed": 27,
+        "gitBlob": "e2bc6db594f25919b46f35fb62489e0f60fe34a5"
+      },
+      {
+        "suite": "worker",
+        "passed": 17,
+        "gitBlob": "ba306abe85ca0cdd111e882187545d7bd9c92afe"
+      }
+    ]
+  },
+  "research": {
+    "passed": 25,
+    "failed": 0,
+    "method": "new standalone Swift compile and execution, synthetic fixtures only",
+    "decoderBlob": "232edcfedc2d4d910578d1c37a2c17b8ec3d2bbc",
+    "testsBlob": "677317d9a49a687b1425f422881aecdc9469415a",
+    "logBlob": "279f3b6d09d2b75a52268db6623d26d47e5a8a9a",
+    "dependencies": {
+      "Discovery": "bbd7763cd0bbf1da809fc75731303a9fce48aa2d",
+      "ESPTouchV1": "b4b4319d5fe72e1b1e747d02cd98b74ee4843575"
+    }
+  },
+  "totalAssertions": 348,
+  "sourceReferences": [
+    {
+      "name": "Official SDK index",
+      "url": "https://www.xprintertech.com/sdk.html",
+      "scope": "iOS SDK 3.2.2+demo; no inspected package or XP-Q200 identity API contract."
+    },
+    {
+      "name": "Official Espressif guide",
+      "url": "https://github.com/EspressifApp/EsptouchForAndroid/blob/master/docs/esptouch-user-guide-en.md",
+      "scope": "SmartConfig provisioning and multiple device/IP exchange; not printer identity."
+    },
+    {
+      "name": "Third-party reference class (2.5.4)",
+      "url": "https://pub.dev/documentation/printer_label/latest/desktop/XprinterUdp-class.html",
+      "scope": "UDP discovery on 9000; candidate protocol only."
+    },
+    {
+      "name": "Reference request implementation",
+      "url": "https://pub.dev/documentation/printer_label/latest/desktop/XprinterUdp/findPacket.html",
+      "scope": "ASCII discovery request; no network execution."
+    },
+    {
+      "name": "Reference reply implementation",
+      "url": "https://pub.dev/documentation/printer_label/latest/desktop/XprinterUdp/parseReply.html",
+      "scope": "Reply prefix and field offsets; no model/serial field exposed."
+    },
+    {
+      "name": "Reference network implementation",
+      "url": "https://pub.dev/documentation/printer_label/latest/desktop/XprinterUdp/find.html",
+      "scope": "Broadcast and collects by MAC; desktop example not proof of Hotspot/iOS support."
+    }
+  ],
+  "officialSDKPackage": "NOT INSPECTED; prior blocked transfer not repeated",
+  "actualXPQ200Reply": "NOT OBSERVED",
+  "appSourceChanged": false,
+  "networkTransmissions": 0,
+  "nativeSDK": "NOT RUN",
+  "release": "BLOCKED_HARDWARE_IDENTITY_AND_NATIVE",
+  "appBuild": false,
+  "workflowDispatch": false,
+  "upload": false
+}

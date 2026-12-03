@@ -1,0 +1,26 @@
+PASS reference layout IP MAC mask
+PASS gateway DHCP field
+PASS 33 byte reply omits DHCP
+PASS DHCP off
+PASS truncated reply rejected
+PASS wrong response signature rejected
+PASS oversized input rejected
+PASS source must match reported IP
+PASS external address rejected
+PASS own address rejected
+PASS broadcast address rejected
+PASS zero address rejected
+PASS zero MAC rejected
+PASS multicast MAC rejected
+PASS different subnet mask rejected
+PASS unknown DHCP flag rejected
+PASS no enrolled MAC no match
+PASS unique other device not match
+PASS same MAC different IP research match
+PASS duplicate identical replies collapse
+PASS same MAC two IPs ambiguous
+PASS same IP different MACs ambiguous
+PASS other independent printer does not override
+PASS V1 ACK identifier field accepted by existing code
+PASS V1 ACK different valid MAC also accepted
+TOTAL RESEARCH64 25/25
