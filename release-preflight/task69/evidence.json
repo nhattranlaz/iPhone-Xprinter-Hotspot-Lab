@@ -1,0 +1,92 @@
+{
+  "task": "XPRINTER-BUILD13-NATIVE-VALIDATION-69",
+  "approvedHead": "6da40294632e70041d308d043860f927d08fee6f",
+  "preserved": {
+    "regression": 397,
+    "staticChecks": 19,
+    "manifestPinsMatched": 75,
+    "regressionLogsMatched": 18,
+    "rerun": false
+  },
+  "priorNativeScriptBlob": "2d570374997db4260f5feb9c84ede961e0e4308b",
+  "priorDraftBlob": "c992f8040c7c3ee7b4ae324fa3d84812f424007c",
+  "repository": {
+    "visibility": "public",
+    "defaultBranch": "clean-connection",
+    "visibleRecentRunsInspected": 20,
+    "build13RunObserved": false,
+    "inProgressObserved": false
+  },
+  "runnerPolicy": {
+    "label": "macos-26",
+    "standardPublicFree": true,
+    "accountBillingVerified": false
+  },
+  "asc": {
+    "inventoryVerified": false,
+    "unused13Verified": false,
+    "pendingDeliveryVerified": false,
+    "ownerFreshAttestation": false
+  },
+  "initialDispatchToolAvailable": false,
+  "stagedDraftChecks": [
+    {
+      "name": "exact immutable checkout SHA",
+      "pass": true
+    },
+    {
+      "name": "manual only",
+      "pass": true
+    },
+    {
+      "name": "public default branch owner guard",
+      "pass": true
+    },
+    {
+      "name": "one run one attempt",
+      "pass": true
+    },
+    {
+      "name": "one macos job",
+      "pass": true
+    },
+    {
+      "name": "inventory prior to native step",
+      "pass": true
+    },
+    {
+      "name": "no artifact build upload or retry",
+      "pass": true
+    },
+    {
+      "name": "no source gate edit",
+      "pass": true
+    },
+    {
+      "name": "read-only checkout",
+      "pass": true
+    },
+    {
+      "name": "confirmation defaults false",
+      "pass": true
+    }
+  ],
+  "stagedDraftCheckMethod": "JavaScript textual/structural predicates only",
+  "activeWorkflowChanged": false,
+  "sourceGateEnabled": false,
+  "nativeExecution": false,
+  "actualSDK": "NOT RUN",
+  "actualSigning": "NOT RUN",
+  "actualMulticastSigned": "NOT RUN",
+  "workflowDispatch": false,
+  "retry": false,
+  "appBuild": false,
+  "ipa": false,
+  "upload": false,
+  "livePackets": 0,
+  "status": "BLOCKED_PENDING_OWNER_ASC_NO_FEE_EVIDENCE_AND_MANUAL_DISPATCH",
+  "references": [
+    "https://docs.github.com/en/actions/reference/runners/github-hosted-runners",
+    "https://developer.apple.com/help/app-store-connect/manage-builds/view-builds-and-metadata"
+  ]
+}
