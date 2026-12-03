@@ -1,0 +1,50 @@
+{
+  "task": "XPRINTER-BUILD13-NATIVE-RELEASE-GATE-68",
+  "sourceHead": "9221c1b0c880799aacba35caf637b7b26429e29d",
+  "sourceManifestBlob": "d0a6295b74f11908397b62a3e8a4af9862ee927c",
+  "preserved": {
+    "regression": 397,
+    "staticChecks": 19,
+    "sourcePinsMatched": 75,
+    "logBlobsMatched": 18
+  },
+  "newChecks": {
+    "bashSyntax": "PASS",
+    "yamlParserStructuralChecks": 10,
+    "execution": "NOT RUN",
+    "nativeScriptBlob": "2d570374997db4260f5feb9c84ede961e0e4308b",
+    "draftBlob": "c992f8040c7c3ee7b4ae324fa3d84812f424007c"
+  },
+  "build12": {
+    "run": 46866054663,
+    "packageJob": 143408143074,
+    "approvedAppSource": "1cb42b84239e86046e4646f937b2203b4223ebcf",
+    "xcode": "26.6",
+    "xcodeBuild": "17F113",
+    "ipaSHA256": "b375fd13aa38a17d046d608aa9302362bbbfb4dd76faa99d1b3d6ffab56dccf4",
+    "nativeTypecheck": "PASS",
+    "signedMulticast": "PASS",
+    "upload": "SUCCEEDED no errors, one warning; historical log only"
+  },
+  "build13": {
+    "appleSDK": "BLOCKED_LINUX_NO_XCRUN_XCODEBUILD_AND_NO_ACTIONS_APPROVAL",
+    "signing": "NOT VERIFIED",
+    "asc": "NOT VERIFIED; no applicable connector found",
+    "billing": "public standard macos-26 free under official policy; actual account charges not independently visible",
+    "visibleBuild13WorkflowRun": false,
+    "diagnosticLiveApproved": false,
+    "release": "BLOCKED"
+  },
+  "noRerunOfSimulation": true,
+  "appSourceChanged": false,
+  "activeWorkflowChanged": false,
+  "appBuild": false,
+  "upload": false,
+  "workflowDispatch": false,
+  "livePackets": 0,
+  "references": [
+    "https://developer.apple.com/support/upcoming-requirements/",
+    "https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy",
+    "https://docs.github.com/en/actions/reference/runners/github-hosted-runners"
+  ]
+}
