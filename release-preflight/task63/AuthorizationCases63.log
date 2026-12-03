@@ -1,0 +1,14 @@
+PASS saved IP is prefilled but not authorized
+PASS prefilled reconnect sends no automatic job
+PASS explicit owner IP reconnect auto prints once
+PASS rejected paper does not replay
+PASS authorization consumed before second reconnect
+PASS full scan never inherits typed authorization
+PASS explicit candidate selection binds exact IP
+PASS background clears explicit authorization
+PASS out of subnet target blocked
+PASS failed attempt prints nothing
+PASS failed attempt cannot transfer authorization
+PASS cancel rejects stale successful callback
+PASS empty edit cannot authorize saved fallback
+TOTAL AUTHORIZATION63 13/13

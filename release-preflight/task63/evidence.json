@@ -1,0 +1,51 @@
+{
+  "task": "XPRINTER-PRINTER-IDENTITY-GATE-63",
+  "sourceHead": "a7ae5e5ee5ac22002d5293214f2a601f75d5b7fe",
+  "modelExcerpt": {
+    "sha1": "fdffa8e5a1b755ff1703823cfd077deda4ce8a42",
+    "bytes": 24527
+  },
+  "priorEvidence307": "PRESERVED",
+  "originalIdentityGate": "93d1cd6a9a1f0b95dd4f011e2f19d5af087b606d",
+  "fresh": {
+    "unchangedBinaryRerun": 267,
+    "updatedModel": 40,
+    "identity": 3,
+    "authorization": 13,
+    "total": 323,
+    "failed": 0
+  },
+  "expectedBlobs": [
+    {
+      "path": "ModelCases63.swift",
+      "sha": "bae49fae10cc1bfa5b0ad6f88331d8a36b3a3853"
+    },
+    {
+      "path": "AuthorizationCases63.swift",
+      "sha": "7a49972560741f90f4aa30c98d8ec6bb11786080"
+    },
+    {
+      "path": "ModelCases63.log",
+      "sha": "069ca115f1277cd403881fbf842f2f624c440af6"
+    },
+    {
+      "path": "AuthorizationCases63.log",
+      "sha": "7eef461c245c1d40be002abccf4cf2e6244e39c0"
+    },
+    {
+      "path": "IdentityGate62.log",
+      "sha": "1eb7936c36e0cd3d8dc59be2cef1a18c4b3ff54a"
+    }
+  ],
+  "limitations": [
+    "No verified XP-Q200 identity protocol",
+    "Explicit owner choice is authorization, not identity",
+    "No auto print on scan or programmatic prefill",
+    "Two model expectations intentionally changed",
+    "Native Apple SDK, SwiftUI and actual printer not tested"
+  ],
+  "release": "BLOCKED_HARDWARE_IDENTITY_AND_NATIVE",
+  "appBuild": false,
+  "workflowDispatch": false,
+  "upload": false
+}

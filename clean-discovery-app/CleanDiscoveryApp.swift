@@ -16,7 +16,15 @@ import Security
     private var hostOwner: HostRouteOwner46?
     private let journal=ConnectionLog44()
     @Published private(set) var logEntries: [ConnectionLog44.Entry] = []
-    @Published var ipDraft=""
+    @Published private(set) var ipDraft=""
+    private var explicitIP: UInt32?
+    // Only a deliberate edit/selection by the owner authorizes a test print.
+    // It is not machine identity. Programmatic prefill never authorizes a print.
+    func chooseIP(_ value: String) {
+        ipDraft=value
+        explicitIP=parse(value.trimmingCharacters(in:.whitespacesAndNewlines))
+        autoPrintIntent.cancel()
+    }
     private var lastCandidateEpoch: UInt64?
     private var autoPrintIntent=AutoPrintIntent61()
     private var lastScanState: State?
@@ -94,7 +102,7 @@ import Security
             ipDraft=savedIP ?? ""
             if discovery?.driver.machine.profile != nil { startupResumeUntil=AppleDiscovery.now()+5000 }
         }
-        if !value { startupResumeUntil=nil; autoPrintIntent.cancel() }
+        if !value { startupResumeUntil=nil; explicitIP=nil; autoPrintIntent.cancel() }
         foregrounded=value
         ownership.setForeground(value)
         if !value { cancelExperiment(); cancelPrintForLifecycle() }
@@ -103,6 +111,7 @@ import Security
     }
     func submitProvision(ssid: String, password: String) {
         startupResumeUntil=nil
+        explicitIP=nil
         autoPrintIntent.cancel()
         ownership.finishDiscovery(drained:discoveryDrained)
         guard !operationsBlocked else { return }
@@ -224,6 +233,7 @@ import Security
     }
     func cancelExperiment() {
         startupResumeUntil=nil
+        explicitIP=nil
         autoPrintIntent.cancel()
         pendingSSID=nil
         ownership.interruptProvision()
@@ -276,7 +286,7 @@ import Security
                     lastCandidateEpoch=machine.epoch
                     ipDraft=ConnectionPolicy44.candidateDraft(machine.candidates).map(format) ?? ""
                 }
-                message=machine.candidates.count > 1 ? "Tìm thấy nhiều IP. Chọn đúng máy in rồi kết nối." : "Đã tìm thấy ứng viên. Đang chờ xác nhận máy in."
+                message=machine.candidates.count > 1 ? "Tìm thấy nhiều IP. Chọn đúng máy in rồi kết nối." : "Đã tìm thấy IP. Kiểm tra đúng máy in trước khi in thử."
             case .ready: record(.success,"Máy in đã được xác nhận")
             case .permissionRequired: record(.failure,"TCP bị từ chối; kiểm tra quyền Mạng cục bộ")
             case .permissionUnknown: record(.failure,"Chưa xác định được quyền hoặc đường truyền")
@@ -311,12 +321,15 @@ import Security
         guard let target=ConnectionPolicy44.reconnectTarget(draft:ipDraft,saved:savedIP) else {
             message="Chưa có IP. Hãy nhấn Tìm máy in trong mạng Wi-Fi."; record(.failure,message); return
         }
-        guard parse(target) != nil else { message="Địa chỉ IP không hợp lệ."; record(.failure,message); return }
-        search(selection:nil,manualIP:target)
+        guard let ip=parse(target) else { explicitIP=nil; message="Địa chỉ IP không hợp lệ."; record(.failure,message); return }
+        let authorized=explicitIP==ip
+        explicitIP=nil // One owner selection, one explicit reconnect attempt.
+        search(selection:nil,manualIP:target,authorizePrint:authorized)
     }
     func searchNetwork() { search(selection:nil) }
-    func search(selection: Record?, manualIP: String? = nil) {
+    private func search(selection: Record?, manualIP: String? = nil, authorizePrint: Bool = false) {
         startupResumeUntil=nil
+        explicitIP=nil
         ownership.finishDiscovery(drained:discoveryDrained)
         guard !operationsBlocked, trial==nil, let discovery, ownership.beginDiscovery(drained:discoveryDrained) else {
             record(.failure,"Không thể bắt đầu kết nối lại: đang bận hoặc chưa sẵn sàng"); return
@@ -340,14 +353,14 @@ import Security
             } else {
                 logDiscoveryScope(rows,selection:selected,target:manualIP)
                 let ok=discovery.driver.search(authorized:true,selection:selected,manualIP:manualIP,interactive:true)
-                if ok { autoPrintIntent.arm(discovery.driver.machine.epoch) }
+                if ok && authorizePrint && manualIP != nil { autoPrintIntent.arm(discovery.driver.machine.epoch) }
                 message=ok ? "Đang kết nối máy in..." : "Không bắt đầu được kết nối."
                 if !ok { record(.failure,message) }
             }
         }
         refresh()
     }
-    func cancel() { startupResumeUntil=nil; autoPrintIntent.cancel(); guard !experimentBusy, !operationsBlocked, trial==nil else { return }; discovery?.driver.cancel(); refresh() }
+    func cancel() { startupResumeUntil=nil; explicitIP=nil; autoPrintIntent.cancel(); guard !experimentBusy, !operationsBlocked, trial==nil else { return }; discovery?.driver.cancel(); refresh() }
     func testPrint(_ ip: UInt32) {
         startupResumeUntil=nil
         ownership.finishDiscovery(drained:discoveryDrained)
@@ -492,7 +505,7 @@ import Security
                     heading("2. KẾT NỐI MÁY IN ĐÃ CÓ WI-FI")
                     panel {
                         Text("Địa chỉ IP máy in").font(.subheadline)
-                        TextField("Nhập IP hoặc sử dụng IP đã lưu",text:$model.ipDraft)
+                        TextField("Nhập IP hoặc sử dụng IP đã lưu",text:Binding(get:{model.ipDraft},set:{model.chooseIP($0)}))
                             .textFieldStyle(.roundedBorder).keyboardType(.numbersAndPunctuation)
                             .textInputAutocapitalization(.never).autocorrectionDisabled().disabled(busy)
                             .accessibilityIdentifier("printerIP")
@@ -504,7 +517,7 @@ import Security
                         if model.machine.state == .candidates && model.machine.candidates.count>1 {
                             Text("Chọn IP máy in").font(.subheadline)
                             ForEach(model.machine.candidates,id:\.self) { ip in
-                                Button { model.ipDraft=format(ip) } label: {
+                                Button { model.chooseIP(format(ip)) } label: {
                                     Label(format(ip),systemImage:model.ipDraft==format(ip) ? "checkmark.circle.fill" : "circle")
                                 }.disabled(busy)
                             }
