@@ -1,0 +1,5 @@
+# Task 62 offline regression evidence
+
+307 positive assertions executed; identity gate failed 3/3. See evidence.json. Old logs remain in their original locations, referenced by exact Git blob IDs. Current model and negative diagnostic logs are recorded here. The 34 legacy model-contract checks are covered in current ModelCases61 rather than replaying obsolete application behavior unchanged.
+
+Reproduction from approved source checkout (not performed as an aggregate script in this task; component executables were run in isolated Linux): run the task61 replay script, task50 replay script, and compile remaining core45, worker51, lifecycle54, ready56 fixtures against current pinned source as in task56 replay (do not use its historical source pins). For IdentityGate62, use the model extraction and compiler inputs from task61 replay, replacing ModelCases61.swift with release-preflight/task62/IdentityGate62.swift. Expected diagnostic result at approved source is exit 1. Do not suppress this failure. No iOS build or actual network access is necessary for offline tests. Native and physical acceptance remain separate.

@@ -1,0 +1,109 @@
+{
+  "task": "XPRINTER-DISCOVERY-AUTOPRINT-REGRESSION-62",
+  "sourceHead": "01e5c9760b3a0f28dd95df7f291bebc9e0c0fda2",
+  "date": "2026-12-03",
+  "runner": "Swift 6.2.1 Linux; standalone test executables; reconstructed sources; no network",
+  "priorBuild12Evidence": 261,
+  "priorTask61Evidence": 40,
+  "legacyEquivalentCoverage": 261,
+  "newChecks": 46,
+  "positivePassed": 307,
+  "identityGate": {
+    "passed": 0,
+    "failed": 3,
+    "exit": 1,
+    "fixtureBlob": "93d1cd6a9a1f0b95dd4f011e2f19d5af087b606d",
+    "logBlob": "1a0232e124f6c2576fdedc5c51c5b9bd2fbf136a"
+  },
+  "logs": [
+    {
+      "suite": "v1",
+      "passed": 27,
+      "gitBlob": "e2bc6db594f25919b46f35fb62489e0f60fe34a5"
+    },
+    {
+      "suite": "session",
+      "passed": 17,
+      "gitBlob": "c2163472fde42f9bdd54cb84cd9b92b7b8a00f49"
+    },
+    {
+      "suite": "cut",
+      "passed": 6,
+      "gitBlob": "29a1aee99f60424b77168ef95f804e99c5d00308"
+    },
+    {
+      "suite": "print",
+      "passed": 33,
+      "gitBlob": "6c44d8fdd1bb6c3b67992fed3f90156f1e62ae2d"
+    },
+    {
+      "suite": "worker",
+      "passed": 17,
+      "gitBlob": "ba306abe85ca0cdd111e882187545d7bd9c92afe"
+    },
+    {
+      "suite": "recovery53",
+      "passed": 27,
+      "gitBlob": "69fb5be0f0b921205750367e9195c6c1a2a8bc1e"
+    },
+    {
+      "suite": "adapter53",
+      "passed": 27,
+      "gitBlob": "efdac7d21d0439d953dc75feb3908a81f6aa8628"
+    },
+    {
+      "suite": "core45",
+      "passed": 39,
+      "gitBlob": "453c30f759118d6aa6804fa790fabace766d81a4"
+    },
+    {
+      "suite": "lifecycle54",
+      "passed": 20,
+      "gitBlob": "3a40ab6f1279f95ab5cf735ba4a7ff23c22214c1"
+    },
+    {
+      "suite": "ready56",
+      "passed": 14,
+      "gitBlob": "dec5bfa99c8f6928d05f16893e808cddfd4afa64"
+    },
+    {
+      "suite": "model61",
+      "passed": 40,
+      "gitBlob": "2985884a15d1d9d5664ed543d9fa378a097a9c1e"
+    },
+    {
+      "suite": "core61",
+      "passed": 25,
+      "gitBlob": "d65ad87fda7f9ab42bed8521e09db2322089e74c"
+    },
+    {
+      "suite": "adapter61",
+      "passed": 15,
+      "gitBlob": "f71f38b8635ebe29d259b8c7f533b5e6d53b9a04"
+    }
+  ],
+  "modelExcerpt": {
+    "bytes": 23799,
+    "sha1": "bbdb21dccb35f43e3faa5a5546b2aa4a69cc7d7a",
+    "sha256": "a41ae56934dd907b8e3ac64d542e02e8213d080484376b0145f0d6cf4e04621f",
+    "substitutions": [
+      "test profile root",
+      "mock UDP factory"
+    ]
+  },
+  "sourceBlobs": {
+    "discovery": "bbd7763cd0bbf1da809fc75731303a9fce48aa2d",
+    "adapter": "e38630d5fa6a075cc35551113b772ae2a5496a1c"
+  },
+  "hotspotPlatformIndependentExcerpt": {
+    "bytes": 2999,
+    "sha256": "212298eb748d992d96008bbd2366d24e3e60d855da4ea7f29babe57db96be743"
+  },
+  "nativeSDK": "NOT RUN",
+  "physical": "NOT RUN",
+  "appSourceChanged": false,
+  "release": "BLOCKED_IDENTITY_GATE",
+  "workflowDispatch": false,
+  "upload": false,
+  "paidResource": false
+}

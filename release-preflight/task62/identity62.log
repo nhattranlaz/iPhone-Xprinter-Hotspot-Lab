@@ -1,0 +1,4 @@
+FAIL unknown unique listener: 1 simulated job(s) without identity
+FAIL saved IP unavailable; different listener: 1 simulated job(s) without identity
+FAIL saved IP reused by different listener: 1 simulated job(s) without identity
+IDENTITY GATE 0/3 PASS; 3 FAIL
