@@ -1,0 +1,19 @@
+PASS default locked path preserves TCP search
+PASS existing search routes to one diagnostic
+PASS diagnostic does not provision or write Keychain
+PASS busy diagnostic excludes all overlapping operations
+PASS no candidate MAC log before close
+PASS completion closes once and logs local IP MAC
+PASS no persistence or draft replacement
+PASS no automatic print or TCP handoff
+PASS refresh never replays diagnostic
+PASS explicit IP reconnect still uses TCP
+PASS explicit owner IP still prints once
+PASS background cancels without reply publication
+PASS route drift closes and discards
+PASS uncertain close blocks all work
+PASS failed send closes without fallback
+PASS missing scope no socket
+PASS inactive scene cancellation no handoff
+PASS TCP uncertain cancels diagnostic
+TOTAL INTEGRATION66 18/18

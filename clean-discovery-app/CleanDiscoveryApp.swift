@@ -11,6 +11,10 @@ import Security
 @MainActor final class LabScreenModel: ObservableObject {
     let printer = PrinterTCPClient() // identical print bytes; explicit closure callback
     private let discovery: AppleDiscovery?
+    // Task66: source-level release gate. No settings/UI override.
+    private static let diagnosticLiveApproved = false
+    private let diagnostic: DiagnosticSession65?
+    private var diagnosticPending=false
     private let profileStore: ProfileStore?
     // Owner task 50 authorizes one explicit V1 provisioning attempt.
     private var hostOwner: HostRouteOwner46?
@@ -75,7 +79,12 @@ import Security
     private var printAbandoned=false
     @Published private(set) var storageError = false
     struct Trial { let epoch: UInt64; let ip: UInt32 }
-    init() {
+    init(diagnosticTransport: DiagnosticUDP65? = nil) {
+        #if os(iOS)
+        diagnostic=Self.diagnosticLiveApproved ? DiagnosticSession65(DarwinDiagnostic65()) : nil
+        #else
+        diagnostic=diagnosticTransport.map { DiagnosticSession65($0) }
+        #endif
         do {
             let root=try FileManager.default.url(for:.applicationSupportDirectory,in:.userDomainMask,appropriateFor:nil,create:true)
             let folder=root.appendingPathComponent("CleanDiscovery",isDirectory:true)
@@ -236,6 +245,7 @@ import Security
         explicitIP=nil
         autoPrintIntent.cancel()
         pendingSSID=nil
+        cancelDiagnostic()
         ownership.interruptProvision()
         if runtimeToken != nil, let hostOwner {
             let update=hostOwner.cancel()
@@ -267,6 +277,7 @@ import Security
     }
     func refresh() {
         pollProvision()
+        pollDiagnostic()
         ownership.finishDiscovery(drained:discoveryDrained)
         publishOwnership()
         guard let discovery else { syncLog(); return }
@@ -326,7 +337,49 @@ import Security
         explicitIP=nil // One owner selection, one explicit reconnect attempt.
         search(selection:nil,manualIP:target,authorizePrint:authorized)
     }
-    func searchNetwork() { search(selection:nil) }
+    func searchNetwork() {
+        guard let diagnostic else { search(selection:nil); return }
+        startupResumeUntil=nil; explicitIP=nil; autoPrintIntent.cancel()
+        ownership.finishDiscovery(drained:discoveryDrained)
+        guard !operationsBlocked, trial==nil, let discovery, !discovery.closureUncertain,
+              ownership.idle, discoveryDrained, !diagnosticPending else { return }
+        guard let scope=DiagnosticScope65.select(DarwinHostInventory.read(),discovery.records()) else {
+            message="UDP: chưa xác minh được mạng cục bộ."; record(.failure,message); return
+        }
+        discovery.driver.cancel() // revoke old TCP consent before taking UDP owner
+        pendingSSID=nil; provisionResult=nil
+        logRoute(scope.route)
+        record(.info,"Chẩn đoán UDP 9000; không cấp Wi-Fi, không in.")
+        diagnosticPending=true
+        _=diagnostic.start(approved:true,drained:discoveryDrained,scope:scope,now:AppleDiscovery.now(),owner:&ownership)
+        finishDiagnosticIfNeeded()
+        publishOwnership(); refresh()
+    }
+    private func pollDiagnostic() {
+        guard diagnosticPending, let diagnostic, let discovery else { return }
+        if discovery.closureUncertain { diagnostic.cancel(owner:&ownership) }
+        else { diagnostic.poll(scope:DiagnosticScope65.select(DarwinHostInventory.read(),discovery.records()),now:AppleDiscovery.now(),owner:&ownership) }
+        finishDiagnosticIfNeeded()
+    }
+    func cancelDiagnostic() {
+        guard diagnosticPending, let diagnostic else { return }
+        diagnostic.cancel(owner:&ownership); finishDiagnosticIfNeeded(); publishOwnership()
+    }
+    private func finishDiagnosticIfNeeded() {
+        guard diagnosticPending, let diagnostic, diagnostic.status != .waiting else { return }
+        diagnosticPending=false
+        if diagnostic.status == .complete {
+            message="UDP: \(diagnostic.replies.count) phản hồi; chưa xác minh máy in."
+            record(.info,message)
+            for reply in diagnostic.replies {
+                let mac=reply.mac.map { String(format:"%02X",Int($0)) }.joined(separator:":")
+                record(.info,"UDP ứng viên IP \(format(reply.ip)); MAC \(mac); chưa xác minh")
+            }
+        } else {
+            message="UDP chẩn đoán kết thúc: \(diagnostic.status)."; record(.failure,message)
+        }
+        // Never prefill, persist, enroll or start a TCP/print from observations.
+    }
     private func search(selection: Record?, manualIP: String? = nil, authorizePrint: Bool = false) {
         startupResumeUntil=nil
         explicitIP=nil
@@ -360,7 +413,7 @@ import Security
         }
         refresh()
     }
-    func cancel() { startupResumeUntil=nil; explicitIP=nil; autoPrintIntent.cancel(); guard !experimentBusy, !operationsBlocked, trial==nil else { return }; discovery?.driver.cancel(); refresh() }
+    func cancel() { startupResumeUntil=nil; explicitIP=nil; autoPrintIntent.cancel(); cancelDiagnostic(); guard !experimentBusy, !operationsBlocked, trial==nil else { return }; discovery?.driver.cancel(); refresh() }
     func testPrint(_ ip: UInt32) {
         startupResumeUntil=nil
         ownership.finishDiscovery(drained:discoveryDrained)
@@ -552,7 +605,7 @@ import Security
         .onAppear { restoreCredentials(); if scenePhase == .active { model.foreground(true) }; model.refresh() }
         .onChange(of:scenePhase) { phase in
             if phase == .active { restoreCredentials(); model.foreground(true) }
-            else { showPassword=false; if phase == .background { model.foreground(false); pendingPrint=nil; paperDialog=false } }
+            else { showPassword=false; model.cancelDiagnostic(); if phase == .background { model.foreground(false); pendingPrint=nil; paperDialog=false } }
         }
         .onDisappear { showPassword=false; model.cancelExperiment() }
         .onReceive(timer) { _ in if scenePhase == .active { model.resumeSavedIfEligible(); model.refresh() } }

@@ -30,6 +30,9 @@ targets:
       - lab-discovery/Platform/XPLInterface.c
       - lab-discovery/Platform/XPLInterface.h
       - clean-discovery-app/PrinterTCPClient35.swift
+      - release-preflight/task64/ResearchReply64.swift
+      - release-preflight/task65/Diagnostic65.swift
+      - release-preflight/task65/DarwinDiagnostic65.swift
       - ios-clean/Assets.xcassets
     settings:
       base:

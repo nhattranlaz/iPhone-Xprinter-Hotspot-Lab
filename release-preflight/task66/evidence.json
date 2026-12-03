@@ -1,0 +1,127 @@
+{
+  "task": "XPRINTER-UDP-DIAGNOSTIC-INTEGRATION-66",
+  "sourceHead": "85bcbb30ca7f0d23061478c4cf611ea1c920ae03",
+  "modelExcerpt": {
+    "sha1": "db32b4bca58afeebcb51b563d2d108afce7ce13d",
+    "bytes": 27503,
+    "substitutions": [
+      "temporary profile root",
+      "mocked provisioning UDP factory"
+    ]
+  },
+  "environment": "Swift 6.2.1 Linux",
+  "regression": {
+    "passed": 379,
+    "failed": 0,
+    "recompiledModel": 56,
+    "unchangedBinaries": 323,
+    "logs": [
+      {
+        "suite": "AuthorizationCases63",
+        "passed": 13,
+        "gitBlob": "7eef461c245c1d40be002abccf4cf2e6244e39c0"
+      },
+      {
+        "suite": "IdentityGate62",
+        "passed": 3,
+        "gitBlob": "1eb7936c36e0cd3d8dc59be2cef1a18c4b3ff54a"
+      },
+      {
+        "suite": "ModelCases63",
+        "passed": 40,
+        "gitBlob": "069ca115f1277cd403881fbf842f2f624c440af6"
+      },
+      {
+        "suite": "adapter53",
+        "passed": 27,
+        "gitBlob": "efdac7d21d0439d953dc75feb3908a81f6aa8628"
+      },
+      {
+        "suite": "adapter61",
+        "passed": 15,
+        "gitBlob": "f71f38b8635ebe29d259b8c7f533b5e6d53b9a04"
+      },
+      {
+        "suite": "core45",
+        "passed": 39,
+        "gitBlob": "453c30f759118d6aa6804fa790fabace766d81a4"
+      },
+      {
+        "suite": "core61",
+        "passed": 25,
+        "gitBlob": "d65ad87fda7f9ab42bed8521e09db2322089e74c"
+      },
+      {
+        "suite": "cut",
+        "passed": 6,
+        "gitBlob": "29a1aee99f60424b77168ef95f804e99c5d00308"
+      },
+      {
+        "suite": "lifecycle54",
+        "passed": 20,
+        "gitBlob": "3a40ab6f1279f95ab5cf735ba4a7ff23c22214c1"
+      },
+      {
+        "suite": "print",
+        "passed": 33,
+        "gitBlob": "6c44d8fdd1bb6c3b67992fed3f90156f1e62ae2d"
+      },
+      {
+        "suite": "ready56",
+        "passed": 14,
+        "gitBlob": "dec5bfa99c8f6928d05f16893e808cddfd4afa64"
+      },
+      {
+        "suite": "recovery53",
+        "passed": 27,
+        "gitBlob": "69fb5be0f0b921205750367e9195c6c1a2a8bc1e"
+      },
+      {
+        "suite": "research64",
+        "passed": 25,
+        "gitBlob": "279f3b6d09d2b75a52268db6623d26d47e5a8a9a"
+      },
+      {
+        "suite": "session",
+        "passed": 17,
+        "gitBlob": "c2163472fde42f9bdd54cb84cd9b92b7b8a00f49"
+      },
+      {
+        "suite": "v1",
+        "passed": 27,
+        "gitBlob": "e2bc6db594f25919b46f35fb62489e0f60fe34a5"
+      },
+      {
+        "suite": "worker",
+        "passed": 17,
+        "gitBlob": "ba306abe85ca0cdd111e882187545d7bd9c92afe"
+      },
+      {
+        "suite": "diagnostic65",
+        "passed": 31,
+        "gitBlob": "41859781d0411e4c492dd75aeee527a121ec5a2a"
+      }
+    ]
+  },
+  "integration": {
+    "passed": 18,
+    "failed": 0,
+    "fixtureBlob": "95c9f60f060e7f4bbaa61be793280f01b63051f3",
+    "logBlob": "b1cee1a9c9d19b02da762f81b02bcea1d01c1d64"
+  },
+  "total": 397,
+  "gate": false,
+  "iosInjection": false,
+  "appTargetSwiftCount": 21,
+  "realPackets": 0,
+  "nativeSDK": "NOT RUN",
+  "physical": "NOT RUN",
+  "release": "BLOCKED",
+  "sourceReferences": [
+    "https://pub.dev/documentation/printer_label/latest/desktop/",
+    "https://pub.dev/packages/printer_label/changelog"
+  ],
+  "appBuild": false,
+  "workflowDispatch": false,
+  "upload": false
+}
