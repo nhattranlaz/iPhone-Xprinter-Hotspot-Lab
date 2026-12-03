@@ -1,0 +1,32 @@
+PASS dynamic scoped broadcast
+PASS no inventory no scope
+PASS interface mismatch rejected
+PASS excluded interface rejected
+PASS no approval no socket
+PASS no scope no socket
+PASS undrained TCP blocks diagnostic
+PASS background blocks start
+PASS invalid clock blocks start
+PASS one explicit start one find
+PASS overlap rejected
+PASS runtime blocks TCP and provisioning
+PASS no results before closure
+PASS no retry during wait
+PASS bounded completion closes once
+PASS duplicate collapse wrong port malformed ignored
+PASS MAC comparison stays research only
+PASS terminal no repeat or handoff
+PASS explicit next start clears results
+PASS route drift discards candidates
+PASS background closes and discards
+PASS clock rollback closes
+PASS explicit cancel closes
+PASS no reply is empty observation not identity
+PASS per poll batch cap
+PASS packet cap fails closed
+PASS open failure closes partial socket
+PASS send failure no retry
+PASS receive failure closes
+PASS uncertain close quarantines and hides observations
+PASS quarantine blocks all further operations
+TOTAL DIAGNOSTIC65 31/31
