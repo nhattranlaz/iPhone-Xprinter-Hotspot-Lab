@@ -1,0 +1,61 @@
+# STAGED DRAFT ONLY. Outside active workflows until fresh ASC and no-fee confirmation.
+# Owner approved one native-only run conditionally; do not dispatch before prerequisites.
+name: Xprinter Build 13 native gate
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_preflight:
+        description: 'Owner attests complete ASC 2.0 build inventory, unused 13, no pending delivery or additional fee; native preflight only'
+        required: true
+        type: boolean
+        default: false
+      seen_builds:
+        description: 'Complete actual ASC iOS 2.0 build list as JSON strings'
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: xprinter-discovery-package
+  cancel-in-progress: false
+env:
+  EXPECTED_PREFLIGHT_SHA: '6da40294632e70041d308d043860f927d08fee6f'
+jobs:
+  native_preflight:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/clean-connection' && github.event.repository.private == false && github.run_number == '1' && github.run_attempt == '1' && inputs.confirm_preflight == true
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.EXPECTED_PREFLIGHT_SHA }}
+          persist-credentials: false
+      - name: Check supplied inventory before native work
+        env:
+          SEEN_BUILDS: ${{ inputs.seen_builds }}
+        run: |
+          set -euo pipefail
+          PYTHONPATH=release-preflight python3 - <<'PY'
+          import json,os
+          from verify_release import candidate_check
+          try:
+              seen=json.loads(os.environ['SEEN_BUILDS'])
+              candidate_check('13',seen)
+              if not set(map(str,range(4,13))).issubset(seen):
+                  raise ValueError('historical inventory incomplete')
+          except Exception:
+              raise SystemExit('BLOCKED: incomplete or invalid Owner-attested ASC inventory')
+          print('PASS Owner-attested inventory structure; not live ASC evidence')
+          PY
+      - name: Native SDK and signing-asset verification only
+        env:
+          OWNER_CONFIRMED: ${{ inputs.confirm_preflight }}
+          SEEN_BUILDS: ${{ inputs.seen_builds }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          API_KEY: ${{ secrets.APP_STORE_CONNECT_API_KEY_P8 }}
+          CERT: ${{ secrets.APPLE_DISTRIBUTION_P12_BASE64 }}
+          CERT_PASSWORD: ${{ secrets.APPLE_DISTRIBUTION_P12_PASSWORD }}
+          PROFILE: ${{ secrets.APPLE_PROVISIONING_PROFILE_BASE64 }}
+        run: bash release-preflight/task68/native-preflight.sh

@@ -1,0 +1,43 @@
+{
+  "task": "XPRINTER-BUILD13-NATIVE-VALIDATION-69",
+  "phase": "OWNER_CONFIRMATION_AND_ACTIVATION",
+  "baseline": "7b8d97d1b87aaa29cc6d0bdb3991a19fc6e7fd5e",
+  "pinnedNativeSource": "6da40294632e70041d308d043860f927d08fee6f",
+  "ownerAttests": {
+    "unused13": true,
+    "pendingUpload": false,
+    "additionalFee": false,
+    "oneNativeOnlyRun": true
+  },
+  "ascIndependentVerification": false,
+  "actualFullBuildListProvided": false,
+  "accountBillingIndependentVerification": false,
+  "preserved": {
+    "regression": 397,
+    "staticChecks": 19,
+    "pinsMatched": 75,
+    "regressionLogsMatched": 18,
+    "simulationRerun": false
+  },
+  "workflow": {
+    "path": ".github/workflows/xprinter-build13-native-gate.yml",
+    "blob": "7bf545dcd184cbf3a24837c924891138fc25a0e0",
+    "manualOnly": true,
+    "runner": "macos-26",
+    "maxRuns": 1,
+    "maxAttempts": 1,
+    "timeoutMinutes": 15,
+    "activated": true,
+    "initialDispatchToolAvailable": false,
+    "dispatched": false
+  },
+  "nativeSDK": "NOT RUN",
+  "signing": "NOT RUN",
+  "profileMulticast": "NOT RUN",
+  "signedIPA": "NOT APPLICABLE",
+  "diagnosticLiveApproved": false,
+  "appBuild": false,
+  "upload": false,
+  "testFlight": false,
+  "status": "ACTIVATED_NOT_DISPATCHED"
+}
