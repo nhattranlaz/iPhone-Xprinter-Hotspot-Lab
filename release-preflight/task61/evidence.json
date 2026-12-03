@@ -1,0 +1,31 @@
+{
+  "task": "XPRINTER-DISCOVERY-AUTOPRINT-61",
+  "baseline": "b02d9a44e5757759da3b1023921c8f9c1203b58d",
+  "ownerAcceptance": {
+    "directIP": "PASS",
+    "physicalPrint": "PASS",
+    "fullDiscovery": "FAIL"
+  },
+  "historicalBuild12": {
+    "workflowRun": 46866054663,
+    "assertionsPassed": 261,
+    "rerunOnCandidate": false
+  },
+  "fresh": {
+    "core": 25,
+    "adapter": 15,
+    "total": 40,
+    "environment": "Swift 6.2.1 Linux; synthetic transport",
+    "coreBlob": "bbd7763cd0bbf1da809fc75731303a9fce48aa2d",
+    "adapterBlob": "e38630d5fa6a075cc35551113b772ae2a5496a1c",
+    "coreTestBlob": "2dcf46fda0960963f0943d2d53191b73febeb9c4",
+    "adapterTestBlob": "bd3c9784fed02cf6e45602a7bc64b2e9189a632d",
+    "coreLogBlob": "d65ad87fda7f9ab42bed8521e09db2322089e74c",
+    "adapterLogBlob": "f71f38b8635ebe29d259b8c7f533b5e6d53b9a04"
+  },
+  "fullCurrentRegression": "PENDING",
+  "currentModel": "PREPARED_NOT_EXECUTED",
+  "nativeSDK": "NOT_RUN",
+  "liveRediscovery": "NOT_RUN",
+  "release": "BLOCKED"
+}

@@ -18,6 +18,7 @@ import Security
     @Published private(set) var logEntries: [ConnectionLog44.Entry] = []
     @Published var ipDraft=""
     private var lastCandidateEpoch: UInt64?
+    private var autoPrintIntent=AutoPrintIntent61()
     private var lastScanState: State?
     private var lastScanEpoch: UInt64?
     private var lastExamined = -1
@@ -93,7 +94,7 @@ import Security
             ipDraft=savedIP ?? ""
             if discovery?.driver.machine.profile != nil { startupResumeUntil=AppleDiscovery.now()+5000 }
         }
-        if !value { startupResumeUntil=nil }
+        if !value { startupResumeUntil=nil; autoPrintIntent.cancel() }
         foregrounded=value
         ownership.setForeground(value)
         if !value { cancelExperiment(); cancelPrintForLifecycle() }
@@ -102,6 +103,7 @@ import Security
     }
     func submitProvision(ssid: String, password: String) {
         startupResumeUntil=nil
+        autoPrintIntent.cancel()
         ownership.finishDiscovery(drained:discoveryDrained)
         guard !operationsBlocked else { return }
         guard ownership.idle, discoveryDrained, trial == nil else {
@@ -222,6 +224,7 @@ import Security
     }
     func cancelExperiment() {
         startupResumeUntil=nil
+        autoPrintIntent.cancel()
         pendingSSID=nil
         ownership.interruptProvision()
         if runtimeToken != nil, let hostOwner {
@@ -273,7 +276,7 @@ import Security
                     lastCandidateEpoch=machine.epoch
                     ipDraft=ConnectionPolicy44.candidateDraft(machine.candidates).map(format) ?? ""
                 }
-                message="Đã tìm thấy ứng viên. Hãy in thử để xác nhận."
+                message=machine.candidates.count > 1 ? "Tìm thấy nhiều IP. Chọn đúng máy in rồi kết nối." : "Đã tìm thấy ứng viên. Đang chờ xác nhận máy in."
             case .ready: record(.success,"Máy in đã được xác nhận")
             case .permissionRequired: record(.failure,"TCP bị từ chối; kiểm tra quyền Mạng cục bộ")
             case .permissionUnknown: record(.failure,"Chưa xác định được quyền hoặc đường truyền")
@@ -288,6 +291,13 @@ import Security
         if machine.total>0 && machine.examined != lastExamined && (machine.state == .searching || machine.state == .checkingPermission) {
             lastExamined=machine.examined
             record(.info,"Tiến độ dò: \(machine.examined)/\(machine.total) IP")
+        }
+        // The explicit tap is consumed once, only after the same generation has
+        // one candidate and the existing transport/ownership closure barrier drains.
+        if let ip=autoPrintIntent.consume(epoch:machine.epoch,state:machine.state,candidates:machine.candidates,
+            drained:discoveryDrained && ownership.idle,foreground:foregrounded && !operationsBlocked) {
+            record(.info,"Kết nối TCP hợp lệ; tự động in một tờ xác nhận.")
+            testPrint(ip)
         }
         syncLog()
     }
@@ -311,6 +321,7 @@ import Security
         guard !operationsBlocked, trial==nil, let discovery, ownership.beginDiscovery(drained:discoveryDrained) else {
             record(.failure,"Không thể bắt đầu kết nối lại: đang bận hoặc chưa sẵn sàng"); return
         }
+        autoPrintIntent.cancel()
         pendingSSID=nil; provisionResult=nil
         record(.info,manualIP == nil ? "Tìm máy in trong mạng Wi-Fi; không phát ESP-Touch" : "Kết nối lại bằng IP; không phát ESP-Touch")
         let rows=discovery.records()
@@ -328,14 +339,15 @@ import Security
                 message="IP không thuộc mạng cục bộ hiện tại."; record(.failure,message); discovery.driver.cancel()
             } else {
                 logDiscoveryScope(rows,selection:selected,target:manualIP)
-                let ok=discovery.driver.search(authorized:true,selection:selected,manualIP:manualIP)
+                let ok=discovery.driver.search(authorized:true,selection:selected,manualIP:manualIP,interactive:true)
+                if ok { autoPrintIntent.arm(discovery.driver.machine.epoch) }
                 message=ok ? "Đang kết nối máy in..." : "Không bắt đầu được kết nối."
                 if !ok { record(.failure,message) }
             }
         }
         refresh()
     }
-    func cancel() { startupResumeUntil=nil; guard !experimentBusy, !operationsBlocked, trial==nil else { return }; discovery?.driver.cancel(); refresh() }
+    func cancel() { startupResumeUntil=nil; autoPrintIntent.cancel(); guard !experimentBusy, !operationsBlocked, trial==nil else { return }; discovery?.driver.cancel(); refresh() }
     func testPrint(_ ip: UInt32) {
         startupResumeUntil=nil
         ownership.finishDiscovery(drained:discoveryDrained)
@@ -421,7 +433,7 @@ import Security
         if model.trial != nil { return model.sent ? "Vui lòng xác nhận giấy in." : "Đang in thử..." }
         if model.experimentBusy || model.discoveryBusy { return "Đang kết nối máy in..." }
         if model.readyIP != nil { return "Đã kết nối máy in" }
-        if model.machine.state == .candidates { return "Đã tìm thấy IP ứng viên. Hãy in thử để xác nhận." }
+        if model.machine.state == .candidates { return model.machine.candidates.count > 1 ? "Chọn đúng IP rồi kết nối lại." : model.message }
         if model.machine.state == .permissionRequired { return "Kiểm tra quyền Mạng cục bộ trong Cài đặt." }
         if model.machine.state == .noCandidate || model.machine.state == .permissionUnknown ||
            model.machine.state == .routeUnverified || model.machine.state == .incomplete { return "Không thể kết nối máy in. Xem nhật ký." }

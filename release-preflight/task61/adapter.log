@@ -1,0 +1,16 @@
+PASS explicit scan accepted
+PASS saved first thirteen bounded
+PASS no print during active probes
+PASS all closed before trial
+PASS one trial starts
+PASS no save on send without paper
+PASS confirmed paper saves target
+PASS manual probe accepted
+PASS manual ready same transport
+PASS second explicit scan
+PASS route loss cancels and no trial
+PASS stale callbacks do not produce candidate
+PASS no arm on deferred generation
+PASS explicit new generation after cooldown
+PASS background stops without print
+TOTAL TASK61 ADAPTER 15/15

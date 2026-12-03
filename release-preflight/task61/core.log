@@ -1,0 +1,26 @@
+PASS all thirteen scoped once
+PASS saved IP scheduled first
+PASS direct window reused
+PASS other timeouts do not erase pending target
+PASS late relative to old two-second window found
+PASS no identity or persistence from TCP
+PASS wait for closure
+PASS one explicit print
+PASS no duplicate on refresh
+PASS paper confirms new IP
+PASS early ready survives other deadline closures
+PASS multiple candidates never auto print
+PASS ambiguity consumes intent
+PASS no route not denial
+PASS denial cancels other twelve
+PASS route drift invalidates intent
+PASS background cancels
+PASS foreground cannot replay
+PASS startup unarmed
+PASS searching never prints
+PASS cancel terminal clears
+PASS manual stays single target
+PASS legacy permission sweep unchanged
+PASS wide scope retains prior bound
+PASS existing global cap
+TOTAL TASK61 CORE 25/25

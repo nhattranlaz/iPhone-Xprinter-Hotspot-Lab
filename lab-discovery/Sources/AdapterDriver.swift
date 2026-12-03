@@ -14,6 +14,7 @@ import Foundation
     private var reconnect = false, busy = false
     private var ownershipBlocked = false
     private var savedProbeOnly = false
+    private var interactiveSearch = false
     private var startupResumeConsumed = false
     // A transport with uncertain closure may not be followed by a new probe.
     // Preserve already-confirmed profile; prevent path-change reconnect too.
@@ -50,15 +51,20 @@ import Foundation
         if !value { consent=nil; reconnect=false; selected=nil; machine.background(); flush() }
     }
     // authorized is explicit user consent for this local context, NOT iOS permission.
-    @discardableResult func search(authorized: Bool, selection: Record? = nil, manualIP: String? = nil) -> Bool {
-        guard authorized, foregrounded, !ownershipBlocked, !busy, running.isEmpty else { return false }
-        savedProbeOnly=false; selected=selection
+    @discardableResult func search(authorized: Bool, selection: Record? = nil, manualIP: String? = nil, interactive: Bool = false) -> Bool {
+        guard authorized, foregrounded, !ownershipBlocked, !busy, running.isEmpty,
+              !interactive || clock() >= machine.retryAfter else { return false }
+        savedProbeOnly=false; interactiveSearch=interactive; selected=selection
         guard let c=current() else { consent=nil; reconnect=false; machine.networkChanged(now:clock()); flush(); return false }
         if let manualIP {
             guard let ip=parse(manualIP), c.peers.contains(ip) else { consent=nil; reconnect=false; machine.cancel(); flush(); return false }
             manualTarget=ip
         } else { manualTarget=nil }
-        consent=c; reconnect=true; startIfPossible(); return true
+        let before=machine.epoch
+        consent=c; reconnect=true; startIfPossible()
+        // Explicit print intent may only bind to a newly started generation.
+        if interactive && machine.epoch==before { reconnect=false; consent=nil; return false }
+        return true
     }
     // One explicit-owner-authorized startup probe of the saved IP only. A saved
     // IP is a hint, never printer identity; the caller owns the one-shot window.
@@ -71,17 +77,18 @@ import Foundation
     @discardableResult func resumeSavedCandidate() -> Bool {
         guard canResumeSavedCandidate, let host=machine.profile?.host,
               let context=try? resolve(snapshot()).get(), context.peers.contains(host) else { return false }
-        selected=nil; manualTarget=host; consent=context; savedProbeOnly=true; startupResumeConsumed=true
+        selected=nil; manualTarget=host; consent=context; savedProbeOnly=true; startupResumeConsumed=true; interactiveSearch=false
         reconnect=true; startIfPossible(); return true
     }
     private func startIfPossible() {
         guard foregrounded,!ownershipBlocked,!busy,reconnect,running.isEmpty,clock() >= machine.retryAfter else { return }
         guard let c=current(),c==consent else { consent=nil; reconnect=false; return }
         reconnect=false; sent=[]
-        machine.start(c,now:clock(),authorized:false,permissionSweep:true,target:manualTarget); flush()
+        machine.start(c,now:clock(),authorized:false,permissionSweep:true,target:manualTarget,interactive:interactiveSearch); flush()
     }
     func pathChanged() {
         guard foregrounded else { return }
+        interactiveSearch=false
         if savedProbeOnly { consent=nil; reconnect=false; savedProbeOnly=false }
         else { reconnect = !ownershipBlocked && consent != nil }
         machine.networkChanged(now:clock()); flush()

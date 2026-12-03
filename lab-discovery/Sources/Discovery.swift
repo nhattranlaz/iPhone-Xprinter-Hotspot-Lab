@@ -110,15 +110,19 @@ struct Machine: Sendable {
     private var observed: [UInt32:Int] = [:]
     private var cachedFirst = false
     private var permissionSweep = false
+    private var interactiveSmallScan = false
     private var draining: [Request] = []
     init(profile: Profile?) { self.profile = profile }
-    mutating func start(_ c: Context, now: Int, authorized: Bool, permissionSweep: Bool = false, target: UInt32? = nil) {
+    mutating func start(_ c: Context, now: Int, authorized: Bool, permissionSweep: Bool = false, target: UInt32? = nil, interactive: Bool = false) {
         guard !printBusy else { if active.isEmpty { state = .deferred }; return }
         guard draining.isEmpty, now >= retryAfter else { return }
         if !active.isEmpty { if ctx != c { networkChanged(now:now) }; return }
         guard target.map({c.peers.contains($0)}) ?? true else { return }
         epoch &+= 1; ctx=c; lease=nil; candidates=[]; examined=0; requests=[]; cancellations=[]
         queue=target.map { [$0] } ?? c.peers; total=queue.count; observed=[:]; cachedFirst=false; self.permissionSweep=permissionSweep
+        // Explicit small-LAN search uses the known direct-IP budget in parallel.
+        // Preserve the existing 30s sweep cap and 16-socket ceiling.
+        interactiveSmallScan=interactive && permissionSweep && target == nil && total <= 13
         if let saved=profile?.host, let i=queue.firstIndex(of:saved) { queue.remove(at:i); queue.insert(saved,at:0); cachedFirst=true }
         cutoff=now+(authorized ? 15000 : 30000); state=authorized ? .searching : .checkingPermission
         pump(now)
@@ -126,10 +130,10 @@ struct Machine: Sendable {
     private mutating func pump(_ now: Int) {
         guard let c=ctx, state == .searching || state == .checkingPermission else { return }
         if now >= cutoff { end(state == .checkingPermission ? .permissionUnknown : .incomplete); return }
-        let limit = state == .checkingPermission || cachedFirst ? 1 : 16
+        let limit = interactiveSmallScan ? 16 : (state == .checkingPermission || cachedFirst ? 1 : 16)
         while active.count < limit, !queue.isEmpty {
             let ip=queue.removeFirst()
-            let window=ReconnectPolicy53.window(permissionSweep:permissionSweep,checking:state == .checkingPermission,total:total,examined:examined,cached:ip == profile?.host)
+            let window=ReconnectPolicy53.window(permissionSweep:permissionSweep,checking:state == .checkingPermission,total:interactiveSmallScan ? 1 : total,examined:examined,cached:ip == profile?.host)
             let endTime=min(cutoff,now+window)
             active.insert(ip); deadlines[ip]=endTime
             requests.append(Request(epoch:epoch,ip:ip,source:c.source,index:c.index,deadline:endTime))
@@ -147,9 +151,9 @@ struct Machine: Sendable {
         }
         let effective: ProbeResult = now >= deadline ? .timeout : result
         if state == .checkingPermission {
-            if (effective == .timeout || effective == .unreachable) && permissionSweep && !queue.isEmpty { pump(now); return }
+            if (effective == .timeout || effective == .unreachable) && permissionSweep && (!queue.isEmpty || (interactiveSmallScan && !active.isEmpty)) { pump(now); return }
             guard effective == .open || effective == .refused else { end(.permissionUnknown); return }
-            state = .searching; cutoff=now+15000
+            state = .searching; if !interactiveSmallScan { cutoff=now+15000 }
         }
         if effective == .open { candidates.append(ip); candidates.sort(); observed[ip]=now }
         pump(now)
@@ -193,4 +197,20 @@ actor DiscoveryCoordinator {
     init(profile: Profile? = nil) { machine=Machine(profile:profile) }
     func snapshot() -> Machine { machine }
     func apply(_ update: @Sendable (inout Machine) -> Void) { update(&machine) }
+}
+
+// One explicit connection action may request one trial, never an identity claim.
+struct AutoPrintIntent61 {
+    private var epoch: UInt64?
+    mutating func arm(_ value: UInt64) { epoch=value }
+    mutating func cancel() { epoch=nil }
+    mutating func consume(epoch current: UInt64, state: State, candidates: [UInt32], drained: Bool, foreground: Bool) -> UInt32? {
+        guard let expected=epoch else { return nil }
+        guard foreground, current==expected else { cancel(); return nil }
+        if state == .checkingPermission || state == .searching { return nil }
+        guard state == .candidates else { cancel(); return nil }
+        guard drained else { return nil }
+        cancel() // consume BEFORE invoking the print path, including failure.
+        return candidates.count == 1 ? candidates.first : nil
+    }
 }
