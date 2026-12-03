@@ -1,0 +1,161 @@
+# DRAFT ONLY. Outside .github/workflows; both jobs hard-disabled.
+# No package/sign/upload step. The live UDP source gate stays false.
+# Separate explicit Owner approval required for any future workflow activation.
+name: Xprinter Build 13 locked diagnostic preflight
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_preflight:
+        description: "Owner confirmed fresh ASC 2.0 inventory, no pending delivery, no added fees; preflight only"
+        required: true
+        type: boolean
+        default: false
+      seen_builds:
+        description: "Complete actual ASC 2.0 build list (JSON strings)"
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: xprinter-discovery-package
+  cancel-in-progress: false
+env:
+  IOS_BUNDLE_ID: com.nhattranlaz.xprinterhotspotlab
+  BUILD_NUMBER: '13'
+  SEEN_BUILDS: ${{ inputs.seen_builds }}
+jobs:
+  linux_regression:
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify preflight eligibility
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = clean-connection
+          test "$GITHUB_RUN_NUMBER" = 1
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "${{ github.event.repository.private }}" = false
+          test "${{ inputs.confirm_preflight }}" = true
+          bash release-preflight/task67/check-source.sh
+          PYTHONPATH=release-preflight python3 - <<'PY'
+          import json,os
+          from verify_release import candidate_check
+          seen=json.loads(os.environ['SEEN_BUILDS'])
+          candidate_check('13',seen)
+          if not set(map(str,range(4,13))).issubset(seen):
+              raise SystemExit('BLOCKED: incomplete historical ASC 2.0 build inventory')
+          print('PASS Owner-attested inventory; not independent ASC API verification')
+          PY
+      - name: Replay all locked diagnostic assertions
+        run: |
+          set -euo pipefail
+          bash release-preflight/task67/replay.sh | tee "$RUNNER_TEMP/current397.log"
+          grep -Fx 'TOTAL TASK67 397/397; standalone Linux regression only' "$RUNNER_TEMP/current397.log"
+  native_preflight:
+    needs: linux_regression
+    if: ${{ false }}
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify preflight eligibility and preserve inventory
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = clean-connection
+          test "$GITHUB_RUN_NUMBER" = 1
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "${{ github.event.repository.private }}" = false
+          test "${{ inputs.confirm_preflight }}" = true
+          bash release-preflight/task67/check-source.sh
+          PYTHONPATH=release-preflight python3 - <<'PY'
+          import json,os
+          from verify_release import candidate_check
+          seen=json.loads(os.environ['SEEN_BUILDS'])
+          candidate_check('13',seen)
+          if not set(map(str,range(4,13))).issubset(seen):
+              raise SystemExit('BLOCKED: incomplete historical ASC 2.0 build inventory')
+          print('PASS Owner-attested inventory; not independent ASC API verification')
+          PY
+          printf '%s' "$SEEN_BUILDS" > "$RUNNER_TEMP/seen-builds.json"
+          (cd release-preflight && python3 -m unittest -v test_verify_release.py test_verify_icon.py)
+      - name: Verify required secrets
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          API_KEY: ${{ secrets.APP_STORE_CONNECT_API_KEY_P8 }}
+          CERT: ${{ secrets.APPLE_DISTRIBUTION_P12_BASE64 }}
+          CERT_PASSWORD: ${{ secrets.APPLE_DISTRIBUTION_P12_PASSWORD }}
+          PROFILE: ${{ secrets.APPLE_PROVISIONING_PROFILE_BASE64 }}
+        run: |
+          for v in APPLE_TEAM_ID KEY_ID ISSUER_ID API_KEY CERT CERT_PASSWORD PROFILE; do
+            [ -n "${!v}" ] || { echo "::error::Missing required secret: $v"; exit 1; }
+          done
+      - name: Verify supported Xcode and iOS SDK
+        run: |
+          set -euo pipefail
+          xcodebuild -version | tee "$RUNNER_TEMP/xcode-version.log"
+          grep -E '^Xcode (26|27)(\.|$)' "$RUNNER_TEMP/xcode-version.log"
+          xcrun --sdk iphoneos --show-sdk-version | tee "$RUNNER_TEMP/sdk-version.log"
+          grep -E '^(26|27)(\.|$)' "$RUNNER_TEMP/sdk-version.log"
+      - name: Typecheck all 21 target Swift files with gate false
+        run: |
+          set -euo pipefail
+          bash release-preflight/task66/native-sdk-gate.sh
+      - name: Verify signing assets and decoded profile (no signing or archive)
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          CERT: ${{ secrets.APPLE_DISTRIBUTION_P12_BASE64 }}
+          CERT_PASSWORD: ${{ secrets.APPLE_DISTRIBUTION_P12_PASSWORD }}
+          PROFILE: ${{ secrets.APPLE_PROVISIONING_PROFILE_BASE64 }}
+        run: |
+          set -euo pipefail
+          umask 077
+          KEYCHAIN="$RUNNER_TEMP/lab-signing.keychain-db"
+          python3 - <<'PY'
+          import base64, os, pathlib
+          temp = pathlib.Path(os.environ["RUNNER_TEMP"])
+          for env_name, filename in [("CERT", "cert.p12"), ("PROFILE", "profile.mobileprovision")]:
+              raw = "".join(os.environ[env_name].split())
+              try:
+                  data = base64.b64decode(raw, validate=True)
+              except Exception as exc:
+                  raise SystemExit(f"{env_name} base64 decode failed: {exc}")
+              if not data:
+                  raise SystemExit(f"{env_name} decoded to empty data")
+              (temp / filename).write_bytes(data)
+              print(f"{env_name} decoded bytes: {len(data)}")
+          PY
+          test -s "$RUNNER_TEMP/cert.p12"
+          test -s "$RUNNER_TEMP/profile.mobileprovision"
+          security create-keychain -p lab "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p lab "$KEYCHAIN"
+          security import "$RUNNER_TEMP/cert.p12" -P "$CERT_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN"
+          security set-key-partition-list -S apple-tool:,apple: -s -k lab "$KEYCHAIN"
+          security list-keychains -d user -s "$KEYCHAIN"
+          security find-identity -v -p codesigning "$KEYCHAIN"
+          security cms -D -i "$RUNNER_TEMP/profile.mobileprovision" > "$RUNNER_TEMP/profile.plist"
+          UUID=$(/usr/libexec/PlistBuddy -c 'Print :UUID' "$RUNNER_TEMP/profile.plist")
+          PROFILE_NAME=$(/usr/libexec/PlistBuddy -c 'Print :Name' "$RUNNER_TEMP/profile.plist")
+          PROFILE_TEAM=$(/usr/libexec/PlistBuddy -c 'Print :TeamIdentifier:0' "$RUNNER_TEMP/profile.plist")
+          APP_IDENTIFIER=$(/usr/libexec/PlistBuddy -c 'Print :Entitlements:application-identifier' "$RUNNER_TEMP/profile.plist")
+          test "$PROFILE_TEAM" = "$APPLE_TEAM_ID"
+          test "$APP_IDENTIFIER" = "$APPLE_TEAM_ID.$IOS_BUNDLE_ID"
+          python3 release-preflight/verify_release.py --profile "$RUNNER_TEMP/profile.plist" --team "$APPLE_TEAM_ID" --build "$BUILD_NUMBER" --seen-builds "$RUNNER_TEMP/seen-builds.json"
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          cp "$RUNNER_TEMP/profile.mobileprovision" "$HOME/Library/MobileDevice/Provisioning Profiles/$UUID.mobileprovision"
+          echo "PROFILE_UUID=$UUID" >> "$GITHUB_ENV"
+          echo "PROFILE_NAME=$PROFILE_NAME" >> "$GITHUB_ENV"
+      - name: Record preflight only
+        run: |
+          echo 'PREFLIGHT ONLY; no application archive, package, signing or upload'
+          echo 'Separate approved source gate change, fresh full regression and release authorization required'

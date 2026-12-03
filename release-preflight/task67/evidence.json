@@ -1,0 +1,221 @@
+{
+  "task": "XPRINTER-BUILD13-DIAGNOSTIC-PREFLIGHT-67",
+  "sourceHead": "840253afb43681e2fb054515f5c0c362e4eb76f9",
+  "environment": "Swift 6.2.1 Linux",
+  "regression": {
+    "passed": 397,
+    "failed": 0,
+    "method": "18 retained test executables rerun; logs byte-identical to task66 and pinned Git blobs",
+    "logs": [
+      {
+        "suite": "v1",
+        "passed": 27,
+        "path": "release-preflight/task50/v1.log",
+        "gitBlob": "e2bc6db594f25919b46f35fb62489e0f60fe34a5"
+      },
+      {
+        "suite": "session",
+        "passed": 17,
+        "path": "release-preflight/task50/session.log",
+        "gitBlob": "c2163472fde42f9bdd54cb84cd9b92b7b8a00f49"
+      },
+      {
+        "suite": "cut",
+        "passed": 6,
+        "path": "release-preflight/task49/cut.log",
+        "gitBlob": "29a1aee99f60424b77168ef95f804e99c5d00308"
+      },
+      {
+        "suite": "print",
+        "passed": 33,
+        "path": "lab-ui/ui-35/print.log",
+        "gitBlob": "6c44d8fdd1bb6c3b67992fed3f90156f1e62ae2d"
+      },
+      {
+        "suite": "worker",
+        "passed": 17,
+        "path": "release-preflight/task51/worker.log",
+        "gitBlob": "ba306abe85ca0cdd111e882187545d7bd9c92afe"
+      },
+      {
+        "suite": "recovery53",
+        "passed": 27,
+        "path": "release-preflight/task53/recovery.log",
+        "gitBlob": "69fb5be0f0b921205750367e9195c6c1a2a8bc1e"
+      },
+      {
+        "suite": "adapter53",
+        "passed": 27,
+        "path": "lab-discovery/evidence/adapter-swift-linux.log",
+        "gitBlob": "efdac7d21d0439d953dc75feb3908a81f6aa8628"
+      },
+      {
+        "suite": "core45",
+        "passed": 39,
+        "path": "release-preflight/task45/core.log",
+        "gitBlob": "453c30f759118d6aa6804fa790fabace766d81a4"
+      },
+      {
+        "suite": "lifecycle54",
+        "passed": 20,
+        "path": "release-preflight/task54/lifecycle.log",
+        "gitBlob": "3a40ab6f1279f95ab5cf735ba4a7ff23c22214c1"
+      },
+      {
+        "suite": "ready56",
+        "passed": 14,
+        "path": "release-preflight/task56/ready.log",
+        "gitBlob": "dec5bfa99c8f6928d05f16893e808cddfd4afa64"
+      },
+      {
+        "suite": "core61",
+        "passed": 25,
+        "path": "release-preflight/task61/core.log",
+        "gitBlob": "d65ad87fda7f9ab42bed8521e09db2322089e74c"
+      },
+      {
+        "suite": "adapter61",
+        "passed": 15,
+        "path": "release-preflight/task61/adapter.log",
+        "gitBlob": "f71f38b8635ebe29d259b8c7f533b5e6d53b9a04"
+      },
+      {
+        "suite": "research64",
+        "passed": 25,
+        "path": "release-preflight/task64/research64.log",
+        "gitBlob": "279f3b6d09d2b75a52268db6623d26d47e5a8a9a"
+      },
+      {
+        "suite": "diagnostic65",
+        "passed": 31,
+        "path": "release-preflight/task65/diagnostic65.log",
+        "gitBlob": "41859781d0411e4c492dd75aeee527a121ec5a2a"
+      },
+      {
+        "suite": "ModelCases63",
+        "passed": 40,
+        "path": "release-preflight/task63/ModelCases63.log",
+        "gitBlob": "069ca115f1277cd403881fbf842f2f624c440af6"
+      },
+      {
+        "suite": "AuthorizationCases63",
+        "passed": 13,
+        "path": "release-preflight/task63/AuthorizationCases63.log",
+        "gitBlob": "7eef461c245c1d40be002abccf4cf2e6244e39c0"
+      },
+      {
+        "suite": "IdentityGate62",
+        "passed": 3,
+        "path": "release-preflight/task63/IdentityGate62.log",
+        "gitBlob": "1eb7936c36e0cd3d8dc59be2cef1a18c4b3ff54a"
+      },
+      {
+        "suite": "integration66",
+        "passed": 18,
+        "path": "release-preflight/task66/integration66.log",
+        "gitBlob": "b1cee1a9c9d19b02da762f81b02bcea1d01c1d64"
+      }
+    ]
+  },
+  "staticChecks": [
+    {
+      "name": "exact current HEAD",
+      "pass": true
+    },
+    {
+      "name": "exact 21 unique Swift targets",
+      "pass": true
+    },
+    {
+      "name": "all target sources pinned",
+      "pass": true
+    },
+    {
+      "name": "every file pin resolves",
+      "pass": true
+    },
+    {
+      "name": "total 397 in 18 suites",
+      "pass": true
+    },
+    {
+      "name": "each regression log is pinned",
+      "pass": true
+    },
+    {
+      "name": "same source lock false",
+      "pass": true
+    },
+    {
+      "name": "native gate source lock",
+      "pass": true
+    },
+    {
+      "name": "both draft jobs hard disabled",
+      "pass": true
+    },
+    {
+      "name": "only manual trigger",
+      "pass": true
+    },
+    {
+      "name": "no archive/export/upload actions",
+      "pass": true
+    },
+    {
+      "name": "runner standard labels",
+      "pass": true
+    },
+    {
+      "name": "fresh build inventory 4 through 12",
+      "pass": true
+    },
+    {
+      "name": "no automatic retry",
+      "pass": true
+    },
+    {
+      "name": "native gate present",
+      "pass": true
+    },
+    {
+      "name": "profile check retained",
+      "pass": true
+    },
+    {
+      "name": "current entitlement enabled",
+      "pass": true
+    },
+    {
+      "name": "local network description present",
+      "pass": true
+    },
+    {
+      "name": "Build12 active workflow remains unchanged",
+      "pass": true
+    }
+  ],
+  "sourcePins": 75,
+  "targetSwiftCount": 21,
+  "appBuild": false,
+  "liveUDP": false,
+  "workflowDispatch": false,
+  "upload": false,
+  "appSourceChanged": false,
+  "workflowActiveChanged": false,
+  "preflightDraft": "disabled outside .github/workflows; no archive/upload steps",
+  "aggregateReplay": "PREPARED NOT RUN",
+  "nativeSDK": "NOT RUN",
+  "signing": "NOT VERIFIED",
+  "ascInventory": "NOT VERIFIED",
+  "billing": "PUBLIC standard runner policy only; account not verified",
+  "build12Run": 46866054663,
+  "release": "BLOCKED",
+  "references": [
+    "https://developer.apple.com/support/upcoming-requirements/requirement-20260428a",
+    "https://developer.apple.com/app-store/submitting/",
+    "https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy",
+    "https://developer.apple.com/documentation/technotes/tn3151-choosing-the-right-networking-api",
+    "https://docs.github.com/en/actions/reference/runners/github-hosted-runners"
+  ]
+}
