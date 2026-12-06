@@ -1,0 +1,21 @@
+test_changed_candidate (test_package_contract.ContractTests.test_changed_candidate) ... ok
+test_duplicate_records_deduped (test_package_contract.ContractTests.test_duplicate_records_deduped) ... ok
+test_empty_profile (test_package_contract.ContractTests.test_empty_profile) ... ok
+test_export_exact_number_and_no_upload (test_package_contract.ContractTests.test_export_exact_number_and_no_upload) ... ok
+test_invalid_number_rejected (test_package_contract.ContractTests.test_invalid_number_rejected) ... ok
+test_missing_history_rejected (test_package_contract.ContractTests.test_missing_history_rejected) ... ok
+test_next_13 (test_package_contract.ContractTests.test_next_13) ... ok
+test_no_pending_publish (test_package_contract.ContractTests.test_no_pending_publish) ... ok
+test_other_platform_rejected (test_package_contract.ContractTests.test_other_platform_rejected) ... ok
+test_other_version_rejected (test_package_contract.ContractTests.test_other_version_rejected) ... ok
+test_pending_reserves_number_without_blocking_package (test_package_contract.ContractTests.test_pending_reserves_number_without_blocking_package) ... ok
+test_processing_build_reserved (test_package_contract.ContractTests.test_processing_build_reserved) ... ok
+test_unknown_build_state_rejected (test_package_contract.ContractTests.test_unknown_build_state_rejected) ... ok
+test_unknown_upload_state_rejected (test_package_contract.ContractTests.test_unknown_upload_state_rejected) ... ok
+test_wrong_team (test_package_contract.ContractTests.test_wrong_team) ... ok
+test_wrong_template (test_package_contract.ContractTests.test_wrong_template) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.001s
+
+OK
