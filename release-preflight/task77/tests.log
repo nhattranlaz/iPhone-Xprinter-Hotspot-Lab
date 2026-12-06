@@ -1,0 +1,18 @@
+test_13 (test_asc_preflight.Tests.test_13) ... ok
+test_empty_or_lower_inventory (test_asc_preflight.Tests.test_empty_or_lower_inventory) ... ok
+test_es256_token (test_asc_preflight.Tests.test_es256_token) ... ok
+test_failed_reserved_conservatively (test_asc_preflight.Tests.test_failed_reserved_conservatively) ... ok
+test_foreign_next_and_cycle (test_asc_preflight.Tests.test_foreign_next_and_cycle) ... ok
+test_invalid_number (test_asc_preflight.Tests.test_invalid_number) ... ok
+test_next (test_asc_preflight.Tests.test_next) ... ok
+test_other_version_terminal (test_asc_preflight.Tests.test_other_version_terminal) ... ok
+test_page_next (test_asc_preflight.Tests.test_page_next) ... ok
+test_pending_build (test_asc_preflight.Tests.test_pending_build) ... ok
+test_pending_uploads (test_asc_preflight.Tests.test_pending_uploads) ... ok
+test_upload_not_in_builds (test_asc_preflight.Tests.test_upload_not_in_builds) ... ok
+test_wrong_app_version (test_asc_preflight.Tests.test_wrong_app_version) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.033s
+
+OK
