@@ -465,3 +465,8 @@ Owner explicitly confirms Build13 unused on ASC, no upload processing, no additi
 ## XPRINTER-ASC-READ-ONLY-TEST-78 — 2026-12-06
 - [x] [Read-only diagnostic and actual local tests](../../release-preflight/task78/README.md): 25/25 Python, YAML parse and 11 structural assertions; reproduced ambiguous block on synthetic cases. Preserve 109 source pins and 18 historical log pins.
 - [ ] Run new manual GET-only test once, inspect actual state metadata, then resolve verified cause and independently validate current native prerequisites. No release, build, signing or upload in task78. No retry of tasks76/77.
+
+
+## XPRINTER-FIRST-PRINT-RELEASE-79 — 2026-12-06
+- [x] [Local scope regression tests and one-shot release](../../release-preflight/task79/README.md): 12/12 new Python tests, 15 static workflow checks, exact YAML parse, 14 shell syntax and 5 embedded Python syntax checks; 109 previous pins intact.
+- [ ] Observe the authorized single GitHub release run and actual selected build, SDK/signing/Multicast, IPA upload and ASC processing. No retry or separate Actions test.

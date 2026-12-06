@@ -348,3 +348,7 @@ Task76 failed before build due to missing manual inventory; no retry. Use existi
 
 ## XPRINTER-ASC-READ-ONLY-TEST-78 — 2026-12-06
 Owner requires tests before any further release after 76/77 preflight failures. Preserve 109 pins and all previous evidence. Local 25/25 Python tests (13 original, 12 diagnostic), YAML parser and 11 structure checks. Actual ASC row reason unproven. Diagnostic-only new manual workflow, GET-only, no build/sign/upload, old workflows untouched. Require live diagnostic and current native checks before release; no guessing, retry or WWT2 changes.
+
+
+## XPRINTER-FIRST-PRINT-RELEASE-79 — 2026-12-06
+Owner directs actual GitHub build, auto number, no separate Actions testing. Scoped ASC iOS 2.0 inventory; retain fail-closed handling for actual target pending/unknown states. Actual local red 7/12, green 12/12, YAML, 14 shell and 5 embedded Python syntax checks; no claim of real ASC. Preserve 109 pins and all prior evidence. One push-triggered release, exact branch/path/previous SHA and run1/attempt1, standard free public macOS runner; no retry, WWT2 or paid resource. Confirm actual run before claiming build/upload.
