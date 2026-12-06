@@ -497,3 +497,7 @@ Run 47661171600, job 146118832789, attempt 1: completed/success. Exact source 3a
 ## XPRINTER-STANDARD-RELEASE-82 — 2026-12-06
 - [x] [Narrow legacy delivery correction and executed local tests](../../release-preflight/task82/README.md): only Build1/2 AWAITING_UPLOAD exempt; red 8/10, green 10/10, 15 workflow predicates, preserve task81 package and 109/18 pins.
 - [ ] Verify actual one-shot build and conditional upload result, actual number, signed IPA and Apple processing. No retry, separate Actions test or Apple record deletion.
+
+
+## Actual run checkpoint — 2026-12-06
+GitHub run 47663018995 / job 146124616756, push, attempt 1. Status in_progress, conclusion not yet available. Successful steps: Set up job; Run actions/checkout@v4; Verify pinned application and release helpers; Plan candidate and separate package from delivery; Verify required secrets; Verify supported Xcode and iOS SDK; Typecheck all 21 current Swift target files. Failed steps: none observed. Do not infer selected build, IPA digest or Apple acceptance until logs support them. No repeat trigger. WWT2 unchanged.

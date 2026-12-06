@@ -30,8 +30,114 @@
       "state": "AWAITING_UPLOAD"
     }
   ],
-  "status": "PREPARED_FOR_AUTHORIZED_TRIGGER",
+  "status": "ACTUAL_RUN_OBSERVED",
   "selectedBuild": null,
   "native": "NOT_RUN",
-  "upload": "NOT_RUN"
+  "upload": "NOT_RUN",
+  "observed": {
+    "runId": 47663018995,
+    "jobId": 146124616756,
+    "event": "push",
+    "attempt": 1,
+    "head": "27cdc539363320efdcd62f581591522a9b58009c",
+    "status": "in_progress",
+    "conclusion": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify pinned application and release helpers",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Plan candidate and separate package from delivery",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify required secrets",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify supported Xcode and iOS SDK",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Typecheck all 21 current Swift target files",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Install XcodeGen",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "Generate clean app icons",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Generate exact current project",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Install and verify signing assets",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Archive ESP-Touch V1 and TCP reconnect app",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Export IPA",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Inspect exported IPA exactly as Apple receives it",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Record verified package result",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Recheck Apple inventory immediately before upload",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Verify same-job IPA and upload once (no artifact)",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Record package-only result when delivery is not ready",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "pending",
+        "conclusion": null
+      }
+    ]
+  }
 }
