@@ -1,0 +1,34 @@
+PASS begin active
+PASS duplicate blocked
+PASS stale ready
+PASS ready sends once
+PASS duplicate ready
+PASS send requests cancel
+PASS send not closed
+PASS cannot begin before close
+PASS duplicate send ignored
+PASS late failure does not request duplicate close
+PASS late failure close returns failed
+PASS closed releases
+PASS duplicate close
+PASS next generation
+PASS stale close ignored
+PASS stale send ignored
+PASS failure requests close
+PASS failed still owns
+PASS failed close releases
+PASS unsolicited close fails
+PASS background cancels
+PASS ready after cancellation ignored
+PASS abandoned close
+PASS ready for failure
+PASS send failure cancels
+PASS send failure closed
+PASS premature closure timer ignored
+PASS deadline cancels
+PASS close deadline uncertain
+PASS quarantine blocks new job
+PASS late close cannot clear quarantine
+PASS probe requests close
+PASS probe only after close
+TOTAL 33/33

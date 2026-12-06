@@ -1,0 +1,6 @@
+PASS no premature trace
+PASS pending trace visible
+PASS final trace once
+PASS failed trace preserved
+PASS reset clears display
+TOTAL 5/5

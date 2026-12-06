@@ -25,7 +25,14 @@ struct PrintLifecycle35 {
         outcome = success ? .sent : .failed; return .cancel
     }
     mutating func stop(_ id: UInt64, abandoned: Bool = false) -> Action {
-        guard active, token == id, outcome == nil else { return .none }
+        guard active, token == id else { return .none }
+        if outcome == .sent || outcome == .probe {
+            // A failure or abandonment during close invalidates the provisional result.
+            // The close request and its deadline already exist; do not repeat either.
+            outcome = abandoned ? .abandoned : .failed
+            return .none
+        }
+        guard outcome == nil else { return .none }
         outcome = abandoned ? .abandoned : .failed; return .cancel
     }
     mutating func closed(_ id: UInt64) -> Action {
@@ -38,6 +45,8 @@ struct PrintLifecycle35 {
     }
 }
 
+#if !os(iOS)
+// Historical test fixture; excluded from the iOS application.
 // XP-Q200 partial cutter: GS V 66 0 feeds to the cut position then cuts.
 // Preserve the complete previously accepted receipt prefix and use one TCP send.
 enum TestPrintPayload49 {
@@ -45,6 +54,8 @@ enum TestPrintPayload49 {
         Data([0x1B,0x40]) + Data("XPRINTER IOS CLEAN LAB\nTCP 9100 PASS\n\n\n".utf8) + Data([0x1D,0x56,0x42,0x00])
     }
 }
+
+#endif
 
 // Fixed synthetic short receipt. ASCII avoids an unverified printer code page.
 enum SampleBillPayload73 {
@@ -97,6 +108,14 @@ struct FirstPrintSeries71 {
     private(set) var rows: [String] = []
     private var origin: Double?
     private var count = 0
+    // A single trace source for both visible and copied logs, even before paper confirmation.
+    var logRows: [String] {
+        guard let a = active, let result = a.result else { return rows }
+        return rows + [render(a, result: result, paper: "pending")]
+    }
+    private func render(_ a: Attempt, result: Transport, paper: String) -> String {
+        "#\(a.number) epoch=\(a.epoch) +\(a.elapsedMs)ms tcp=\(result.rawValue) paper=\(paper)\n" + a.trace.joined(separator: "\n")
+    }
     mutating func mark(now: Double) -> Bool {
         guard active == nil else { return false }
         origin = now; count = 0; rows = []; return true
@@ -116,7 +135,7 @@ struct FirstPrintSeries71 {
     @discardableResult mutating func paper(_ outcome: Paper) -> Bool {
         guard let a = active, let result = a.result, result == .sent || outcome == .unknown else { return false }
         if rows.count == 12 { rows.remove(at: 1) }
-        rows.append("#\(a.number) epoch=\(a.epoch) +\(a.elapsedMs)ms tcp=\(result.rawValue) paper=\(outcome.rawValue)\n" + a.trace.joined(separator: "\n"))
+        rows.append(render(a, result: result, paper: outcome.rawValue))
         active = nil; return true
     }
 }

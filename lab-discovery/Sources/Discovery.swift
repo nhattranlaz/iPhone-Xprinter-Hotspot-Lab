@@ -189,15 +189,21 @@ struct Machine: Sendable {
         guard state == .searching || state == .candidates, let t=observed[ip], candidates.contains(ip) else { return false }; return now >= t && now-t < 30000
     }
     func handoff(now: Int) -> UInt32? { guard state == .ready, !printBusy, let l=lease, now >= l.issued, now < l.expiry, draining.isEmpty else { return nil }; return l.host }
+    #if !os(iOS)
+    // Historical test helper; not part of the iOS target.
     static func bonjourEnabled(documentedService: String?) -> Bool { documentedService.map { !$0.isEmpty } ?? false }
+    #endif
 }
-// Serialize state transitions. Platform adapter owns actual socket lifecycle, reports close before next generation.
+#if !os(iOS)
+// Historical test-only coordinator. The app uses AdapterDriver on MainActor.
 actor DiscoveryCoordinator {
     private var machine: Machine
     init(profile: Profile? = nil) { machine=Machine(profile:profile) }
     func snapshot() -> Machine { machine }
     func apply(_ update: @Sendable (inout Machine) -> Void) { update(&machine) }
 }
+
+#endif
 
 // One explicit connection action may request one trial, never an identity claim.
 struct AutoPrintIntent61 {

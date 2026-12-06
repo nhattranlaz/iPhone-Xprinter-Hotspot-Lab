@@ -1,0 +1,18 @@
+PASS first send
+PASS no duplicate ready
+PASS send requests close
+PASS closing blocks new print
+PASS late failure does not cancel twice
+PASS late failure invalidates sent
+PASS stale failure ignored
+PASS second send
+PASS second close request
+PASS normal close remains sent
+PASS abandon during close no second cancel
+PASS abandon invalidates sent
+PASS failure before ready
+PASS failed close
+PASS close deadline quarantines
+PASS quarantine blocks print
+PASS late close cannot release quarantine
+TOTAL 17/17

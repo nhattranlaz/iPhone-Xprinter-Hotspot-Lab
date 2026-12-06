@@ -41,7 +41,7 @@ import Security
     var savedIP: String? { profileStore?.load().map { format($0.host) } }
     @Published private(set) var firstPrintSeries = FirstPrintSeries71()
     func copiedLog() -> String {
-        journal.copyText() + "\n--- FIRST PRINT SERIES ---\n" + firstPrintSeries.rows.joined(separator: "\n---\n")
+        journal.copyText() + "\n--- FIRST PRINT SERIES ---\n" + firstPrintSeries.logRows.joined(separator: "\n---\n")
     }
     func markFirstPrintSeries() {
         guard foregrounded, !operationsBlocked, trial == nil, ownership.idle, discoveryDrained else { return }
@@ -83,8 +83,9 @@ import Security
     @Published private(set) var readyIP: String?
     @Published private(set) var message = "Chưa kết nối máy in"
     @Published private(set) var trial: Trial?
-    @Published private(set) var sent = false
-    private var printAbandoned=false
+    private enum PrintStage { case idle, sending, awaitingPaper, abandoned, quarantined }
+    @Published private var printStage: PrintStage = .idle
+    var sent: Bool { printStage == .awaitingPaper }
     @Published private(set) var storageError = false
     struct Trial { let epoch: UInt64; let ip: UInt32 }
     init(diagnosticTransport: DiagnosticUDP65? = nil) {
@@ -262,9 +263,6 @@ import Security
         }
         publishOwnership()
     }
-    func resetProvisionResult() {
-        if !ownership.provisionBusy && !operationsBlocked { provisionResult=nil }
-    }
     // Called only from the existing active-scene timer. One startup window,
     // no full scan, no print or automatic identity claim.
     func resumeSavedIfEligible() {
@@ -425,10 +423,10 @@ import Security
     func testPrint(_ ip: UInt32) {
         startupResumeUntil=nil
         ownership.finishDiscovery(drained:discoveryDrained)
-        guard trial==nil, let discovery, ownership.beginPrint(drained:discoveryDrained) else { return }
+        guard foregrounded, !operationsBlocked, trial==nil, let discovery, !discovery.closureUncertain, ownership.beginPrint(drained:discoveryDrained) else { return }
         let epoch=discovery.driver.machine.epoch
         guard discovery.driver.beginTrial(epoch:epoch,ip:ip) else { ownership.rejectPrintBeforeOpen(); message="IP đã hết hạn hoặc đang dò. Hãy tìm lại."; refresh(); return }
-        trial=Trial(epoch:epoch,ip:ip); sent=false; printAbandoned=false
+        trial=Trial(epoch:epoch,ip:ip); printStage = .sending
         if let number=firstPrintSeries.begin(epoch:epoch,now:ProcessInfo.processInfo.systemUptime) {
             record(.info,"Lượt kiểm thử #\(number), epoch=\(epoch), mẫu Bill TEST-001.")
         }
@@ -441,16 +439,15 @@ import Security
     }
     private func printEvent(_ event: PrinterTCPClient.Event) {
         guard trial != nil else { return }
-        for entry in printer.trace.entries { record(.info,entry) }
         switch event {
         case .uncertain:
             firstPrintSeries.transport(.uncertain,trace:printer.trace.entries)
-            sent=false; ownership.finishPrint(closed:false); publishOwnership()
+            printStage = .quarantined; ownership.finishPrint(closed:false); publishOwnership()
             message="In thử: chưa xác nhận đóng kết nối. Thoát hẳn ứng dụng."; record(.failure,message)
         case .closed(let result):
             firstPrintSeries.transport(result == .sent ? .sent : .failed,trace:printer.trace.entries)
-            if result == .sent && foregrounded && !printAbandoned {
-                sent=true; message="Đã gửi lệnh và đóng kết nối. Chỉ xác nhận nếu đúng máy in đã in giấy."; record(.success,"Lệnh in đã gửi và TCP đã đóng; chờ xác nhận giấy")
+            if result == .sent && foregrounded && printStage == .sending {
+                printStage = .awaitingPaper; message="Đã gửi lệnh và đóng kết nối. Chỉ xác nhận nếu đúng máy in đã in giấy."; record(.success,"Lệnh in đã gửi và TCP đã đóng; chờ xác nhận giấy")
             } else {
                 finishUnconfirmedPrint("In thử chưa được xác nhận. Có thể tìm lại máy in; không tự gửi lại.")
             }
@@ -459,15 +456,16 @@ import Security
     }
     func cancelPrintForLifecycle() {
         guard trial != nil, !operationsBlocked else { return }
-        printAbandoned=true
-        if sent { finishUnconfirmedPrint("In thử đã hủy xác nhận. Hãy tìm lại máy in.") }
+        let awaitingPaper=sent
+        printStage = .abandoned
+        if awaitingPaper { finishUnconfirmedPrint("In thử đã hủy xác nhận. Hãy tìm lại máy in.") }
         else { printer.cancel() }
     }
     private func finishUnconfirmedPrint(_ notice:String) {
         guard let t=trial, let discovery else { return }
         _ = firstPrintSeries.paper(.unknown)
         discovery.driver.abortTrialAfterClose(epoch:t.epoch,ip:t.ip)
-        trial=nil; sent=false; printAbandoned=false; pendingSSID=nil
+        trial=nil; printStage = .idle; pendingSSID=nil
         ownership.finishPrint(closed:true); publishOwnership()
         message=notice; record(.failure,notice); refresh()
     }
@@ -477,14 +475,14 @@ import Security
         finishUnconfirmedPrint("In thử chưa có giấy xác nhận. Hãy tìm lại máy in.")
     }
     func confirmPaper() {
-        guard let t=trial, sent, !operationsBlocked, !printAbandoned, foregrounded, let discovery else { return }
+        guard let t=trial, sent, !operationsBlocked, foregrounded, let discovery else { return }
         _ = firstPrintSeries.paper(.complete)
         let ok=discovery.driver.finishTrial(epoch:t.epoch,ip:t.ip,sent:true,paper:true)
         if ok { ipDraft=format(t.ip); record(.success,"Đã xác nhận và lưu IP \(format(t.ip))") }
         else { record(.failure,"Chưa xác nhận hoặc không lưu được hồ sơ") }
         if ok, let ssid=pendingSSID { UserDefaults.standard.set(ssid,forKey:"XPLConfirmedSSID42") }
         pendingSSID=nil
-        trial=nil; sent=false; printAbandoned=false
+        trial=nil; printStage = .idle
         ownership.finishPrint(closed:true); publishOwnership()
         message=ok ? "Đã xác nhận giấy và lưu IP. Sẵn sàng thao tác tiếp theo." : "Chưa xác nhận được máy in. Hãy tìm lại."
         refresh()
@@ -615,6 +613,9 @@ import Security
                                         Text(entry.message).font(.caption)
                                             .foregroundStyle(entry.level == .failure ? Color.red : (entry.level == .success ? Color.green : Color.primary))
                                     }.frame(maxWidth:.infinity,alignment:.leading)
+                                }
+                                ForEach(model.firstPrintSeries.logRows, id: \.self) { entry in
+                                    Text(entry).font(.caption.monospaced()).frame(maxWidth:.infinity,alignment:.leading)
                                 }
                             }.padding(.vertical,8)
                             Button { UIPasteboard.general.string=model.copiedLog() } label: {

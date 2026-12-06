@@ -328,3 +328,7 @@ Use task72 87-file source lock at 9ca17653c382a9c131d1643ceb2b34c0fb227d0d; reta
 
 ## XPRINTER-SAMPLE-BILL-73 — 2026-12-06
 Owner requests fixed sample Bill on In thử, Lab only. Same sample for existing explicit manual-IP confirmation, no additional print trigger or warmup. ASCII synthetic TEST-001, no transaction value, visible end marker, one send and existing cut/deadlines. Keep prior evidence, no WWT2, build or release; historical task72 lock superseded only by task73 source delta for next validation. Physical cause remains unproven.
+
+
+## XPRINTER-CODE-CLEANUP-74 — 2026-12-06
+Owner-approved lab-only cleanup. Late transport failure/abandonment invalidates provisional sent/probe while still waiting for existing closure; never repeat cancel or extend deadline. One UI print stage, retained independent socket/ownership/adapter guards, one detailed trace source; historical test-only helpers excluded from iOS. Preserve previous source/evidence, including superseded expectation in old 33-check suite; new adapted suite records new behavior. No WWT2, build, Actions, upload, TestFlight, Codex, fees or new print trigger. Root cause of physical first-print truncation remains unproven.

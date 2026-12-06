@@ -95,10 +95,13 @@ import Foundation
     }
     func permissionRevoked() { reconnect=false; consent=nil; machine.permissionRevoked(); flush() }
     func cancel() { reconnect=false; consent=nil; machine.cancel(); flush() }
+    #if !os(iOS)
+    // Historical test helper. The iOS app uses beginTrial/finishTrial/abortTrialAfterClose.
     func setPrintBusy(_ value: Bool) {
         busy=value; machine.printBusy=value
         if value { reconnect=false; machine.cancel(); flush() }
     }
+    #endif
     func tick() {
         if foregrounded, let c=consent, current() != c { consent=nil; reconnect=false; machine.networkChanged(now:clock()) }
         machine.tick(clock()); flush(); startIfPossible()

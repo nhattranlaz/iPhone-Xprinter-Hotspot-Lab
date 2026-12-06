@@ -1,0 +1,78 @@
+{
+  "task": "XPRINTER-CODE-CLEANUP-74",
+  "baseline": "14c7d79862e59a1c4d76ad3c76926327e03c6d04",
+  "status": "SCOPED_SWIFT_AND_STATIC_PASS_NATIVE_HOLD",
+  "priorLock": "release-preflight/task72/source-manifest.json",
+  "priorDelta": "release-preflight/task73/source-delta.json",
+  "changedSources": [
+    {
+      "path": "clean-discovery-app/PrinterTCPClient35.swift",
+      "sha": "c415ac7cad0438e344d87fc8048b1a3761fa1eed"
+    },
+    {
+      "path": "clean-discovery-app/CleanDiscoveryApp.swift",
+      "sha": "4f09861223a9a777bef9c7ba3cf3dcb45451b539"
+    },
+    {
+      "path": "lab-discovery/Sources/Discovery.swift",
+      "sha": "e160f2dd29fb12ffb99617235063b3646d6d59a3"
+    },
+    {
+      "path": "lab-discovery/Sources/AdapterDriver.swift",
+      "sha": "502412e3f78441101e274e252c6fcbb02a083eab"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "release-preflight/task74/OriginalLifecycle.swift",
+      "sha": "bcad187b8732dced606f7066f12c51d7f17290f4"
+    },
+    {
+      "path": "release-preflight/task74/FixedLifecycle.swift",
+      "sha": "386e0e8fa36880ca4c3b7445972c15abe82ecb3a"
+    },
+    {
+      "path": "release-preflight/task74/FixedSeries.swift",
+      "sha": "4e30753f8a632cd038238413e3e6c373e491b33e"
+    },
+    {
+      "path": "release-preflight/task74/Cases.swift",
+      "sha": "1e58c8884e846e98afdb0214b799e4f80565bfc7"
+    },
+    {
+      "path": "release-preflight/task74/red.log",
+      "sha": "e5cc48b3787e2191068f099d5b19c15c68c9d198"
+    },
+    {
+      "path": "release-preflight/task74/final.log",
+      "sha": "86e029486290f4243e117dd05452804cbc9579b4"
+    },
+    {
+      "path": "release-preflight/task74/LogCases.swift",
+      "sha": "93225efd585e82c62f08ecfd3406593d20aec652"
+    },
+    {
+      "path": "release-preflight/task74/log-final.log",
+      "sha": "96ab60958effb6b7965017b71f23cae067139951"
+    },
+    {
+      "path": "release-preflight/task74/PrintCases74.swift",
+      "sha": "b74e1cfe7cbf000992d8ee261ed2629577a0d6eb"
+    },
+    {
+      "path": "release-preflight/task74/lifecycle-reg.log",
+      "sha": "81a9abfb0b8be7ad312371a7e346149b43fa1d3a"
+    }
+  ],
+  "qa": {
+    "red": 15,
+    "redTotal": 17,
+    "newLifecycle": 17,
+    "newLog": 5,
+    "seriesRegression": 19,
+    "adaptedLifecycleRegression": 33,
+    "static": 15
+  },
+  "activation": "NOT_AUTHORIZED",
+  "candidateBuild": null
+}

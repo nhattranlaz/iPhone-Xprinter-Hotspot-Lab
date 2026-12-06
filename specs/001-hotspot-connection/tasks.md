@@ -440,3 +440,8 @@ Owner explicitly confirms Build13 unused on ASC, no upload processing, no additi
 ## XPRINTER-SAMPLE-BILL-73 — 2026-12-06
 - [x] [Sample Bill source and evidence](../../release-preflight/task73/README.md): existing test print and authorized confirmation use fixed 225-byte synthetic short receipt; isolated Swift red 6/12, green 12/12, eight source checks. Prior evidence preserved.
 - [ ] Native/device validation of new exact source and fresh build authorization; no WWT2, build, Actions or upload. Physical first-print cause NOT_PROVEN.
+
+
+## XPRINTER-CODE-CLEANUP-74 — 2026-12-06
+- [x] [Lab cleanup and evidence](../../release-preflight/task74/README.md): actual Swift lifecycle red 15/17, green 17/17; log 5/5, series regression 19/19, adapted lifecycle 33/33; 15 static checks. Four source files changed. Keep historical suite/locks and previous PASS at original revisions.
+- [ ] Native SwiftUI/Network verification and fresh source lock, then physical first-print acceptance. No release or WWT2 change without separate approval.
