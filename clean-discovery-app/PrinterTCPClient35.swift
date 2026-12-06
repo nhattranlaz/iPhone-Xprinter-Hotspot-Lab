@@ -46,6 +46,22 @@ enum TestPrintPayload49 {
     }
 }
 
+// Bounded metadata only. Never stores receipt content, Wi-Fi credentials or endpoint.
+struct PrintTrace70 {
+    enum Stage: String {
+        case connectStart, ready, waiting, sendStarted, contentProcessed, sendFailed
+        case transportFailed, deadline, cancelRequested, closeRequested, cancelled, closeUncertain
+    }
+    private(set) var entries: [String] = []
+    private var start: Double = 0
+    mutating func begin(now: Double) { start = now; entries.removeAll(keepingCapacity: true) }
+    mutating func add(_ stage: Stage, now: Double, bytes: Int? = nil) {
+        if entries.count == 32 { entries.remove(at: 1) }
+        let ms = Int(max(0, now - start) * 1000)
+        entries.append("TCP +\(ms)ms \(stage.rawValue)" + (bytes.map { " bytes=\($0)" } ?? ""))
+    }
+}
+
 #if canImport(Network) && canImport(Combine)
 import Network
 import Combine
@@ -57,10 +73,16 @@ import Combine
     private var connection: NWConnection?
     private var deadline: Task<Void,Never>?
     private var completion: ((Event) -> Void)?
+    private(set) var trace = PrintTrace70()
+    private func note(_ stage: PrintTrace70.Stage, bytes: Int? = nil) {
+        trace.add(stage, now: ProcessInfo.processInfo.systemUptime, bytes: bytes)
+    }
     @discardableResult func printTest(ip: String, completion: @escaping (Event) -> Void) -> Bool {
         let bytes = TestPrintPayload49.bytes
         guard !ip.isEmpty, let id=lifecycle.begin(print:true) else { return false }
         self.completion=completion
+        trace.begin(now: ProcessInfo.processInfo.systemUptime)
+        note(.connectStart)
         let c=NWConnection(host:NWEndpoint.Host(ip),port:9100,using:.tcp)
         connection=c
         c.stateUpdateHandler={ [weak self] state in
@@ -68,16 +90,20 @@ import Combine
                 guard let self, self.lifecycle.active, self.lifecycle.token == id else { return }
                 switch state {
                 case .ready:
+                    self.note(.ready)
                     if self.lifecycle.ready(id) == .send {
+                        self.note(.sendStarted, bytes: bytes.count)
                         self.connection?.send(content:bytes,completion:.contentProcessed { [weak self] error in
                             Task { @MainActor in
-                                guard let self else { return }
+                                guard let self, self.lifecycle.active, self.lifecycle.token == id else { return }
+                                self.note(error == nil ? .contentProcessed : .sendFailed, bytes: bytes.count)
                                 self.apply(self.lifecycle.sent(id,success:error == nil),id:id)
                             }
                         })
                     }
-                case .failed: self.apply(self.lifecycle.stop(id),id:id)
-                case .cancelled: self.apply(self.lifecycle.closed(id),id:id)
+                case .waiting: self.note(.waiting)
+                case .failed: self.note(.transportFailed); self.apply(self.lifecycle.stop(id),id:id)
+                case .cancelled: self.note(.cancelled); self.apply(self.lifecycle.closed(id),id:id)
                 default: break
                 }
             }
@@ -85,18 +111,21 @@ import Combine
         deadline=Task { @MainActor [weak self] in
             do { try await Task.sleep(nanoseconds:15_000_000_000) } catch { return }
             guard let self else { return }
+            if self.lifecycle.active, self.lifecycle.token == id { self.note(.deadline) }
             self.apply(self.lifecycle.stop(id),id:id)
         }
         c.start(queue:.global(qos:.userInitiated)); return true
     }
     func cancel() {
         let id=lifecycle.token
+        if lifecycle.active { note(.cancelRequested) }
         apply(lifecycle.stop(id,abandoned:true),id:id)
     }
     private func apply(_ action: PrintLifecycle35.Action,id: UInt64) {
         switch action {
         case .none,.send: return
         case .cancel:
+            note(.closeRequested)
             deadline?.cancel()
             connection?.cancel()
             deadline=Task { @MainActor [weak self] in
@@ -105,7 +134,7 @@ import Combine
                 self.apply(self.lifecycle.closeDeadline(id),id:id)
             }
         case .closed(let result): finish(.closed(result))
-        case .uncertain: finish(.uncertain)
+        case .uncertain: note(.closeUncertain); finish(.uncertain)
         }
     }
     private func finish(_ event: Event) {

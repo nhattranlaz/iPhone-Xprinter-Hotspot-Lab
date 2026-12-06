@@ -430,6 +430,7 @@ import Security
     }
     private func printEvent(_ event: PrinterTCPClient.Event) {
         guard trial != nil else { return }
+        for entry in printer.trace.entries { record(.info,entry) }
         switch event {
         case .uncertain:
             sent=false; ownership.finishPrint(closed:false); publishOwnership()

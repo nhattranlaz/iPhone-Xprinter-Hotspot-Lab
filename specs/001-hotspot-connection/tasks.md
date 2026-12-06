@@ -420,3 +420,8 @@ Owner explicitly confirms Build13 unused on ASC, no upload processing, no additi
 
 - [x] Task69 Owner confirmation received; staged workflow activated without source change.
 - [ ] One manual native-only run with actual full ASC list; inspect logs; no retry.
+
+
+## XPRINTER-OFFICIAL-SDK-AUDIT-70 — 2026-12-06
+- [x] [Official reference audit and lab trace integration](../../release-preflight/task70/README.md): two lab source files changed; exact extracted trace 9/10 then 10/10 after retention fix; 7 source checks. Preserve prior evidence at original scope. WWT2 unchanged.
+- [ ] Obtain and inspect official SDK/demo archive and model-specific commands; physical root cause NOT_PROVEN. Propose separate synthetic long receipt/two-copy lab test. Native full app, actual device, discovery, release HOLD. No workflow dispatch/build/upload/network/fees.

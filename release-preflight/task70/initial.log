@@ -1,0 +1,11 @@
+PASS start
+PASS ready timing
+PASS send length
+PASS stack completion distinct
+PASS cancel distinct
+PASS reset
+PASS bounded
+PASS retain initial
+FAIL retain terminal
+PASS no false paper success
+9/10
