@@ -1,0 +1,15 @@
+test_collision_stops (test_delivery82.DeliveryTests.test_collision_stops) ... ok
+test_legacy_processing_stops (test_delivery82.DeliveryTests.test_legacy_processing_stops) ... ok
+test_new_candidate_if_13_used (test_delivery82.DeliveryTests.test_new_candidate_if_13_used) ... ok
+test_new_pending_stops (test_delivery82.DeliveryTests.test_new_pending_stops) ... ok
+test_no_pending_allows (test_delivery82.DeliveryTests.test_no_pending_allows) ... ok
+test_observed_legacy_records_allow_13 (test_delivery82.DeliveryTests.test_observed_legacy_records_allow_13) ... ok
+test_other_version_stops (test_delivery82.DeliveryTests.test_other_version_stops) ... ok
+test_pending_build_processing_stops (test_delivery82.DeliveryTests.test_pending_build_processing_stops) ... ok
+test_pending_candidate_not_reused (test_delivery82.DeliveryTests.test_pending_candidate_not_reused) ... ok
+test_unknown_state_stops (test_delivery82.DeliveryTests.test_unknown_state_stops) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.000s
+
+OK
