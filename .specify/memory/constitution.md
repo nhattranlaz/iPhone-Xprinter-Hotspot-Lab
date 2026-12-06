@@ -340,3 +340,7 @@ Current lab-only packet pins 109 paths at 87d0ae259633494f3e4370acdebc8de633e9f6
 
 ## XPRINTER-FIRST-PRINT-RELEASE-76 — 2026-12-06
 Owner approved one conditional free Lab release. Prior native-only run 47064905759 succeeded on older immutable source, not task75; no inference of current build availability. Use only new manual one-shot task76 workflow pinned to bef6fca2b0bead305d21d68b41660cc491dd3fec, 109 source/18 historical log pins, actual SDK/typecheck, signing/profile and IPA digest/entitlement gates. Fresh ASC inventory, no pending upload and no-fee confirmation at dispatch required; default13 is not verification. Connector lacks initial dispatch; Owner manual run only once, no retry. No WWT2, diagnostic UDP enablement, paid resource or stale workflow substitution.
+
+
+## XPRINTER-RELEASE-AUTO-PREFLIGHT-77 — 2026-12-06
+Task76 failed before build due to missing manual inventory; no retry. Use existing ASC secrets with official read-only GET inventory and fresh pre-upload recheck, exact Lab bundle/version, auto select 13 or next unused integer, no manual JSON. One confirmed free standard public runner release, no app source change or WWT2, no retry. Preserve historical locks; helper 13/13 offline and workflow 16 static; live ASC and current native/upload remain unverified. Connector lacks initial dispatch.

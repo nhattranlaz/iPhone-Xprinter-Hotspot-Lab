@@ -455,3 +455,8 @@ Owner explicitly confirms Build13 unused on ASC, no upload processing, no additi
 ## XPRINTER-FIRST-PRINT-RELEASE-76 — 2026-12-06
 - [x] [Current source release workflow](../../release-preflight/task76/README.md): 109/109 source and 18/18 historical log pins, prior native-only run success verified (old source), 16 new static workflow assertions; one public standard macos-26 job with exact current source and signed IPA validation. Manual-only enabled, not dispatched.
 - [ ] Fresh actual ASC inventory/no pending upload/no incremental fee; Owner dispatch once; current native SDK/signing, signed IPA/upload, ASC processing and physical first-print acceptance. No retry or WWT2 changes.
+
+
+## XPRINTER-RELEASE-AUTO-PREFLIGHT-77 — 2026-12-06
+- [x] [Automatic ASC inventory and release workflow](../../release-preflight/task77/README.md): task76 failure before build verified; 13/13 offline Python tests including real synthetic ES256 signature validation, 16 workflow static checks, new source pin and single confirmation. Previous app and evidence unchanged.
+- [ ] Owner manual dispatch once; verify actual ASC response, selected build, SDK/signing/Multicast, signed IPA and upload, processing and physical acceptance. No retry or WWT2.

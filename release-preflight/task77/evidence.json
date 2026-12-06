@@ -1,0 +1,28 @@
+{
+  "task": "XPRINTER-RELEASE-AUTO-PREFLIGHT-77",
+  "baseline": "b840cf53b33f931ffa8a4bccaa47435b0e1747bf",
+  "releaseSource": "5430546a99876710d89b44691c4e83074b2940ba",
+  "priorRun": {
+    "id": 47619343965,
+    "conclusion": "failure",
+    "build": "SKIPPED",
+    "upload": "SKIPPED"
+  },
+  "offlinePython": {
+    "passed": 13,
+    "total": 13,
+    "log": "d633ebb3444d509609089db1227e08f5f754b794"
+  },
+  "staticWorkflow": 16,
+  "workflow": {
+    "path": ".github/workflows/xprinter-auto-preflight-testflight-77.yml",
+    "gitBlob": "e10d3bb05e359f6f717bd1b9a35e2fb46dbd330e",
+    "manualOnly": true,
+    "status": "NOT_DISPATCHED"
+  },
+  "actualASC": "NOT_RUN",
+  "selectedBuild": null,
+  "native": "NOT_RUN",
+  "upload": "NOT_RUN",
+  "billing": "STANDARD_PUBLIC_RUNNER_DOCUMENTED_ACCOUNT_NOT_VERIFIED"
+}
