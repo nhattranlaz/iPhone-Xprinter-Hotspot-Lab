@@ -1,0 +1,38 @@
+{
+  "schema": "XPRINTER-SAMPLE-BILL-73-SOURCE-DELTA",
+  "baseline": "064d73945dbd662ddd9be71548a982093acbb342",
+  "previousManifest": "release-preflight/task72/source-manifest.json",
+  "previousManifestGitBlob": "214d022e85bc18300903890c995ef1ab417a53fa",
+  "activation": "NOT_AUTHORIZED",
+  "build": null,
+  "replacements": [
+    {
+      "path": "clean-discovery-app/PrinterTCPClient35.swift",
+      "previousGitBlob": "4b45fcd26d0beb4f86e7d231249cdcc3a7dbd5f2",
+      "gitBlob": "ae447763744ab6e2be6315a35f37129ddc67cfa0"
+    },
+    {
+      "path": "clean-discovery-app/CleanDiscoveryApp.swift",
+      "previousGitBlob": "d3c8f11b37ea22d878aa422ac6db296eb16a054e",
+      "gitBlob": "b84a7033109ec99488d4f7d2765f9ab35f85ab11"
+    }
+  ],
+  "additionalEvidence": [
+    {
+      "path": "release-preflight/task73/SampleBillPayload73.swift",
+      "gitBlob": "03e924617e8d4c9690025e9649f30ef552672aca"
+    },
+    {
+      "path": "release-preflight/task73/Cases.swift",
+      "gitBlob": "f76671c2828c402e426b5c7ba2506cc6aeb2f1ec"
+    },
+    {
+      "path": "release-preflight/task73/red.log",
+      "gitBlob": "336a7c71f3491d5b410c93ffd532f603b0bafd94"
+    },
+    {
+      "path": "release-preflight/task73/final.log",
+      "gitBlob": "1953f2376cff830b60c50aa4a8ba08746f48bf54"
+    }
+  ]
+}

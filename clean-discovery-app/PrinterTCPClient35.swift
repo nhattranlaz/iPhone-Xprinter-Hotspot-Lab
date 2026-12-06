@@ -46,6 +46,26 @@ enum TestPrintPayload49 {
     }
 }
 
+// Fixed synthetic short receipt. ASCII avoids an unverified printer code page.
+enum SampleBillPayload73 {
+    static let lines = [
+        "PHIEU TINH TIEN",
+        "BILL MAU - KHONG CO GIA TRI",
+        "Ma: TEST-001",
+        "Dai: MAU",
+        "------------------------------",
+        "Mon 1: 10.000 d",
+        "Mon 2: 20.000 d",
+        "------------------------------",
+        "TONG TIEN: 30.000 d",
+        "XIN KIEM TRA KY",
+        "--- HET BILL MAU ---"
+    ]
+    static var bytes: Data {
+        Data([0x1B,0x40]) + Data((lines.joined(separator: "\n") + "\n\n\n").utf8) + Data([0x1D,0x56,0x42,0x00])
+    }
+}
+
 // Bounded metadata only. Never stores receipt content, Wi-Fi credentials or endpoint.
 struct PrintTrace70 {
     enum Stage: String {
@@ -117,7 +137,7 @@ import Combine
         trace.add(stage, now: ProcessInfo.processInfo.systemUptime, bytes: bytes)
     }
     @discardableResult func printTest(ip: String, completion: @escaping (Event) -> Void) -> Bool {
-        let bytes = TestPrintPayload49.bytes
+        let bytes = SampleBillPayload73.bytes
         guard !ip.isEmpty, let id=lifecycle.begin(print:true) else { return false }
         self.completion=completion
         trace.begin(now: ProcessInfo.processInfo.systemUptime)

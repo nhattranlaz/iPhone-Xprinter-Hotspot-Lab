@@ -430,7 +430,7 @@ import Security
         guard discovery.driver.beginTrial(epoch:epoch,ip:ip) else { ownership.rejectPrintBeforeOpen(); message="IP đã hết hạn hoặc đang dò. Hãy tìm lại."; refresh(); return }
         trial=Trial(epoch:epoch,ip:ip); sent=false; printAbandoned=false
         if let number=firstPrintSeries.begin(epoch:epoch,now:ProcessInfo.processInfo.systemUptime) {
-            record(.info,"Lượt kiểm thử #\(number), epoch=\(epoch), cùng mẫu in xác nhận.")
+            record(.info,"Lượt kiểm thử #\(number), epoch=\(epoch), mẫu Bill TEST-001.")
         }
         message="Đang gửi một lệnh in thử. Không tự gửi lại."; record(.info,message)
         let started=printer.printTest(ip:format(ip)) { [weak self] event in
@@ -595,11 +595,11 @@ import Security
                     }
                     panel {
                         Text("Kiểm thử các lượt in đầu phiên").font(.headline)
-                        Text("Đánh dấu trước khi kết nối/in. Mỗi lần in dùng cùng mẫu. Không tự in làm nóng.").font(.caption)
+                        Text("Đánh dấu trước khi kết nối/in. Mỗi lượt in Bill TEST-001, tổng 30.000đ. Không tự in làm nóng.").font(.caption)
                         action("Đánh dấu đầu phiên",icon:"flag",color:blue,enabled:canAct) { model.markFirstPrintSeries() }
                         Text("Đã ghi \(model.firstPrintSeries.rows.count) lượt (giữ lượt đầu và 11 lượt gần nhất).").font(.caption)
                     }
-                    action("In thử",icon:"printer",color:blue,enabled:canAct && printIP != nil) { pendingPrint=printIP }
+                    action("In thử Bill mẫu",icon:"printer",color:blue,enabled:canAct && printIP != nil) { pendingPrint=printIP }
                     if model.trial != nil {
                         action("Xác nhận giấy in",icon:"checkmark",color:green,enabled:model.sent && scenePhase == .active) { paperDialog=true }
                     }
@@ -635,12 +635,12 @@ import Security
         .alert("Gửi một lệnh in thử?",isPresented:Binding(get:{pendingPrint != nil},set:{if !$0 { pendingPrint=nil }})) {
             Button("In thử") { if let ip=pendingPrint,scenePhase == .active { model.testPrint(ip) }; pendingPrint=nil }
             Button("Hủy",role:.cancel) { pendingPrint=nil }
-        } message: { Text("Chỉ in trên máy in của anh.") }
+        } message: { Text("In Bill mẫu TEST-001, tổng 30.000đ, không có giá trị giao dịch.") }
         .alert("Xác nhận giấy đã in",isPresented:$paperDialog) {
             Button("In đầy đủ") { if scenePhase == .active { model.confirmPaper() } }
             Button("In thiếu") { if scenePhase == .active { model.rejectPaper(partial:true) } }
             Button("Không có giấy") { if scenePhase == .active { model.rejectPaper() } }
             Button("Hủy",role:.cancel) { }
-        } message: { Text("So sánh giấy thật với mẫu, bao gồm dòng cuối và cắt giấy.") }
+        } message: { Text("Đủ hai món, tổng 30.000đ, dòng HET BILL MAU và cắt giấy.") }
     }
 }

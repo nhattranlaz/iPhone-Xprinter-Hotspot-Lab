@@ -435,3 +435,8 @@ Owner explicitly confirms Build13 unused on ASC, no upload processing, no additi
 ## XPRINTER-FIRST-PRINT-NATIVE-PREFLIGHT-72 — 2026-12-06
 - [x] [Pinned source packet and static checks](../../release-preflight/task72/README.md): 87 file pins, 21 target Swift paths, 21 new source/static assertions, 18 historical log pins preserved. Two expected lab source changes only relative to old lock. Existing Build13 workflow cannot validate new source. Prepared exact-byte verifier, NOT_RUN on complete checkout.
 - [ ] HOLD: actual Apple SDK typecheck, signing/profile, signed Multicast, fresh ASC candidate and physical first-five-print acceptance; no build/release without separate approval. Root cause NOT_PROVEN. No WWT2, Actions, upload or fees.
+
+
+## XPRINTER-SAMPLE-BILL-73 — 2026-12-06
+- [x] [Sample Bill source and evidence](../../release-preflight/task73/README.md): existing test print and authorized confirmation use fixed 225-byte synthetic short receipt; isolated Swift red 6/12, green 12/12, eight source checks. Prior evidence preserved.
+- [ ] Native/device validation of new exact source and fresh build authorization; no WWT2, build, Actions or upload. Physical first-print cause NOT_PROVEN.

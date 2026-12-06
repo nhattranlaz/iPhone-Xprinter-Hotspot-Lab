@@ -324,3 +324,7 @@ Owner correction: early short and long Bills may truncate; later prints normaliz
 
 ## XPRINTER-FIRST-PRINT-NATIVE-PREFLIGHT-72 — 2026-12-06
 Use task72 87-file source lock at 9ca17653c382a9c131d1643ceb2b34c0fb227d0d; retain 73 unchanged historical pins, two expected source changes and 18 prior logs. Old Build13 native workflow targets old immutable source and cannot validate new diagnostic code. Apple SDK 26+, deployment iOS 16 meets current floor; source Multicast entitlement is not signed proof. No new build number without fresh ASC evidence and explicit approval. Keep Lab-only, V1, existing TCP/deadlines and diagnostic UDP gate false. Source-only PASS is not native/signing/physical PASS. No workflow dispatch, build, upload, WWT2 or fees authorized.
+
+
+## XPRINTER-SAMPLE-BILL-73 — 2026-12-06
+Owner requests fixed sample Bill on In thử, Lab only. Same sample for existing explicit manual-IP confirmation, no additional print trigger or warmup. ASCII synthetic TEST-001, no transaction value, visible end marker, one send and existing cut/deadlines. Keep prior evidence, no WWT2, build or release; historical task72 lock superseded only by task73 source delta for next validation. Physical cause remains unproven.

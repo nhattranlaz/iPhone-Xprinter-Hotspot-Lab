@@ -1,0 +1,13 @@
+PASS ESC POS init
+PASS existing cut suffix
+PASS exactly one cut
+FAIL title
+FAIL synthetic only
+FAIL fixed test ID
+FAIL two short items
+FAIL correct total
+FAIL visible end marker
+PASS ASCII only body
+PASS short lines
+PASS same bytes every time
+TOTAL 6/12; bytes=45
