@@ -316,3 +316,7 @@ Owner explicitly confirms Build13 unused on ASC, no upload processing, no additi
 
 ## XPRINTER-OFFICIAL-SDK-AUDIT-70 — 2026-12-06
 Owner scope override: all printer experiments and source changes first in Xprinter Hotspot Lab only; WWT2 read-only until separate physical acceptance and approval. Keep accepted ESP-Touch V1, TCP 9100, single confirmation send, no retries or speculative timeout changes, diagnostic gate false. Record bounded transport metadata; contentProcessed and cancelled do not establish paper output. SDK archive/model semantics and physical first-print cause remain unverified. Existing Build13 workflow pins older source and is not evidence for task70. No build, upload, workflow run or fee authorization.
+
+
+## XPRINTER-FIRST-PRINT-ROOT-CAUSE-71 — 2026-12-06
+Owner correction: early short and long Bills may truncate; later prints normalize. Lab-only series records operator marker, trial index, epoch, TCP trace and distinct paper result. Preserve existing bytes, one send, deadlines, profile/closure gates, no auto warm-up/retry, ESP-Touch V1 and disabled UDP diagnostic. Do not treat marker as power-cycle evidence or TCP as paper. Partial/no-paper uses existing abort/reconnect; changed epoch is a confounder. Copy in-memory evidence before reset. Root cause unproven; no WWT2 integration before device acceptance and separate approval. No build/Actions/upload/fees.

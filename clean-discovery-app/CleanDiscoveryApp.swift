@@ -39,7 +39,15 @@ import Security
     private var provisionStarted = 0
     private var credentialLoadAttempted=false
     var savedIP: String? { profileStore?.load().map { format($0.host) } }
-    func copiedLog() -> String { journal.copyText() }
+    @Published private(set) var firstPrintSeries = FirstPrintSeries71()
+    func copiedLog() -> String {
+        journal.copyText() + "\n--- FIRST PRINT SERIES ---\n" + firstPrintSeries.rows.joined(separator: "\n---\n")
+    }
+    func markFirstPrintSeries() {
+        guard foregrounded, !operationsBlocked, trial == nil, ownership.idle, discoveryDrained else { return }
+        guard firstPrintSeries.mark(now: ProcessInfo.processInfo.systemUptime) else { return }
+        record(.info,"Đánh dấu đầu phiên kiểm thử; chưa gửi lệnh in.")
+    }
     private func syncLog() { if logEntries != journal.entries { logEntries=journal.entries } }
     private func record(_ level: ConnectionLog44.Level, _ message: String) {
         journal.add(level,message); syncLog()
@@ -421,11 +429,14 @@ import Security
         let epoch=discovery.driver.machine.epoch
         guard discovery.driver.beginTrial(epoch:epoch,ip:ip) else { ownership.rejectPrintBeforeOpen(); message="IP đã hết hạn hoặc đang dò. Hãy tìm lại."; refresh(); return }
         trial=Trial(epoch:epoch,ip:ip); sent=false; printAbandoned=false
+        if let number=firstPrintSeries.begin(epoch:epoch,now:ProcessInfo.processInfo.systemUptime) {
+            record(.info,"Lượt kiểm thử #\(number), epoch=\(epoch), cùng mẫu in xác nhận.")
+        }
         message="Đang gửi một lệnh in thử. Không tự gửi lại."; record(.info,message)
         let started=printer.printTest(ip:format(ip)) { [weak self] event in
             self?.printEvent(event)
         }
-        if !started { finishUnconfirmedPrint("In thử chưa bắt đầu. Hãy tìm lại máy in.") }
+        if !started { firstPrintSeries.transport(.notStarted,trace:[]); finishUnconfirmedPrint("In thử chưa bắt đầu. Hãy tìm lại máy in.") }
         refresh()
     }
     private func printEvent(_ event: PrinterTCPClient.Event) {
@@ -433,9 +444,11 @@ import Security
         for entry in printer.trace.entries { record(.info,entry) }
         switch event {
         case .uncertain:
+            firstPrintSeries.transport(.uncertain,trace:printer.trace.entries)
             sent=false; ownership.finishPrint(closed:false); publishOwnership()
             message="In thử: chưa xác nhận đóng kết nối. Thoát hẳn ứng dụng."; record(.failure,message)
         case .closed(let result):
+            firstPrintSeries.transport(result == .sent ? .sent : .failed,trace:printer.trace.entries)
             if result == .sent && foregrounded && !printAbandoned {
                 sent=true; message="Đã gửi lệnh và đóng kết nối. Chỉ xác nhận nếu đúng máy in đã in giấy."; record(.success,"Lệnh in đã gửi và TCP đã đóng; chờ xác nhận giấy")
             } else {
@@ -452,17 +465,20 @@ import Security
     }
     private func finishUnconfirmedPrint(_ notice:String) {
         guard let t=trial, let discovery else { return }
+        _ = firstPrintSeries.paper(.unknown)
         discovery.driver.abortTrialAfterClose(epoch:t.epoch,ip:t.ip)
         trial=nil; sent=false; printAbandoned=false; pendingSSID=nil
         ownership.finishPrint(closed:true); publishOwnership()
         message=notice; record(.failure,notice); refresh()
     }
-    func rejectPaper() {
+    func rejectPaper(partial: Bool = false) {
         guard sent, !operationsBlocked else { return }
+        _ = firstPrintSeries.paper(partial ? .partial : .none)
         finishUnconfirmedPrint("In thử chưa có giấy xác nhận. Hãy tìm lại máy in.")
     }
     func confirmPaper() {
         guard let t=trial, sent, !operationsBlocked, !printAbandoned, foregrounded, let discovery else { return }
+        _ = firstPrintSeries.paper(.complete)
         let ok=discovery.driver.finishTrial(epoch:t.epoch,ip:t.ip,sent:true,paper:true)
         if ok { ipDraft=format(t.ip); record(.success,"Đã xác nhận và lưu IP \(format(t.ip))") }
         else { record(.failure,"Chưa xác nhận hoặc không lưu được hồ sơ") }
@@ -577,6 +593,12 @@ import Security
                             }
                         }
                     }
+                    panel {
+                        Text("Kiểm thử các lượt in đầu phiên").font(.headline)
+                        Text("Đánh dấu trước khi kết nối/in. Mỗi lần in dùng cùng mẫu. Không tự in làm nóng.").font(.caption)
+                        action("Đánh dấu đầu phiên",icon:"flag",color:blue,enabled:canAct) { model.markFirstPrintSeries() }
+                        Text("Đã ghi \(model.firstPrintSeries.rows.count) lượt (giữ lượt đầu và 11 lượt gần nhất).").font(.caption)
+                    }
                     action("In thử",icon:"printer",color:blue,enabled:canAct && printIP != nil) { pendingPrint=printIP }
                     if model.trial != nil {
                         action("Xác nhận giấy in",icon:"checkmark",color:green,enabled:model.sent && scenePhase == .active) { paperDialog=true }
@@ -615,8 +637,10 @@ import Security
             Button("Hủy",role:.cancel) { pendingPrint=nil }
         } message: { Text("Chỉ in trên máy in của anh.") }
         .alert("Xác nhận giấy đã in",isPresented:$paperDialog) {
-            Button("Xác nhận") { if scenePhase == .active { model.confirmPaper() } }
-            Button("Chưa in",role:.cancel) { model.rejectPaper() }
-        } message: { Text("Xác nhận nếu đúng máy in đã thực sự in tờ giấy thử.") }
+            Button("In đầy đủ") { if scenePhase == .active { model.confirmPaper() } }
+            Button("In thiếu") { if scenePhase == .active { model.rejectPaper(partial:true) } }
+            Button("Không có giấy") { if scenePhase == .active { model.rejectPaper() } }
+            Button("Hủy",role:.cancel) { }
+        } message: { Text("So sánh giấy thật với mẫu, bao gồm dòng cuối và cắt giấy.") }
     }
 }

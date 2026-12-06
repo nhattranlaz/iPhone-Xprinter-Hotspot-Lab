@@ -1,0 +1,20 @@
+PASS initial no active
+PASS mark start
+PASS first start
+PASS deny double start
+PASS deny reset while active
+PASS deny premature paper
+PASS tcp not paper
+PASS partial recorded
+PASS second same epoch
+PASS complete recorded
+PASS third new epoch
+PASS failed unknown
+PASS fourth
+PASS lifecycle unknown
+PASS no duplicate outcome
+PASS bounded rows
+PASS first retained
+PASS latest retained
+PASS new marker
+19/19
