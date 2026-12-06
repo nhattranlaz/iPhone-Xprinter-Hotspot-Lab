@@ -484,3 +484,7 @@ GitHub push-triggered run 47647070339, attempt 1, job 146074333525 completed fai
 ## XPRINTER-STANDARD-BUILD-81 — 2026-12-06
 - [x] [Standard package activation and conditional delivery](../../release-preflight/task81/README.md): exact task80 helper/source, 109 pins and 18 historical logs retained, 17 current static predicates. One actual authorized push-triggered build; package independent of known pending delivery.
 - [ ] Record actual selected Build, SDK, signing, Multicast, archive/export, IPA verification and upload outcome from run. No retry, no separate Actions test or WWT2 change.
+
+
+## Actual run checkpoint — 2026-12-06
+GitHub run 47661171600 / job 146118832789, push, attempt 1, run status in_progress, conclusion not yet available. Successful steps: Set up job; Run actions/checkout@v4; Verify pinned application and release helpers; Plan candidate and separate package from delivery; Verify required secrets; Verify supported Xcode and iOS SDK; Typecheck all 21 current Swift target files; Install XcodeGen; Generate clean app icons; Generate exact current project; Install and verify signing assets. Failed steps: none observed. No final build number or IPA digest inferred from step status. Job log read attempted during execution returned 404 BlobNotFound; logs may not be ready. Final upload and availability require actual evidence. No repeat trigger. WWT2 unchanged.
