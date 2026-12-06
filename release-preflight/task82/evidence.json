@@ -1,0 +1,37 @@
+{
+  "task": "XPRINTER-STANDARD-RELEASE-82",
+  "baseline": "345a882ea53f402fc798faade97f8e6b65cedfe0",
+  "source": "8fadd7f808ca1bcba26a6af6966324c757b37b3e",
+  "workflow": {
+    "path": ".github/workflows/xprinter-standard-release-82.yml",
+    "gitBlob": "75ee1016af2319d5a934f7539a8376fd037f3346",
+    "static": 15
+  },
+  "tests": {
+    "red": {
+      "passed": 8,
+      "total": 10
+    },
+    "green": {
+      "passed": 10,
+      "total": 10,
+      "log": "ba129029516becb7b1b4e382060f6b283252faa6"
+    }
+  },
+  "sourcePins": 109,
+  "priorLogPins": 18,
+  "exception": [
+    {
+      "build": "1",
+      "state": "AWAITING_UPLOAD"
+    },
+    {
+      "build": "2",
+      "state": "AWAITING_UPLOAD"
+    }
+  ],
+  "status": "PREPARED_FOR_AUTHORIZED_TRIGGER",
+  "selectedBuild": null,
+  "native": "NOT_RUN",
+  "upload": "NOT_RUN"
+}
