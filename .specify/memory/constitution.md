@@ -360,3 +360,7 @@ GitHub push-triggered run 47647070339, attempt 1, job 146074333525 completed fai
 
 ## XPRINTER-PACKAGE-STANDARDIZATION-80 — 2026-12-06
 Owner requests standard package preparation only. Separate actual archive/export from ASC delivery readiness. Count recognized pending build numbers as occupied; package-only plan does not authorize upload. Release retains fresh ASC check, pending hold, exact candidate and IPA identity, signing/profile/Multicast. Explicit export destination and no Xcode renumbering. Reuse existing app and successful packaging sequence, retain 109 pins and 18 historical logs. Local 16/16 and CLI export PASS; exact draft YAML, 15 shell and 5 embedded Python syntax checks. Inactive draft outside active workflows; no Actions/build/upload/WWT2/fees. Native and actual pending Build identity unverified.
+
+
+## XPRINTER-STANDARD-BUILD-81 — 2026-12-06
+Owner authorizes one actual GitHub build. Use exact task80 package source 3adf4d99fb1ef037e28453ea4873508979bb5b42, automatic inventory-derived number, verified archive/export independent of pending delivery. After verified IPA only, fresh delivery recheck with outcome success and matching digest authorize one upload. On failed recheck record package verified and delivery not ready, skip upload. No separate Actions tests, artifact retention, retry, WWT2, Codex or incremental fees. Preserve source and all prior evidence. No success claim before actual GitHub logs.

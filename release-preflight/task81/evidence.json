@@ -1,0 +1,20 @@
+{
+  "task": "XPRINTER-STANDARD-BUILD-81",
+  "baseline": "619a4e7fea0bf385e3c03a7d50c57b6776eb75ab",
+  "source": "3adf4d99fb1ef037e28453ea4873508979bb5b42",
+  "workflow": {
+    "path": ".github/workflows/xprinter-standard-build-81.yml",
+    "gitBlob": "76d76c43828214013980112d6bdf8450c5d1e19d",
+    "trigger": "one push",
+    "static": 17
+  },
+  "priorPackageTests": 16,
+  "sourcePins": 109,
+  "priorLogPins": 18,
+  "status": "PREPARED_FOR_AUTHORIZED_TRIGGER",
+  "selectedBuild": null,
+  "native": "NOT_RUN",
+  "archive": "NOT_RUN",
+  "export": "NOT_RUN",
+  "upload": "NOT_RUN"
+}

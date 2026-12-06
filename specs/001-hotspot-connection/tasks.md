@@ -479,3 +479,8 @@ GitHub push-triggered run 47647070339, attempt 1, job 146074333525 completed fai
 ## XPRINTER-PACKAGE-STANDARDIZATION-80 — 2026-12-06
 - [x] [Standardized package contract and inactive build draft](../../release-preflight/task80/README.md): 16/16 new local Python tests, original template CLI roundtrip, exact YAML and 15 shell/5 Python syntax checks, 109 source and 18 historical log pins. Keep prior PASS and app source unchanged.
 - [ ] Resolve actual ASC pending inventory and obtain separate build/release authorization; verify current Apple SDK/signing, archive/export/IPA and physical first print. No separate Actions test, retry or WWT2 change.
+
+
+## XPRINTER-STANDARD-BUILD-81 — 2026-12-06
+- [x] [Standard package activation and conditional delivery](../../release-preflight/task81/README.md): exact task80 helper/source, 109 pins and 18 historical logs retained, 17 current static predicates. One actual authorized push-triggered build; package independent of known pending delivery.
+- [ ] Record actual selected Build, SDK, signing, Multicast, archive/export, IPA verification and upload outcome from run. No retry, no separate Actions test or WWT2 change.
