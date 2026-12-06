@@ -320,3 +320,7 @@ Owner scope override: all printer experiments and source changes first in Xprint
 
 ## XPRINTER-FIRST-PRINT-ROOT-CAUSE-71 — 2026-12-06
 Owner correction: early short and long Bills may truncate; later prints normalize. Lab-only series records operator marker, trial index, epoch, TCP trace and distinct paper result. Preserve existing bytes, one send, deadlines, profile/closure gates, no auto warm-up/retry, ESP-Touch V1 and disabled UDP diagnostic. Do not treat marker as power-cycle evidence or TCP as paper. Partial/no-paper uses existing abort/reconnect; changed epoch is a confounder. Copy in-memory evidence before reset. Root cause unproven; no WWT2 integration before device acceptance and separate approval. No build/Actions/upload/fees.
+
+
+## XPRINTER-FIRST-PRINT-NATIVE-PREFLIGHT-72 — 2026-12-06
+Use task72 87-file source lock at 9ca17653c382a9c131d1643ceb2b34c0fb227d0d; retain 73 unchanged historical pins, two expected source changes and 18 prior logs. Old Build13 native workflow targets old immutable source and cannot validate new diagnostic code. Apple SDK 26+, deployment iOS 16 meets current floor; source Multicast entitlement is not signed proof. No new build number without fresh ASC evidence and explicit approval. Keep Lab-only, V1, existing TCP/deadlines and diagnostic UDP gate false. Source-only PASS is not native/signing/physical PASS. No workflow dispatch, build, upload, WWT2 or fees authorized.

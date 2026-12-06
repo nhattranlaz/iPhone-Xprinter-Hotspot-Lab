@@ -1,0 +1,40 @@
+{
+  "scope": "fresh connector Git tree and source static assertions; not Apple compilation",
+  "pass": 21,
+  "checks": [
+    "complete recursive tree",
+    "73 historical source pins unchanged and exactly two expected changes",
+    "18 historical regression logs intact",
+    "all new source lock paths exist",
+    "unique source lock",
+    "21 unique target Swift files",
+    "all target files or asset directory exist",
+    "all Swift target files pinned",
+    "deployment target iOS 16",
+    "existing bundle identity",
+    "existing app version",
+    "local network purpose present",
+    "multicast requested in entitlements file",
+    "no unverified entitlement in project itself",
+    "live UDP gate false",
+    "series helper in actual target",
+    "trace helper in actual target",
+    "series UI uses three paper outcomes",
+    "one accepted TCP send",
+    "existing deadlines",
+    "no invented build number"
+  ],
+  "oldPinDrift": [
+    {
+      "path": "clean-discovery-app/CleanDiscoveryApp.swift",
+      "old": "73d426f6ee194320ee92a82bbfcdfd9bb83431f7",
+      "current": "d3c8f11b37ea22d878aa422ac6db296eb16a054e"
+    },
+    {
+      "path": "clean-discovery-app/PrinterTCPClient35.swift",
+      "old": "161b788a3259725b65937ab89267f52f67e76835",
+      "current": "4b45fcd26d0beb4f86e7d231249cdcc3a7dbd5f2"
+    }
+  ],
+  "fileCount": 87
+}
