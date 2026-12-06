@@ -344,3 +344,7 @@ Owner approved one conditional free Lab release. Prior native-only run 470649057
 
 ## XPRINTER-RELEASE-AUTO-PREFLIGHT-77 — 2026-12-06
 Task76 failed before build due to missing manual inventory; no retry. Use existing ASC secrets with official read-only GET inventory and fresh pre-upload recheck, exact Lab bundle/version, auto select 13 or next unused integer, no manual JSON. One confirmed free standard public runner release, no app source change or WWT2, no retry. Preserve historical locks; helper 13/13 offline and workflow 16 static; live ASC and current native/upload remain unverified. Connector lacks initial dispatch.
+
+
+## XPRINTER-ASC-READ-ONLY-TEST-78 — 2026-12-06
+Owner requires tests before any further release after 76/77 preflight failures. Preserve 109 pins and all previous evidence. Local 25/25 Python tests (13 original, 12 diagnostic), YAML parser and 11 structure checks. Actual ASC row reason unproven. Diagnostic-only new manual workflow, GET-only, no build/sign/upload, old workflows untouched. Require live diagnostic and current native checks before release; no guessing, retry or WWT2 changes.

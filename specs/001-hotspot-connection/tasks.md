@@ -460,3 +460,8 @@ Owner explicitly confirms Build13 unused on ASC, no upload processing, no additi
 ## XPRINTER-RELEASE-AUTO-PREFLIGHT-77 — 2026-12-06
 - [x] [Automatic ASC inventory and release workflow](../../release-preflight/task77/README.md): task76 failure before build verified; 13/13 offline Python tests including real synthetic ES256 signature validation, 16 workflow static checks, new source pin and single confirmation. Previous app and evidence unchanged.
 - [ ] Owner manual dispatch once; verify actual ASC response, selected build, SDK/signing/Multicast, signed IPA and upload, processing and physical acceptance. No retry or WWT2.
+
+
+## XPRINTER-ASC-READ-ONLY-TEST-78 — 2026-12-06
+- [x] [Read-only diagnostic and actual local tests](../../release-preflight/task78/README.md): 25/25 Python, YAML parse and 11 structural assertions; reproduced ambiguous block on synthetic cases. Preserve 109 source pins and 18 historical log pins.
+- [ ] Run new manual GET-only test once, inspect actual state metadata, then resolve verified cause and independently validate current native prerequisites. No release, build, signing or upload in task78. No retry of tasks76/77.

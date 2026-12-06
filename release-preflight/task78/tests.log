@@ -1,0 +1,30 @@
+test_13 (test_asc_preflight.Tests.test_13) ... ok
+test_empty_or_lower_inventory (test_asc_preflight.Tests.test_empty_or_lower_inventory) ... ok
+test_es256_token (test_asc_preflight.Tests.test_es256_token) ... ok
+test_failed_reserved_conservatively (test_asc_preflight.Tests.test_failed_reserved_conservatively) ... ok
+test_foreign_next_and_cycle (test_asc_preflight.Tests.test_foreign_next_and_cycle) ... ok
+test_invalid_number (test_asc_preflight.Tests.test_invalid_number) ... ok
+test_next (test_asc_preflight.Tests.test_next) ... ok
+test_other_version_terminal (test_asc_preflight.Tests.test_other_version_terminal) ... ok
+test_page_next (test_asc_preflight.Tests.test_page_next) ... ok
+test_pending_build (test_asc_preflight.Tests.test_pending_build) ... ok
+test_pending_uploads (test_asc_preflight.Tests.test_pending_uploads) ... ok
+test_upload_not_in_builds (test_asc_preflight.Tests.test_upload_not_in_builds) ... ok
+test_wrong_app_version (test_asc_preflight.Tests.test_wrong_app_version) ... ok
+test_alternative_key_not_assumed_terminal (test_asc_diagnostic.DiagnosticTests.test_alternative_key_not_assumed_terminal) ... ok
+test_awaiting (test_asc_diagnostic.DiagnosticTests.test_awaiting) ... ok
+test_build_processing_logged_before_block (test_asc_diagnostic.DiagnosticTests.test_build_processing_logged_before_block) ... ok
+test_complete (test_asc_diagnostic.DiagnosticTests.test_complete) ... ok
+test_failed (test_asc_diagnostic.DiagnosticTests.test_failed) ... ok
+test_get_once_each_page (test_asc_diagnostic.DiagnosticTests.test_get_once_each_page) ... ok
+test_missing (test_asc_diagnostic.DiagnosticTests.test_missing) ... ok
+test_other_version (test_asc_diagnostic.DiagnosticTests.test_other_version) ... ok
+test_processing (test_asc_diagnostic.DiagnosticTests.test_processing) ... ok
+test_string_not_assumed_terminal (test_asc_diagnostic.DiagnosticTests.test_string_not_assumed_terminal) ... ok
+test_unknown_does_not_leak (test_asc_diagnostic.DiagnosticTests.test_unknown_does_not_leak) ... ok
+test_unknown_metadata_not_leaked (test_asc_diagnostic.DiagnosticTests.test_unknown_metadata_not_leaked) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.028s
+
+OK

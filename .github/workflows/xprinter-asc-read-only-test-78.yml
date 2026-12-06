@@ -1,0 +1,45 @@
+name: Xprinter ASC Read Only Test 78
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_test:
+        description: 'One read-only ASC test on free public runner; no build or upload'
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: xprinter-discovery-package
+  cancel-in-progress: false
+jobs:
+  test:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/clean-connection' && github.event.repository.private == false && github.run_number == '1' && github.run_attempt == '1' && inputs.confirm_test == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      PYTHONPATH: release-preflight/task77:release-preflight/task78
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify source and exact tested helpers
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git hash-object release-preflight/task75/source-manifest.json)" = cf17ab609c97c31b26fb842178743731cac7a5d2
+          test "$(git hash-object release-preflight/task75/check-source.py)" = 569b786dab7605925b429ca2cf7a6e37e29ab9a6
+          python3 release-preflight/task75/check-source.py
+          test "$(git hash-object release-preflight/task77/asc_preflight.py)" = b0b785f731e6bccf98584fcd0f01264cf4bec639
+          test "$(git hash-object release-preflight/task77/test_asc_preflight.py)" = a4eda08e2edaa075cfa120b4e76363a0f19a99af
+          test "$(git hash-object release-preflight/task78/asc_diagnostic.py)" = 6418651ca6cc86bba3f6649181529eef00935d68
+          test "$(git hash-object release-preflight/task78/test_asc_diagnostic.py)" = 7507a37e93dffc6a984196dc8c4cdd4093000c2b
+      - name: Run 25 offline Python tests before ASC access
+        run: python3 -m unittest -v test_asc_preflight test_asc_diagnostic
+      - name: Read actual ASC states without build or upload
+        env:
+          KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          API_KEY: ${{ secrets.APP_STORE_CONNECT_API_KEY_P8 }}
+        run: python3 release-preflight/task78/asc_diagnostic.py
