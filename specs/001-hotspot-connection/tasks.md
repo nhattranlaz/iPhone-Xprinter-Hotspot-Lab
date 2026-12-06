@@ -450,3 +450,8 @@ Owner explicitly confirms Build13 unused on ASC, no upload processing, no additi
 ## XPRINTER-CLEANUP-VALIDATION-75 — 2026-12-06
 - [x] [Compatibility and refreshed source lock](../../release-preflight/task75/README.md): 109 exact Git blob pins, 21 Swift paths, 18 historical log pins intact; 24 new static and 16 pure composite Swift assertions. Prior 74/74, 15/15 and all historical evidence preserved. No runtime or workflow source change.
 - [ ] HOLD: exact checkout byte verification, native Apple SDK, current signing/profile and signed Multicast, authorized test release and real first-print acceptance. No old workflow substitution; no build/Actions/upload/WWT2/Codex/fees.
+
+
+## XPRINTER-FIRST-PRINT-RELEASE-76 — 2026-12-06
+- [x] [Current source release workflow](../../release-preflight/task76/README.md): 109/109 source and 18/18 historical log pins, prior native-only run success verified (old source), 16 new static workflow assertions; one public standard macos-26 job with exact current source and signed IPA validation. Manual-only enabled, not dispatched.
+- [ ] Fresh actual ASC inventory/no pending upload/no incremental fee; Owner dispatch once; current native SDK/signing, signed IPA/upload, ASC processing and physical first-print acceptance. No retry or WWT2 changes.

@@ -336,3 +336,7 @@ Owner-approved lab-only cleanup. Late transport failure/abandonment invalidates 
 
 ## XPRINTER-CLEANUP-VALIDATION-75 — 2026-12-06
 Current lab-only packet pins 109 paths at 87d0ae259633494f3e4370acdebc8de633e9f6f5; four expected runtime replacements relative to task72, 18 historical logs intact. 16 new pure-state composition and 24 static checks; prior evidence retained. No source or workflow changes here. Separate native Apple SDK/actual signing/physical evidence still required; no stale Build13 workflow substitution or assumed unused build number. No WWT2, build, Actions, upload or fees authorized. Preserve ESP-Touch V1, single explicit sample send, closure/ownership guards and no retries.
+
+
+## XPRINTER-FIRST-PRINT-RELEASE-76 — 2026-12-06
+Owner approved one conditional free Lab release. Prior native-only run 47064905759 succeeded on older immutable source, not task75; no inference of current build availability. Use only new manual one-shot task76 workflow pinned to bef6fca2b0bead305d21d68b41660cc491dd3fec, 109 source/18 historical log pins, actual SDK/typecheck, signing/profile and IPA digest/entitlement gates. Fresh ASC inventory, no pending upload and no-fee confirmation at dispatch required; default13 is not verification. Connector lacks initial dispatch; Owner manual run only once, no retry. No WWT2, diagnostic UDP enablement, paid resource or stale workflow substitution.

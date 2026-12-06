@@ -1,0 +1,44 @@
+{
+  "task": "XPRINTER-FIRST-PRINT-RELEASE-76",
+  "baseline": "bef6fca2b0bead305d21d68b41660cc491dd3fec",
+  "workflow": {
+    "path": ".github/workflows/xprinter-first-print-testflight-76.yml",
+    "gitBlob": "de1e044bb3c9b512c2200fc830e3f39c166f2654",
+    "status": "MANUAL_ENABLED_NOT_DISPATCHED",
+    "candidateDefault": "13",
+    "candidateVerified": false,
+    "runner": "macos-26",
+    "staticChecks": [
+      "exact approved source",
+      "manual-only trigger",
+      "confirmation default false",
+      "first run and attempt",
+      "public repository standard runner",
+      "one job and no linux suite",
+      "current 109-pin checker",
+      "current native gate",
+      "no stale build12 commit",
+      "build inventory check",
+      "identity fingerprint check",
+      "signed entitlement check",
+      "single upload",
+      "no artifact storage",
+      "provenance before upload",
+      "no automatic retry"
+    ]
+  },
+  "sourcePins": 109,
+  "historicalLogPins": 18,
+  "priorNative": {
+    "run": 47064905759,
+    "conclusion": "success",
+    "checkout": "6da40294632e70041d308d043860f927d08fee6f",
+    "scope": "historic native-only, not current source"
+  },
+  "actualASC": "NOT_VERIFIED",
+  "currentNative": "NOT_RUN",
+  "currentSigning": "NOT_VERIFIED",
+  "build": "NOT_RUN",
+  "upload": "NOT_RUN",
+  "billing": "NOT_INDEPENDENTLY_VERIFIED"
+}
