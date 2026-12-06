@@ -332,3 +332,7 @@ Owner requests fixed sample Bill on In thử, Lab only. Same sample for existing
 
 ## XPRINTER-CODE-CLEANUP-74 — 2026-12-06
 Owner-approved lab-only cleanup. Late transport failure/abandonment invalidates provisional sent/probe while still waiting for existing closure; never repeat cancel or extend deadline. One UI print stage, retained independent socket/ownership/adapter guards, one detailed trace source; historical test-only helpers excluded from iOS. Preserve previous source/evidence, including superseded expectation in old 33-check suite; new adapted suite records new behavior. No WWT2, build, Actions, upload, TestFlight, Codex, fees or new print trigger. Root cause of physical first-print truncation remains unproven.
+
+
+## XPRINTER-CLEANUP-VALIDATION-75 — 2026-12-06
+Current lab-only packet pins 109 paths at 87d0ae259633494f3e4370acdebc8de633e9f6f5; four expected runtime replacements relative to task72, 18 historical logs intact. 16 new pure-state composition and 24 static checks; prior evidence retained. No source or workflow changes here. Separate native Apple SDK/actual signing/physical evidence still required; no stale Build13 workflow substitution or assumed unused build number. No WWT2, build, Actions, upload or fees authorized. Preserve ESP-Touch V1, single explicit sample send, closure/ownership guards and no retries.

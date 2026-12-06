@@ -1,0 +1,53 @@
+var n = 0
+var failures = 0
+func check(_ name: String, _ ok: Bool) {
+    print("\(ok ? "PASS" : "FAIL") \(name)")
+    n += 1
+    if !ok { failures += 1 }
+}
+var owner = RuntimeOwnership34()
+var tcp = PrintLifecycle35()
+var series = FirstPrintSeries71()
+owner.setForeground(true)
+check("discovery owner acquired", owner.beginDiscovery(drained: true))
+check("discovery blocks print", !owner.beginPrint(drained: true))
+owner.finishDiscovery(drained: false)
+check("undrained discovery blocks print", !owner.beginPrint(drained: false))
+owner.finishDiscovery(drained: true)
+check("drained discovery admits print", owner.beginPrint(drained: true))
+let a = tcp.begin(print: true)!
+_ = series.begin(epoch: 1, now: 1)
+_ = tcp.ready(a)
+_ = tcp.sent(a, success: true)
+check("provisional send holds both owners", owner.phase == .printing && tcp.active && !owner.beginDiscovery(drained: true))
+_ = tcp.stop(a)
+let result = tcp.closed(a)
+check("late failure stays failed at closure", result == .closed(.failed))
+series.transport(.failed, trace: ["synthetic late failure"])
+owner.finishPrint(closed: true)
+check("closed failure releases owner without paper success", owner.idle && series.active == nil && series.rows.last?.contains("paper=unknown") == true)
+check("next explicit trial admitted", owner.beginPrint(drained: true))
+let b = tcp.begin(print: true)!
+_ = series.begin(epoch: 2, now: 2)
+_ = tcp.ready(b)
+_ = tcp.sent(b, success: true)
+check("normal closure reported sent", tcp.closed(b) == .closed(.sent))
+series.transport(.sent, trace: ["synthetic close"])
+check("paper pending still owns print", owner.phase == .printing && series.logRows.last?.contains("paper=pending") == true && !owner.beginPrint(drained: true))
+check("partial paper finalizes once", series.paper(.partial) && !series.paper(.complete))
+owner.finishPrint(closed: true)
+check("explicit new trial after partial closure", owner.beginPrint(drained: true))
+let c = tcp.begin(print: true)!
+_ = series.begin(epoch: 3, now: 3)
+_ = tcp.ready(c)
+_ = tcp.sent(c, success: true)
+check("missing close quarantines transport", tcp.closeDeadline(c) == .uncertain)
+series.transport(.uncertain, trace: ["synthetic uncertain close"])
+owner.finishPrint(closed: false)
+owner.setForeground(false)
+owner.setForeground(true)
+check("foreground cannot clear quarantine", owner.phase == .quarantined && tcp.quarantined && !owner.beginPrint(drained: true) && !owner.beginDiscovery(drained: true))
+check("late close cannot unlock either owner", tcp.closed(c) == .none && owner.phase == .quarantined)
+check("uncertain trace preserved without paper claim", series.rows.last?.contains("tcp=uncertain paper=unknown") == true)
+print("TOTAL \(n-failures)/\(n)")
+exit(failures == 0 ? 0 : 1)

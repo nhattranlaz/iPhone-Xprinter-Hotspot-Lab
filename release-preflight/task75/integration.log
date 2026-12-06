@@ -1,0 +1,17 @@
+PASS discovery owner acquired
+PASS discovery blocks print
+PASS undrained discovery blocks print
+PASS drained discovery admits print
+PASS provisional send holds both owners
+PASS late failure stays failed at closure
+PASS closed failure releases owner without paper success
+PASS next explicit trial admitted
+PASS normal closure reported sent
+PASS paper pending still owns print
+PASS partial paper finalizes once
+PASS explicit new trial after partial closure
+PASS missing close quarantines transport
+PASS foreground cannot clear quarantine
+PASS late close cannot unlock either owner
+PASS uncertain trace preserved without paper claim
+TOTAL 16/16

@@ -1,0 +1,575 @@
+{
+  "task": "XPRINTER-CLEANUP-VALIDATION-75",
+  "lockedSource": "87d0ae259633494f3e4370acdebc8de633e9f6f5",
+  "branch": "clean-connection",
+  "status": "SOURCE_LOCK_AND_SCOPED_COMPOSITION_PASS_NATIVE_HOLD",
+  "bundle": "com.nhattranlaz.xprinterhotspotlab",
+  "version": "2.0",
+  "candidateBuild": null,
+  "diagnosticLiveApproved": false,
+  "targetSwiftCount": 21,
+  "files": [
+    {
+      "path": ".github/workflows/xprinter-build13-native-gate.yml",
+      "gitBlob": "7bf545dcd184cbf3a24837c924891138fc25a0e0"
+    },
+    {
+      "path": ".github/workflows/xprinter-v1-build12.yml",
+      "gitBlob": "0a00aeb2ee6e1ff30570d615ffb9d701d4b987e9"
+    },
+    {
+      "path": "ExportOptions.plist",
+      "gitBlob": "5db554572a99a3fb0ed608161c67b2903e57a85a"
+    },
+    {
+      "path": "clean-discovery-app/AutoHotspotRoute42.swift",
+      "gitBlob": "41c5e98a38a60fd04eac9eae8e5f3a626289b823"
+    },
+    {
+      "path": "clean-discovery-app/CleanDiscovery-Bridging-Header.h",
+      "gitBlob": "482367519e666a73c741abcbf3791ae7c1b5a947"
+    },
+    {
+      "path": "clean-discovery-app/CleanDiscoveryApp.swift",
+      "gitBlob": "4f09861223a9a777bef9c7ba3cf3dcb45451b539"
+    },
+    {
+      "path": "clean-discovery-app/ConnectionSupport46.swift",
+      "gitBlob": "866198944b40bda9f6fed4ec531cf2ac52c5b2e8"
+    },
+    {
+      "path": "clean-discovery-app/ESPTouchV1.swift",
+      "gitBlob": "b4b4319d5fe72e1b1e747d02cd98b74ee4843575"
+    },
+    {
+      "path": "clean-discovery-app/HotspotDiscovery46.swift",
+      "gitBlob": "11ac4e7e8399738542e1da4cd95e7a6e9df92dbf"
+    },
+    {
+      "path": "clean-discovery-app/Info.plist",
+      "gitBlob": "66d7de5270d036f2640d00828d9142ec82211f9c"
+    },
+    {
+      "path": "clean-discovery-app/PrinterTCPClient35.swift",
+      "gitBlob": "c415ac7cad0438e344d87fc8048b1a3761fa1eed"
+    },
+    {
+      "path": "clean-discovery-app/ProtocolParity46.swift",
+      "gitBlob": "6803def4102e3cc5c17dfc413df7dddf02039564"
+    },
+    {
+      "path": "clean-discovery-app/ProvisionContract33.swift",
+      "gitBlob": "5de3ac9374d04ce2b4748e61f1e447845a5f9889"
+    },
+    {
+      "path": "clean-discovery-app/RuntimeOwnership34.swift",
+      "gitBlob": "e2f6b31d6f50997c28eec91b5f71d65887965f4b"
+    },
+    {
+      "path": "clean-discovery-app/V1DarwinUDP.swift",
+      "gitBlob": "716af46e54dc09f70d3639b13d9bddbd40ce8639"
+    },
+    {
+      "path": "clean-discovery-app/V1HostOwner.swift",
+      "gitBlob": "f312970c35a755ee8685522fdc963dc556ed35ec"
+    },
+    {
+      "path": "clean-discovery-app/V1HostSession.swift",
+      "gitBlob": "92f664ee9cce62c1f14cb330d3f27309b2acf860"
+    },
+    {
+      "path": "clean-discovery-app/V1ProvisionEngine.swift",
+      "gitBlob": "fe58c6f50ed3ef4499eab4db5806706dd29ce917"
+    },
+    {
+      "path": "clean-discovery-app/V1RouteResolver.swift",
+      "gitBlob": "82c9ba03b2746afcf7439aeeed920dc3854fc503"
+    },
+    {
+      "path": "clean-discovery-app/WiFiKeychain44.swift",
+      "gitBlob": "d4201fd96185a6475b4a30b257ed2fd70b0ed272"
+    },
+    {
+      "path": "clean-discovery-project.yml",
+      "gitBlob": "d0efa111041b6aaae35f79c8e75bf56d0e62b2d4"
+    },
+    {
+      "path": "ios-clean/Assets.xcassets/AppIcon.appiconset/Contents.json",
+      "gitBlob": "f4e6bd7aff4d49f29cd798e8faa894a0dbdd0991"
+    },
+    {
+      "path": "ios-clean/Assets.xcassets/Contents.json",
+      "gitBlob": "6df34f3acbf64afeb04834b767fadb7a3655f00b"
+    },
+    {
+      "path": "lab-discovery/AdapterTests/main.swift",
+      "gitBlob": "d0223f470aeed346fac5d92b9e189c2a3d671990"
+    },
+    {
+      "path": "lab-discovery/Platform/XPLInterface.c",
+      "gitBlob": "d1b4b0d9535d89959d2deb390daa0a0841895497"
+    },
+    {
+      "path": "lab-discovery/Platform/XPLInterface.h",
+      "gitBlob": "74e9e1b55584265d86e3f1196ecdf650a5fb4ed3"
+    },
+    {
+      "path": "lab-discovery/Sources/AdapterDriver.swift",
+      "gitBlob": "502412e3f78441101e274e252c6fcbb02a083eab"
+    },
+    {
+      "path": "lab-discovery/Sources/Discovery.swift",
+      "gitBlob": "e160f2dd29fb12ffb99617235063b3646d6d59a3"
+    },
+    {
+      "path": "lab-discovery/evidence/adapter-swift-linux.log",
+      "gitBlob": "efdac7d21d0439d953dc75feb3908a81f6aa8628"
+    },
+    {
+      "path": "lab-esptouch/host-29/DarwinHostInventory.swift",
+      "gitBlob": "4942183787ed85ce902e09e3e392aec66c2c542f"
+    },
+    {
+      "path": "lab-esptouch/netmask-39/XPLDarwinIPv4.h",
+      "gitBlob": "a84e39f68add2228908f1ef9a08fcfc6b943a73c"
+    },
+    {
+      "path": "lab-esptouch/netmask-39/module.modulemap",
+      "gitBlob": "5db40b256cb39ac07ad35afe3237bf5ae1b37c87"
+    },
+    {
+      "path": "lab-ui/ui-35/PrintCases.swift",
+      "gitBlob": "7bf42d0e0e06a81a5a03d20b32e02b290b90edc2"
+    },
+    {
+      "path": "lab-ui/ui-35/print.log",
+      "gitBlob": "6c44d8fdd1bb6c3b67992fed3f90156f1e62ae2d"
+    },
+    {
+      "path": "release-preflight/Multicast.entitlements",
+      "gitBlob": "9e7ecc9f771bb910d438ee42c0e9581958dac458"
+    },
+    {
+      "path": "release-preflight/task45/CoreCases.swift",
+      "gitBlob": "9c07fd3df2460e4aadb16d2a043a59aa2483ca77"
+    },
+    {
+      "path": "release-preflight/task45/core.log",
+      "gitBlob": "453c30f759118d6aa6804fa790fabace766d81a4"
+    },
+    {
+      "path": "release-preflight/task49/CutCases.swift",
+      "gitBlob": "618e669764103c67ec5764de5754793a6661ae61"
+    },
+    {
+      "path": "release-preflight/task49/cut.log",
+      "gitBlob": "29a1aee99f60424b77168ef95f804e99c5d00308"
+    },
+    {
+      "path": "release-preflight/task50/SessionCases.swift",
+      "gitBlob": "d18f2c57e3bc28ec9d5b438062e84acaf81b098d"
+    },
+    {
+      "path": "release-preflight/task50/main.swift",
+      "gitBlob": "c8a24acbc370fb211ec1fb451b7475d5c658a5da"
+    },
+    {
+      "path": "release-preflight/task50/session.log",
+      "gitBlob": "c2163472fde42f9bdd54cb84cd9b92b7b8a00f49"
+    },
+    {
+      "path": "release-preflight/task50/v1.log",
+      "gitBlob": "e2bc6db594f25919b46f35fb62489e0f60fe34a5"
+    },
+    {
+      "path": "release-preflight/task51/ModelDoubles.swift",
+      "gitBlob": "85fd52aa5eb25576dc87bb28f62739050c075820"
+    },
+    {
+      "path": "release-preflight/task51/WorkerCases.swift",
+      "gitBlob": "1fbf2f8e9297048e30ad01eacfa9d2f310f7b84e"
+    },
+    {
+      "path": "release-preflight/task51/worker.log",
+      "gitBlob": "ba306abe85ca0cdd111e882187545d7bd9c92afe"
+    },
+    {
+      "path": "release-preflight/task53/RecoveryCases.swift",
+      "gitBlob": "ce36119f8433bd4c51def75f59e4beca17cc6601"
+    },
+    {
+      "path": "release-preflight/task53/recovery.log",
+      "gitBlob": "69fb5be0f0b921205750367e9195c6c1a2a8bc1e"
+    },
+    {
+      "path": "release-preflight/task54/LifecycleCases54.swift",
+      "gitBlob": "8b4354a304020fa909bd3b20a65ed9e3bcc1a2b8"
+    },
+    {
+      "path": "release-preflight/task54/lifecycle.log",
+      "gitBlob": "3a40ab6f1279f95ab5cf735ba4a7ff23c22214c1"
+    },
+    {
+      "path": "release-preflight/task56/ReadyCases.swift",
+      "gitBlob": "02f8f2253a4a9a98c89ecc0581199249bf175e51"
+    },
+    {
+      "path": "release-preflight/task56/ready.log",
+      "gitBlob": "dec5bfa99c8f6928d05f16893e808cddfd4afa64"
+    },
+    {
+      "path": "release-preflight/task61/AdapterCases61.swift",
+      "gitBlob": "bd3c9784fed02cf6e45602a7bc64b2e9189a632d"
+    },
+    {
+      "path": "release-preflight/task61/Cases61.swift",
+      "gitBlob": "2dcf46fda0960963f0943d2d53191b73febeb9c4"
+    },
+    {
+      "path": "release-preflight/task61/adapter.log",
+      "gitBlob": "f71f38b8635ebe29d259b8c7f533b5e6d53b9a04"
+    },
+    {
+      "path": "release-preflight/task61/core.log",
+      "gitBlob": "d65ad87fda7f9ab42bed8521e09db2322089e74c"
+    },
+    {
+      "path": "release-preflight/task62/IdentityGate62.swift",
+      "gitBlob": "93d1cd6a9a1f0b95dd4f011e2f19d5af087b606d"
+    },
+    {
+      "path": "release-preflight/task63/AuthorizationCases63.log",
+      "gitBlob": "7eef461c245c1d40be002abccf4cf2e6244e39c0"
+    },
+    {
+      "path": "release-preflight/task63/AuthorizationCases63.swift",
+      "gitBlob": "7a49972560741f90f4aa30c98d8ec6bb11786080"
+    },
+    {
+      "path": "release-preflight/task63/IdentityGate62.log",
+      "gitBlob": "1eb7936c36e0cd3d8dc59be2cef1a18c4b3ff54a"
+    },
+    {
+      "path": "release-preflight/task63/ModelCases63.log",
+      "gitBlob": "069ca115f1277cd403881fbf842f2f624c440af6"
+    },
+    {
+      "path": "release-preflight/task63/ModelCases63.swift",
+      "gitBlob": "bae49fae10cc1bfa5b0ad6f88331d8a36b3a3853"
+    },
+    {
+      "path": "release-preflight/task64/ResearchCases64.swift",
+      "gitBlob": "677317d9a49a687b1425f422881aecdc9469415a"
+    },
+    {
+      "path": "release-preflight/task64/ResearchReply64.swift",
+      "gitBlob": "232edcfedc2d4d910578d1c37a2c17b8ec3d2bbc"
+    },
+    {
+      "path": "release-preflight/task64/research64.log",
+      "gitBlob": "279f3b6d09d2b75a52268db6623d26d47e5a8a9a"
+    },
+    {
+      "path": "release-preflight/task65/DarwinDiagnostic65.swift",
+      "gitBlob": "b91783b84b9ce29aad3255df449ddbebfde0aa46"
+    },
+    {
+      "path": "release-preflight/task65/Diagnostic65.swift",
+      "gitBlob": "a4378308703bf5aaaef28acb93d0738dc88fbd3d"
+    },
+    {
+      "path": "release-preflight/task65/DiagnosticCases65.swift",
+      "gitBlob": "981f4590d6a7a02b51b44f45439302da92d31e63"
+    },
+    {
+      "path": "release-preflight/task65/diagnostic65.log",
+      "gitBlob": "41859781d0411e4c492dd75aeee527a121ec5a2a"
+    },
+    {
+      "path": "release-preflight/task66/IntegrationCases66.swift",
+      "gitBlob": "95c9f60f060e7f4bbaa61be793280f01b63051f3"
+    },
+    {
+      "path": "release-preflight/task66/evidence.json",
+      "gitBlob": "29b330c2cbc9972af966f69c1fec077c0eea1934"
+    },
+    {
+      "path": "release-preflight/task66/integration66.log",
+      "gitBlob": "b1cee1a9c9d19b02da762f81b02bcea1d01c1d64"
+    },
+    {
+      "path": "release-preflight/task66/native-sdk-gate.sh",
+      "gitBlob": "a60f741805ec9e4fa309c0091bccd03f809cd557"
+    },
+    {
+      "path": "release-preflight/task68/native-preflight.sh",
+      "gitBlob": "2d570374997db4260f5feb9c84ede961e0e4308b"
+    },
+    {
+      "path": "release-preflight/task70/PrintTrace70.swift",
+      "gitBlob": "fe7ca14e1bd7b9d3e521c886a14a58dd420abd71"
+    },
+    {
+      "path": "release-preflight/task70/README.md",
+      "gitBlob": "7d244c5513af442e2392de28446e785e8bedc20d"
+    },
+    {
+      "path": "release-preflight/task70/cases.swift",
+      "gitBlob": "fb8b1cf7d9914f80f231dc1822bf6ded65120262"
+    },
+    {
+      "path": "release-preflight/task70/final.log",
+      "gitBlob": "6c799c8122f2783e89d0a49a4c8f94adc5d10628"
+    },
+    {
+      "path": "release-preflight/task70/initial.log",
+      "gitBlob": "b3d75fad07674e17f7b2de6f700ab068ed5345f3"
+    },
+    {
+      "path": "release-preflight/task71/README.md",
+      "gitBlob": "5845e9c9f237647ee4f6f05fffb0a4ff2b8a271d"
+    },
+    {
+      "path": "release-preflight/task71/Series.swift",
+      "gitBlob": "efbb833ad94f75f999d02833e877302aaf2c587c"
+    },
+    {
+      "path": "release-preflight/task71/cases.swift",
+      "gitBlob": "b1398eb7ab2d11b72acdc64089452e35d9637b9c"
+    },
+    {
+      "path": "release-preflight/task71/final.log",
+      "gitBlob": "07172f1d2b10e3e0fd1bba1288b139d7c51da8fd"
+    },
+    {
+      "path": "release-preflight/task72/README.md",
+      "gitBlob": "21816e874bf1c4ffd83aaf08d1c6afa7999b7ada"
+    },
+    {
+      "path": "release-preflight/task72/check-source.py",
+      "gitBlob": "08de859df2ba63a7284f9b266b129091bce1233d"
+    },
+    {
+      "path": "release-preflight/task72/qa.json",
+      "gitBlob": "7c9fa75bc00f8e0746c6b50bcd8c4a7b79e59534"
+    },
+    {
+      "path": "release-preflight/task72/source-manifest.json",
+      "gitBlob": "214d022e85bc18300903890c995ef1ab417a53fa"
+    },
+    {
+      "path": "release-preflight/task73/Cases.swift",
+      "gitBlob": "f76671c2828c402e426b5c7ba2506cc6aeb2f1ec"
+    },
+    {
+      "path": "release-preflight/task73/README.md",
+      "gitBlob": "2d58a7a3ed6a502e0d9e3b8adb088c1c654ae5a3"
+    },
+    {
+      "path": "release-preflight/task73/SampleBillPayload73.swift",
+      "gitBlob": "03e924617e8d4c9690025e9649f30ef552672aca"
+    },
+    {
+      "path": "release-preflight/task73/final.log",
+      "gitBlob": "1953f2376cff830b60c50aa4a8ba08746f48bf54"
+    },
+    {
+      "path": "release-preflight/task73/red.log",
+      "gitBlob": "336a7c71f3491d5b410c93ffd532f603b0bafd94"
+    },
+    {
+      "path": "release-preflight/task73/source-delta.json",
+      "gitBlob": "9cf66106408e7e4e1d3973888d25a5b4d01ef2c3"
+    },
+    {
+      "path": "release-preflight/task74/Cases.swift",
+      "gitBlob": "1e58c8884e846e98afdb0214b799e4f80565bfc7"
+    },
+    {
+      "path": "release-preflight/task74/FixedLifecycle.swift",
+      "gitBlob": "386e0e8fa36880ca4c3b7445972c15abe82ecb3a"
+    },
+    {
+      "path": "release-preflight/task74/FixedSeries.swift",
+      "gitBlob": "4e30753f8a632cd038238413e3e6c373e491b33e"
+    },
+    {
+      "path": "release-preflight/task74/LogCases.swift",
+      "gitBlob": "93225efd585e82c62f08ecfd3406593d20aec652"
+    },
+    {
+      "path": "release-preflight/task74/OriginalLifecycle.swift",
+      "gitBlob": "bcad187b8732dced606f7066f12c51d7f17290f4"
+    },
+    {
+      "path": "release-preflight/task74/PrintCases74.swift",
+      "gitBlob": "b74e1cfe7cbf000992d8ee261ed2629577a0d6eb"
+    },
+    {
+      "path": "release-preflight/task74/README.md",
+      "gitBlob": "bb5a3b0a330c13e4471f8169548a48971cec445b"
+    },
+    {
+      "path": "release-preflight/task74/final.log",
+      "gitBlob": "86e029486290f4243e117dd05452804cbc9579b4"
+    },
+    {
+      "path": "release-preflight/task74/lifecycle-reg.log",
+      "gitBlob": "81a9abfb0b8be7ad312371a7e346149b43fa1d3a"
+    },
+    {
+      "path": "release-preflight/task74/log-final.log",
+      "gitBlob": "96ab60958effb6b7965017b71f23cae067139951"
+    },
+    {
+      "path": "release-preflight/task74/red.log",
+      "gitBlob": "e5cc48b3787e2191068f099d5b19c15c68c9d198"
+    },
+    {
+      "path": "release-preflight/task74/source-delta.json",
+      "gitBlob": "aaf4e5ba3b38b4487f23075fe6dc9f5aa4ed1eb6"
+    },
+    {
+      "path": "release-preflight/test_verify_icon.py",
+      "gitBlob": "2112eeda6689f1f9c03447f98d53331fcb1e467e"
+    },
+    {
+      "path": "release-preflight/test_verify_release.py",
+      "gitBlob": "9b0e658458d72c0b1545cc3a3d59c5ea1df6389d"
+    },
+    {
+      "path": "release-preflight/verify_icon.py",
+      "gitBlob": "39700ad5c2b9594f9207d3d6a6ee50688a3dae40"
+    },
+    {
+      "path": "release-preflight/verify_release.py",
+      "gitBlob": "47c1836614e32403b4db17d7cd4db00a6b876715"
+    }
+  ],
+  "retained": {
+    "prior397": [
+      {
+        "suite": "v1",
+        "passed": 27,
+        "path": "release-preflight/task50/v1.log",
+        "gitBlob": "e2bc6db594f25919b46f35fb62489e0f60fe34a5"
+      },
+      {
+        "suite": "session",
+        "passed": 17,
+        "path": "release-preflight/task50/session.log",
+        "gitBlob": "c2163472fde42f9bdd54cb84cd9b92b7b8a00f49"
+      },
+      {
+        "suite": "cut",
+        "passed": 6,
+        "path": "release-preflight/task49/cut.log",
+        "gitBlob": "29a1aee99f60424b77168ef95f804e99c5d00308"
+      },
+      {
+        "suite": "print",
+        "passed": 33,
+        "path": "lab-ui/ui-35/print.log",
+        "gitBlob": "6c44d8fdd1bb6c3b67992fed3f90156f1e62ae2d"
+      },
+      {
+        "suite": "worker",
+        "passed": 17,
+        "path": "release-preflight/task51/worker.log",
+        "gitBlob": "ba306abe85ca0cdd111e882187545d7bd9c92afe"
+      },
+      {
+        "suite": "recovery53",
+        "passed": 27,
+        "path": "release-preflight/task53/recovery.log",
+        "gitBlob": "69fb5be0f0b921205750367e9195c6c1a2a8bc1e"
+      },
+      {
+        "suite": "adapter53",
+        "passed": 27,
+        "path": "lab-discovery/evidence/adapter-swift-linux.log",
+        "gitBlob": "efdac7d21d0439d953dc75feb3908a81f6aa8628"
+      },
+      {
+        "suite": "core45",
+        "passed": 39,
+        "path": "release-preflight/task45/core.log",
+        "gitBlob": "453c30f759118d6aa6804fa790fabace766d81a4"
+      },
+      {
+        "suite": "lifecycle54",
+        "passed": 20,
+        "path": "release-preflight/task54/lifecycle.log",
+        "gitBlob": "3a40ab6f1279f95ab5cf735ba4a7ff23c22214c1"
+      },
+      {
+        "suite": "ready56",
+        "passed": 14,
+        "path": "release-preflight/task56/ready.log",
+        "gitBlob": "dec5bfa99c8f6928d05f16893e808cddfd4afa64"
+      },
+      {
+        "suite": "core61",
+        "passed": 25,
+        "path": "release-preflight/task61/core.log",
+        "gitBlob": "d65ad87fda7f9ab42bed8521e09db2322089e74c"
+      },
+      {
+        "suite": "adapter61",
+        "passed": 15,
+        "path": "release-preflight/task61/adapter.log",
+        "gitBlob": "f71f38b8635ebe29d259b8c7f533b5e6d53b9a04"
+      },
+      {
+        "suite": "research64",
+        "passed": 25,
+        "path": "release-preflight/task64/research64.log",
+        "gitBlob": "279f3b6d09d2b75a52268db6623d26d47e5a8a9a"
+      },
+      {
+        "suite": "diagnostic65",
+        "passed": 31,
+        "path": "release-preflight/task65/diagnostic65.log",
+        "gitBlob": "41859781d0411e4c492dd75aeee527a121ec5a2a"
+      },
+      {
+        "suite": "ModelCases63",
+        "passed": 40,
+        "path": "release-preflight/task63/ModelCases63.log",
+        "gitBlob": "069ca115f1277cd403881fbf842f2f624c440af6"
+      },
+      {
+        "suite": "AuthorizationCases63",
+        "passed": 13,
+        "path": "release-preflight/task63/AuthorizationCases63.log",
+        "gitBlob": "7eef461c245c1d40be002abccf4cf2e6244e39c0"
+      },
+      {
+        "suite": "IdentityGate62",
+        "passed": 3,
+        "path": "release-preflight/task63/IdentityGate62.log",
+        "gitBlob": "1eb7936c36e0cd3d8dc59be2cef1a18c4b3ff54a"
+      },
+      {
+        "suite": "integration66",
+        "passed": 18,
+        "path": "release-preflight/task66/integration66.log",
+        "gitBlob": "b1cee1a9c9d19b02da762f81b02bcea1d01c1d64"
+      }
+    ],
+    "task70": 10,
+    "task71": 19,
+    "task73": 12,
+    "task74": 74,
+    "task74Static": 15
+  },
+  "nativeSDK": "NOT_RUN",
+  "signing": "NOT_VERIFIED",
+  "signedMulticast": "NOT_VERIFIED",
+  "previousManifest": "release-preflight/task72/source-manifest.json",
+  "previousDeltas": [
+    "release-preflight/task73/source-delta.json",
+    "release-preflight/task74/source-delta.json"
+  ],
+  "physicalAcceptance": "NOT_RUN"
+}

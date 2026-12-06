@@ -1,0 +1,39 @@
+{
+  "scope": "24 new connector source/tree assertions, not Apple runtime",
+  "checks": [
+    "untruncated tree",
+    "exact task74 changed source set",
+    "task73 historic evidence intact",
+    "task74 evidence intact",
+    "18 historical logs intact",
+    "109 unique locked paths",
+    "21 Swift paths present and locked",
+    "non Swift project inputs present",
+    "project unchanged",
+    "single print send and current sample",
+    "deadline and TCP port unchanged",
+    "late failure invalidation no repeat close",
+    "callback generation fence",
+    "app single print stage",
+    "app ingress guards",
+    "adapter consent before actual print",
+    "close then paper",
+    "quarantine retained",
+    "paper confirmation separate",
+    "partial no false enrollment",
+    "shared logs and pending rows",
+    "diagnostic live gate false",
+    "existing auto intent and manual test path",
+    "no candidate build selected"
+  ],
+  "pass": 24,
+  "sourcePins": 109,
+  "priorLogPins": 18,
+  "compositeSwift": {
+    "passed": 16,
+    "total": 16,
+    "scope": "actual pure lifecycle + series + ownership composition; synthetic event sequence, no real app/adapter/Network.framework execution",
+    "testGitBlob": "66fbeac54a898a7577ac1c1ee9a000d0bf1fee85",
+    "logGitBlob": "6d4a154ab62bc0efa1cdf09e75b0cacbc6a35610"
+  }
+}

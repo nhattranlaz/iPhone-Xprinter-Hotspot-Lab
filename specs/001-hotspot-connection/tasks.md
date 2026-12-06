@@ -445,3 +445,8 @@ Owner explicitly confirms Build13 unused on ASC, no upload processing, no additi
 ## XPRINTER-CODE-CLEANUP-74 — 2026-12-06
 - [x] [Lab cleanup and evidence](../../release-preflight/task74/README.md): actual Swift lifecycle red 15/17, green 17/17; log 5/5, series regression 19/19, adapted lifecycle 33/33; 15 static checks. Four source files changed. Keep historical suite/locks and previous PASS at original revisions.
 - [ ] Native SwiftUI/Network verification and fresh source lock, then physical first-print acceptance. No release or WWT2 change without separate approval.
+
+
+## XPRINTER-CLEANUP-VALIDATION-75 — 2026-12-06
+- [x] [Compatibility and refreshed source lock](../../release-preflight/task75/README.md): 109 exact Git blob pins, 21 Swift paths, 18 historical log pins intact; 24 new static and 16 pure composite Swift assertions. Prior 74/74, 15/15 and all historical evidence preserved. No runtime or workflow source change.
+- [ ] HOLD: exact checkout byte verification, native Apple SDK, current signing/profile and signed Multicast, authorized test release and real first-print acceptance. No old workflow substitution; no build/Actions/upload/WWT2/Codex/fees.
