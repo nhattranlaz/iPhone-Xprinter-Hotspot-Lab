@@ -1,0 +1,27 @@
+{
+  "task": "XPRINTER-PACKAGE-STANDARDIZATION-80",
+  "baseline": "88f3554d3c8f5f653d35b61279fb8bd80284513a",
+  "source": "3adf4d99fb1ef037e28453ea4873508979bb5b42",
+  "sourcePins": 109,
+  "priorLogPins": 18,
+  "tests": {
+    "passed": 16,
+    "total": 16,
+    "log": "0f8928624f61c8ac68b9734c022a2676d4abc9ce",
+    "cliExport": "PASS"
+  },
+  "draft": {
+    "path": "release-preflight/task80/xprinter-package.draft.yml",
+    "gitBlob": "750fe5a3376bb3a93a8cea3cc9da0f7eadd25bd2",
+    "yaml": "PASS",
+    "shell": 15,
+    "embeddedPython": 5,
+    "static": 15,
+    "activation": "INACTIVE"
+  },
+  "liveASC": "NOT_RUN",
+  "native": "NOT_RUN",
+  "build": "NOT_RUN",
+  "upload": "NOT_RUN",
+  "selectedBuild": null
+}

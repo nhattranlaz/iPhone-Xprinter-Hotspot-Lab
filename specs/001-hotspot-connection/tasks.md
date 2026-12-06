@@ -474,3 +474,8 @@ Owner explicitly confirms Build13 unused on ASC, no upload processing, no additi
 
 ## Actual release result — 2026-12-06
 GitHub push-triggered run 47647070339, attempt 1, job 146074333525 completed failure. Source checkout and exact byte verification PASS (109 source/evidence pins, 18 historical log pins, 21 Swift target paths). Apple read-only API succeeded and returned actual scoped iOS 2.0 upload states COMPLETE and AWAITING_UPLOAD; workflow stopped at `BLOCKED: target upload state: AWAITING_UPLOAD` (2026-12-06T12:03:14Z). Build number not selected; Apple SDK/signing/archive/export/upload skipped. This proves the current target has an awaiting-upload record, not necessarily an active transfer, not its build number or age, and not the precise state of the earlier run77. No retry, no separate Actions test, no WWT2 change. Need identify awaiting record and decide handling before a separately authorized release. Do not remove Apple records or fabricate number/terminal state. Source and historical PASS retained.
+
+
+## XPRINTER-PACKAGE-STANDARDIZATION-80 — 2026-12-06
+- [x] [Standardized package contract and inactive build draft](../../release-preflight/task80/README.md): 16/16 new local Python tests, original template CLI roundtrip, exact YAML and 15 shell/5 Python syntax checks, 109 source and 18 historical log pins. Keep prior PASS and app source unchanged.
+- [ ] Resolve actual ASC pending inventory and obtain separate build/release authorization; verify current Apple SDK/signing, archive/export/IPA and physical first print. No separate Actions test, retry or WWT2 change.
