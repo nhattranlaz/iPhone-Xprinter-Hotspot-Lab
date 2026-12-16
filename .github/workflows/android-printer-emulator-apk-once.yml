@@ -1,0 +1,89 @@
+# One owner-authorized public standard-runner build only.
+name: Android Printer Emulator APK 0.2
+run-name: Android Printer Emulator 0.2 single authorized debug build
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/android-printer-emulator-apk-once.yml'
+permissions:
+  contents: read
+concurrency:
+  group: android-printer-emulator-0-2-one-shot
+  cancel-in-progress: false
+jobs:
+  build:
+    if: >-
+      github.repository == 'nhattranlaz/iPhone-Xprinter-Hotspot-Lab' &&
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/main' &&
+      github.event.repository.private == false &&
+      github.event.before == '533e7dfb7f112e689ed1e89d5a6ec5f476963eec' &&
+      github.run_number == 1 &&
+      github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify isolated source pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = '533e7dfb7f112e689ed1e89d5a6ec5f476963eec'
+          test "$(git ls-tree -r --name-only HEAD:android-printer-emulator-lab | wc -l)" -eq 10
+          test "$(git rev-parse HEAD:android-printer-emulator-lab/app/build.gradle.kts)" = '40baf8bfed36018dcc36a5acef8cd9e2fd08d005'
+          test "$(git rev-parse HEAD:android-printer-emulator-lab/app/src/main/AndroidManifest.xml)" = 'e9d6f14ff9951801b43d09d89580d1ab810f7b06'
+          test "$(git rev-parse HEAD:android-printer-emulator-lab/app/src/main/java/com/wwt2/printreceiver/EscPosDecoder.java)" = '0fcbcafc0bd56ed14153b8000be33afa8af96b54'
+          test "$(git rev-parse HEAD:android-printer-emulator-lab/app/src/main/java/com/wwt2/printreceiver/MainActivity.java)" = 'f44a5474a07625317b43472174398fcffb16cf7f'
+          test "$(git rev-parse HEAD:android-printer-emulator-lab/app/src/main/java/com/wwt2/printreceiver/PrinterServer.java)" = '2694737a620b2e94711add967fb313f5867c9616'
+          test "$(git rev-parse HEAD:android-printer-emulator-lab/build.gradle.kts)" = '22aaab52217f4166360aa7986437d64f3c58bd22'
+          test "$(git rev-parse HEAD:android-printer-emulator-lab/gradle.properties)" = '1b66b1b03caa2c6ae85eb9c87ad0324b233f06fd'
+          test "$(git rev-parse HEAD:android-printer-emulator-lab/settings.gradle.kts)" = '48fdd2219db1f843dae4ebbd2aacf0684d06f151'
+          test "$(git rev-parse HEAD:android-printer-emulator-lab/tests/PrinterContract.java)" = 'dc6a43c2e77a2ef7c9abd023cbc2c9018c6c46f9'
+          test "$(git rev-parse HEAD:android-printer-emulator-lab/tests/RunHostTests.java)" = 'dc18111105d5cc8ff8693fd158c72162e37ef12c'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5
+        with:
+          gradle-version: '8.9'
+          cache-disabled: true
+          dependency-graph: disabled
+          build-scan-publish: false
+      - name: Assemble emulator debug APK once
+        working-directory: android-printer-emulator-lab
+        run: gradle --no-daemon --no-build-cache :app:assembleDebug --stacktrace
+      - name: Verify package, version and debug signature
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p verified-emulator
+          cp 'android-printer-emulator-lab/app/build/outputs/apk/debug/app-debug.apk' verified-emulator/WWT2-Printer-Emulator-0.2.apk
+          cd verified-emulator
+          file=WWT2-Printer-Emulator-0.2.apk
+          tools="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -n 1)"
+          test -x "$tools"
+          "$(dirname "$tools")/aapt" dump badging "$file" | tee badging.txt
+          grep -F "package: name='com.wwt2.printreceiver' versionCode='2' versionName='0.2-emulator'" badging.txt
+          grep -F 'application-debuggable' badging.txt
+          "$tools" verify --verbose --print-certs "$file" | tee signature.txt
+          grep -Fi 'CN=Android Debug' signature.txt
+          grep -F 'Verified using v2 scheme (APK Signature Scheme v2): true' signature.txt
+          grep -F "sdkVersion:'26'" badging.txt
+          grep -F "targetSdkVersion:'35'" badging.txt
+          sha256sum "$file" | tee SHA256SUMS
+          wc -c "$file" | tee size.txt
+          git rev-parse HEAD > source.txt
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: wwt2-printer-emulator-0.2-apk
+          path: verified-emulator/
+          retention-days: 1
+          if-no-files-found: error
+          compression-level: 0
