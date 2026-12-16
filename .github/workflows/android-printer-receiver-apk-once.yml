@@ -1,0 +1,84 @@
+# One owner-authorized public standard-runner build only.
+name: Android Printer Receiver APK
+run-name: Android Printer Receiver 0.1-receiver single debug build
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/android-printer-receiver-apk-once.yml'
+permissions:
+  contents: read
+concurrency:
+  group: android-printer-receiver-0-1-one-shot
+  cancel-in-progress: false
+jobs:
+  build:
+    if: >-
+      github.repository == 'nhattranlaz/iPhone-Xprinter-Hotspot-Lab' &&
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/main' &&
+      github.event.repository.private == false &&
+      github.event.before == 'e16835d58fe8217d7d21aba466e55d3b869cdb7f' &&
+      github.run_number == 1 &&
+      github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify isolated source pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = 'e16835d58fe8217d7d21aba466e55d3b869cdb7f'
+          test "$(git ls-tree -r --name-only HEAD:android-printer-receiver-lab | wc -l)" -eq 9
+          test "$(git rev-parse HEAD:android-printer-receiver-lab/app/build.gradle.kts)" = 'fbcdec33dfa967c745c400a22ed0e0c18657b1c6'
+          test "$(git rev-parse HEAD:android-printer-receiver-lab/app/src/main/AndroidManifest.xml)" = '3c625a3d8d0f3fd217fcf217cdea4e8e16326ff0'
+          test "$(git rev-parse HEAD:android-printer-receiver-lab/app/src/main/java/com/wwt2/printreceiver/MainActivity.java)" = '480cda42d7fe9802b733d507d9a12ab0df432429'
+          test "$(git rev-parse HEAD:android-printer-receiver-lab/app/src/main/java/com/wwt2/printreceiver/Receiver.java)" = '80833f8155397a0b8e3f5e21c74305519cc3f5fc'
+          test "$(git rev-parse HEAD:android-printer-receiver-lab/build.gradle.kts)" = '22aaab52217f4166360aa7986437d64f3c58bd22'
+          test "$(git rev-parse HEAD:android-printer-receiver-lab/gradle.properties)" = '1b66b1b03caa2c6ae85eb9c87ad0324b233f06fd'
+          test "$(git rev-parse HEAD:android-printer-receiver-lab/settings.gradle.kts)" = '48fdd2219db1f843dae4ebbd2aacf0684d06f151'
+          test "$(git rev-parse HEAD:android-printer-receiver-lab/tests/ReceiverContract.java)" = 'bb748d12467a36552a942e7df9b8347cbc6f1342'
+          test "$(git rev-parse HEAD:android-printer-receiver-lab/tests/RunHostTests.java)" = '45cf12a3171ad6b0e915548ca2e50961e6a0c64f'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5
+        with:
+          gradle-version: '8.9'
+          cache-disabled: true
+          dependency-graph: disabled
+          build-scan-publish: false
+      - name: Assemble receiver debug APK once
+        working-directory: android-printer-receiver-lab
+        run: gradle --no-daemon --no-build-cache :app:assembleDebug --stacktrace
+      - name: Verify package, version and debug signature
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p verified-receiver
+          cp 'android-printer-receiver-lab/app/build/outputs/apk/debug/app-debug.apk' verified-receiver/WWT2-Printer-Receiver-0.1.apk
+          cd verified-receiver
+          file=WWT2-Printer-Receiver-0.1.apk
+          tools="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -n 1)"
+          test -x "$tools"
+          "$(dirname "$tools")/aapt" dump badging "$file" | tee badging.txt
+          grep -F "package: name='com.wwt2.printreceiver' versionCode='1' versionName='0.1-receiver'" badging.txt
+          grep -F 'application-debuggable' badging.txt
+          "$tools" verify --verbose --print-certs "$file" | tee signature.txt
+          grep -Fi 'CN=Android Debug' signature.txt
+          sha256sum "$file" | tee SHA256SUMS
+          wc -c "$file" | tee size.txt
+          git rev-parse HEAD > source.txt
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: wwt2-printer-receiver-0.1-apk
+          path: verified-receiver/
+          retention-days: 1
+          if-no-files-found: error
+          compression-level: 0
