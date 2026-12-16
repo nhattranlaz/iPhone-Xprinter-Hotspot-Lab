@@ -14,8 +14,8 @@ android {
         applicationId = "com.wwt2.xprinterhotspotlab"
         minSdk = 26
         targetSdk = 32
-        versionCode = 10
-        versionName = "0.10-host"
+        versionCode = 11
+        versionName = "0.11-log"
     }
 }
 dependencies {

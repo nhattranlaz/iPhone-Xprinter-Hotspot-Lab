@@ -17,8 +17,9 @@ import java.util.Enumeration;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.function.Supplier;
 
-/** Foreground, owner-assisted OFF/ON comparison for the existing system hotspot. */
+/** Observe an existing hotspot. A candidate alone never authorizes credential transfer. */
 final class HotspotLink {
     static final class Problem extends IOException {
         Problem(String reason) { super(reason); }
@@ -28,12 +29,19 @@ final class HotspotLink {
     private final long recordedAt;
     private final List<HotspotRoute> off;
 
+    private final Supplier<String> systemWifi;
+    private boolean assisted;
+
     HotspotLink(ConnectivityManager connectivity) throws IOException {
+        this(connectivity, null);
+    }
+
+    // The supplier is absent only on Android versions without a public tether interface callback.
+    HotspotLink(ConnectivityManager connectivity, Supplier<String> systemWifi) throws IOException {
+        this.systemWifi = systemWifi;
         this.connectivity = connectivity;
-        off = snapshot();
-        for (HotspotRoute link : off) {
-            if (link.candidate()) throw new Problem("H01 · Hãy tắt Hotspot, chia sẻ USB và Bluetooth trước khi ghi nhận.");
-        }
+        List<HotspotRoute> initial = snapshot();
+        off = initial.stream().anyMatch(HotspotRoute::candidate) ? null : initial;
         recordedAt = SystemClock.elapsedRealtime();
     }
 
@@ -69,9 +77,27 @@ final class HotspotLink {
     }
 
     HotspotRoute identify() throws IOException, InterruptedException {
-        HotspotRoute route = HotspotRoute.afterSwitch(off, snapshot(), SystemClock.elapsedRealtime() - recordedAt);
+        List<HotspotRoute> live = snapshot();
+        HotspotRoute route = HotspotRoute.unique(live);
         if (route == null)
-            throw new Problem("H05 · Không thấy một cổng Hotspot duy nhất hoặc đã quá 3 phút. Chưa gửi dữ liệu.");
+            throw new Problem("H05 · Chưa xác định được một đường Hotspot duy nhất. Kiểm tra chia sẻ mạng.");
+        if (systemWifi != null) {
+            if (!route.name.equals(systemWifi.get()))
+                throw new Problem("H05 · Android chưa xác nhận cổng Hotspot Wi-Fi.");
+        } else if (off != null) {
+            // Retain the transition evidence, reject known non-Wi-Fi tethers and require confirmation.
+            if (route.name.matches("(?i)(usb|bnep|bt-pan|rndis|ncm|eth|p2p|rmnet|ccmni|tun|vpn).*"))
+                throw new Problem("H05 · Cổng chia sẻ này không phải Wi-Fi.");
+            assisted = true;
+            if (HotspotRoute.afterSwitch(off, live, SystemClock.elapsedRealtime() - recordedAt) == null)
+                throw new Problem("H05 · Dữ liệu mạng cũ đã hết hạn. Bấm kiểm tra lại.");
+        } else {
+            // Pre-36. Only present a stable candidate to the owner for explicit confirmation.
+            // Never guess USB, Bluetooth, peer-to-peer, cellular or an arbitrary private interface.
+            if (!route.name.matches("(?i)(wlan|swlan|ap|softap|wifi|ap_br_wlan|bridged_ap|br_ap)[0-9]+"))
+                throw new Problem("H05 · Chưa nhận diện cổng Wi-Fi. Mở app trước khi bật Hotspot để xác minh.");
+            assisted = true;
+        }
         Thread.sleep(500);
         try (MulticastSocket probe = new MulticastSocket(null)) {
             pin(probe, route); // no packets or credentials in this check
@@ -79,9 +105,13 @@ final class HotspotLink {
         return route;
     }
 
+    boolean needsConfirmation() { return assisted; }
+    boolean observedOff() { return off != null; }
+
     void verify(HotspotRoute expected) throws IOException {
-        if (expected == null || !expected.same(HotspotRoute.unique(snapshot())))
-            throw new Problem("H06 · Đường mạng đã thay đổi. Đã dừng, hãy kiểm tra từ bước 1.");
+        if (expected == null || !expected.same(HotspotRoute.unique(snapshot())) ||
+                (systemWifi != null && !expected.name.equals(systemWifi.get())))
+            throw new Problem("H06 · Đường mạng đã thay đổi. Hãy kiểm tra lại.");
     }
 
     void pin(MulticastSocket socket, HotspotRoute route) throws IOException {

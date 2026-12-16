@@ -11,7 +11,7 @@ trap 'rm -f "$input"' EXIT
   sed '/^package /d' "$src/HotspotRoute.java"
   cat RouteCases.jsh SessionFakes.jsh
   sed -E '/^(package|import) /d;s/\bNetworkInterface\b/FakeNic/g;s/\bMulticastSocket\b/FakeTx/g;s/\bDatagramSocket\b/FakeRx/g;s/Thread\.sleep/FakeClock.sleep/g' \
-      "$src/HotspotLink.java" "$src/HostProvisioner.java"
+      "$src/PrinterInputs.java" "$src/HotspotLink.java" "$src/HostProvisioner.java"
   cat SessionCases.jsh
 } > "$input"
 if grep -E 'new (DatagramSocket|MulticastSocket|Socket)\(|NetworkInterface\.' "$input"; then exit 1; fi

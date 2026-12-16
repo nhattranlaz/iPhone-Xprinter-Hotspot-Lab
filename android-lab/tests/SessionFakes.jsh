@@ -11,6 +11,10 @@ import java.net.DatagramPacket;
 class Fake {
     static long ms, firstData, lastTx;
     static int packets, closed, acquired, released, ignored, cycles;
+    static int dataPackets, replies;
+    static String nicPrefix;
+    static byte[] expectedBssid;
+    static boolean badLength;
     static boolean initial, vpn, change, overlap, badPin, failedSend, giveAck, wrongSource, cancel;
     static byte[] ap = {10, 9, 8, 3}, client = {10, 9, 8, 12};
     static int marker;
@@ -22,6 +26,10 @@ class Fake {
     static void reset() {
         ms = firstData = lastTx = packets = closed = acquired = released = ignored = cycles = 0;
         initial = true;
+        nicPrefix = "local-";
+        expectedBssid = new byte[0];
+        dataPackets = replies = 0;
+        badLength = false;
         vpn = change = overlap = badPin = failedSend = giveAck = wrongSource = cancel = false;
         failure = null;
     }
@@ -54,7 +62,7 @@ class FakeNic {
     int id;
     FakeNic(int id) { this.id = id; }
     int getIndex() { return id; }
-    String getName() { return "local-" + id; }
+    String getName() { return Fake.nicPrefix + id; }
     boolean isLoopback() { return false; }
     boolean isUp() { return true; }
     boolean isPointToPoint() { return false; }
@@ -94,11 +102,13 @@ class EsptouchTaskParameter {
 }
 class EsptouchGenerator {
     EsptouchGenerator(byte[] s, byte[] b, byte[] p, InetAddress ip, Object encryptor) {
-        Fake.require(b.length == 0 && ip.equals(Fake.addr(Fake.ap)) && encryptor == null);
+        Fake.require(Arrays.equals(b, Fake.expectedBssid) && ip.equals(Fake.addr(Fake.ap)) && encryptor == null);
         Fake.marker = 9 + s.length + p.length;
     }
     byte[][] getGCBytes2() { return new byte[4][515]; }
-    byte[][] getDCBytes2() { return new byte[Fake.marker * 3][101]; }
+    byte[][] getDCBytes2() {
+        return new byte[(Fake.marker + (Fake.badLength ? 0 : Fake.expectedBssid.length)) * 3][101];
+    }
 }
 class FakeTx implements AutoCloseable {
     FakeNic nic;
@@ -116,6 +126,7 @@ class FakeTx implements AutoCloseable {
         Fake.require(nic.getIndex() == 7 && ip.equals(Fake.addr(Fake.ap)) && ttl == 1);
         Fake.require(packet.getAddress().isMulticastAddress() && packet.getPort() == 7001);
         if (Fake.failedSend) throw new IOException("DO NOT EXPOSE");
+        if (packet.getLength() == 101) Fake.dataPackets++;
         if (packet.getLength() == 101 && Fake.firstData == 0) Fake.firstData = Fake.ms;
         Fake.lastTx = Fake.ms;
         Fake.packets++;
@@ -133,6 +144,7 @@ class FakeRx implements AutoCloseable {
         Fake.require(p.getLength() == 12);
         Fake.ms += timeout;
         if (!Fake.giveAck) throw new SocketTimeoutException();
+        Fake.replies++;
         p.setLength(11);
         p.setPort(18266);
         p.setAddress(Fake.addr(Fake.client));

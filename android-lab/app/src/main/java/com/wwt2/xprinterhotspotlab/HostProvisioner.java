@@ -23,6 +23,7 @@ final class HostProvisioner {
     private final HotspotRoute route;
     private final Consumer<String> progress;
     private final EsptouchTaskParameter params = new EsptouchTaskParameter();
+    private int sent, received, early, invalid;
     private String stage = "H06 · Kiểm tra đường mạng";
 
     HostProvisioner(WifiManager wifi, HotspotLink link, HotspotRoute route, Consumer<String> progress) {
@@ -38,8 +39,14 @@ final class HostProvisioner {
     }
 
     String run(byte[] ssid, byte[] password) throws InterruptedException, HotspotLink.Problem {
+        return run(ssid, password, new byte[0]);
+    }
+
+    String run(byte[] ssid, byte[] password, byte[] apBssid) throws InterruptedException, HotspotLink.Problem {
         try {
             checkActive();
+            if (!PrinterInputs.validBssid(apBssid))
+                throw new HotspotLink.Problem("H00 · BSSID không hợp lệ.");
             link.verify(route);
             stage = "H08 · Mở cổng phản hồi";
             WifiManager.MulticastLock lock = wifi.createMulticastLock("Xprinter-Host-V1");
@@ -54,11 +61,12 @@ final class HostProvisioner {
                 stage = "H09 · Chọn cổng gửi Hotspot";
                 link.pin(tx, route);
                 checkActive();
+                progress.accept("Đã mở UDP 18266 và chọn đường gửi Hotspot");
                 stage = "H10 · Tạo dữ liệu ESP-Touch";
-                EsptouchGenerator generator = new EsptouchGenerator(ssid, new byte[0], password, route.ip, null);
+                EsptouchGenerator generator = new EsptouchGenerator(ssid, apBssid, password, route.ip, null);
                 int marker = 9 + ssid.length + password.length;
                 byte[][] data = generator.getDCBytes2();
-                if (data.length != marker * 3) throw new HotspotLink.Problem("H10 · Độ dài dữ liệu không hợp lệ.");
+                if (data.length != (marker + apBssid.length) * 3) throw new HotspotLink.Problem("H10 · Độ dài dữ liệu không hợp lệ.");
                 return exchange(tx, rx, generator.getGCBytes2(), data, marker);
             } finally {
                 if (lock.isHeld()) lock.release();
@@ -70,6 +78,9 @@ final class HostProvisioner {
         } finally {
             Arrays.fill(ssid, (byte) 0);
             Arrays.fill(password, (byte) 0);
+            Arrays.fill(apBssid, (byte) 0);
+            progress.accept("UDP · Gửi " + sent + " · Nhận " + received +
+                    " · Quá sớm " + early + " · Không hợp lệ " + invalid);
         }
     }
 
@@ -85,7 +96,7 @@ final class HostProvisioner {
         int cursor = 0;
         boolean sentCycle = false, listeningOnly = false;
         rx.setSoTimeout(1);
-        progress.accept("Đang gửi qua Hotspot · Mode B · tối đa 45 giây");
+        progress.accept("Đang cấp Wi-Fi qua Hotspot…");
         while (SystemClock.elapsedRealtime() < deadline) {
             checkActive();
             long now = SystemClock.elapsedRealtime();
@@ -107,6 +118,7 @@ final class HostProvisioner {
                     if (SystemClock.elapsedRealtime() >= stop) break;
                     byte[] frame = frames[guiding ? i : cursor];
                     tx.send(new DatagramPacket(frame, frame.length, destination, params.getTargetPort()));
+                    sent++;
                     if (!guiding) {
                         cursor = (cursor + 1) % data.length;
                         if (cursor == 0) sentCycle = true;
@@ -127,11 +139,17 @@ final class HostProvisioner {
                 continue;
             }
             checkActive();
-            if (sentCycle && packet.getPort() > 0 && SystemClock.elapsedRealtime() < deadline &&
+            received++;
+            if (!sentCycle) {
+                early++;
+                continue;
+            }
+            if (packet.getPort() > 0 && SystemClock.elapsedRealtime() < deadline &&
                     route.ack(reply, packet.getLength(), packet.getAddress(), marker)) {
                 link.verifyPinned(tx, route);
                 return packet.getAddress().getHostAddress();
             }
+            invalid++;
         }
         link.verifyPinned(tx, route);
         return null;
